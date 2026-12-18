@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="960" viewBox="0 0 900 960">
+  <defs>
+<clipPath id="c_res1"><rect x="40" y="100" width="390" height="844" rx="38"/></clipPath>
+<clipPath id="c_res2"><rect x="470" y="100" width="390" height="844" rx="38"/></clipPath>
+  </defs>
+  <rect width="900" height="960" fill="#06070B"/>
+<text x="40" y="48" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#F4F5F8" text-anchor="start">Resultado da Transferência (2 Estados)</text>
+<text x="40" y="72" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#9499B0" text-anchor="start">Ecrã dedicado no final da fila — clareza imediata sem histórico persistente</text>
+<text x="40" y="90" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#34D399" text-anchor="start">1. Sucesso total</text>
+<rect x="38" y="98" width="394" height="848" rx="40" ry="40" fill="none" stroke="#4E546D" stroke-width="1.5" opacity="0.6"/>
+<g clip-path="url(#c_res1)">
+  <rect x="40" y="100" width="390" height="844" fill="#0A0B10"/>
+  <text x="64" y="182" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#F4F5F8" text-anchor="start">Resumo</text>
+<rect x="191" y="230" width="88" height="88" rx="28" ry="28" fill="#0E2B22" stroke="#34D399" stroke-width="1.5"/>
+<g transform="translate(215,254) scale(1.6667)"><circle fill="none" stroke="#34D399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="9"/><path fill="none" stroke="#34D399" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M8.5 12.2L10.8 14.5L15.8 9.5"/></g>
+<text x="235" y="356" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#F4F5F8" text-anchor="middle">Tudo enviado!</text>
+<text x="235" y="386" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#9499B0" text-anchor="middle">4 ficheiros (148,6 MB) recebidos por</text>
+<text x="235" y="406" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F4F5F8" text-anchor="middle">MacBook Pro de Ana em 8 s.</text>
+<rect x="64" y="440" width="342" height="212" rx="20" ry="20" fill="#12141D" stroke="#252938" stroke-width="1"/>
+<text x="82" y="468" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#9499B0" text-anchor="start">FICHEIROS ENTREGUES</text>
+<g transform="translate(82,492) scale(0.7500)"><circle fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="9"/><path fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8.5 12.2L10.8 14.5L15.8 9.5"/></g>
+<text x="110" y="506" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#F4F5F8" text-anchor="start">relatorio-anual-2026.pdf</text>
+<text x="388" y="506" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="400" fill="#9499B0" text-anchor="end">12,4 MB</text>
+<line x1="82" y1="526" x2="388" y2="526" stroke="#252938" stroke-width="1"/>
+<g transform="translate(82,542) scale(0.7500)"><circle fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="9"/><path fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8.5 12.2L10.8 14.5L15.8 9.5"/></g>
+<text x="110" y="556" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#F4F5F8" text-anchor="start">video-demonstracao.mov</text>
+<text x="388" y="556" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="400" fill="#9499B0" text-anchor="end">118,0 MB</text>
+<line x1="82" y1="576" x2="388" y2="576" stroke="#252938" stroke-width="1"/>
+<g transform="translate(82,592) scale(0.7500)"><circle fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="9"/><path fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8.5 12.2L10.8 14.5L15.8 9.5"/></g>
+<text x="110" y="606" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#F4F5F8" text-anchor="start">esboco-produto.png</text>
+<text x="388" y="606" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="400" fill="#9499B0" text-anchor="end">18,2 MB</text>
+<rect x="64" y="764" width="342" height="52" rx="16" ry="16" fill="#38BDF8"/>
+<g transform="translate(139.1,780.0) scale(0.8333)"><path fill="none" stroke="#04131C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 5V19M5 12H19"/></g>
+<text x="167.1" y="795.25" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#04131C" text-anchor="start">Enviar mais ficheiros</text>
+<rect x="64" y="828" width="342" height="50" rx="16" ry="16" fill="#12141D" stroke="#4E546D" stroke-width="1.4"/>
+<text x="235.0" y="858.25" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#F4F5F8" text-anchor="middle">Voltar ao início</text>
+  <text x="68" y="130" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="start">16:45</text>
+<circle cx="235" cy="124" r="7" fill="#050608"/>
+<rect x="354" y="123" width="3" height="6" rx="1" ry="1" fill="#FFFFFF" opacity="0.45"/>
+<rect x="359" y="121" width="3" height="8" rx="1" ry="1" fill="#FFFFFF"/>
+<rect x="364" y="119" width="3" height="10" rx="1" ry="1" fill="#FFFFFF"/>
+<rect x="374" y="119" width="24" height="11" rx="3" ry="3" fill="none" stroke="#FFFFFF" stroke-width="1.3"/>
+<rect x="376" y="121" width="17" height="7" rx="1.5" ry="1.5" fill="#FFFFFF"/>
+<rect x="399" y="122.5" width="2" height="4" rx="1" ry="1" fill="#FFFFFF"/>
+<rect x="180" y="926" width="110" height="4" rx="2" ry="2" fill="#FFFFFF" opacity="0.35"/>
+</g>
+<text x="470" y="90" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#FBBF24" text-anchor="start">2. Sucesso parcial (fila continua após falha)</text>
+<rect x="468" y="98" width="394" height="848" rx="40" ry="40" fill="none" stroke="#4E546D" stroke-width="1.5" opacity="0.6"/>
+<g clip-path="url(#c_res2)">
+  <rect x="470" y="100" width="390" height="844" fill="#0A0B10"/>
+  <text x="494" y="182" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#F4F5F8" text-anchor="start">Resumo</text>
+<rect x="621" y="230" width="88" height="88" rx="28" ry="28" fill="#2F240D" stroke="#FBBF24" stroke-width="1.5"/>
+<g transform="translate(645,254) scale(1.6667)"><path fill="none" stroke="#FBBF24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M12 3.8L2.8 19.5H21.2L12 3.8Z"/><path fill="none" stroke="#FBBF24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M12 10V13.8M12 16.8V17"/></g>
+<text x="665" y="356" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#F4F5F8" text-anchor="middle">3 de 4 enviados</text>
+<text x="665" y="386" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#9499B0" text-anchor="middle">1 ficheiro falhou — os restantes foram</text>
+<text x="665" y="406" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#9499B0" text-anchor="middle">guardados em MacBook Pro de Ana.</text>
+<rect x="494" y="440" width="342" height="118" rx="20" ry="20" fill="#34141D" stroke="#FB7185" stroke-width="1.1"/>
+<text x="512" y="468" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#FB7185" text-anchor="start">NÃO ENVIADO (1)</text>
+<g transform="translate(512,486) scale(0.7500)"><path fill="none" stroke="#FB7185" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.8L2.8 19.5H21.2L12 3.8Z"/><path fill="none" stroke="#FB7185" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 10V13.8M12 16.8V17"/></g>
+<text x="540" y="500" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F4F5F8" text-anchor="start">arquivo-bruto-4k.zip (1,8 GB)</text>
+<text x="540" y="522" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#FB7185" text-anchor="start">Espaço insuficiente no destino após 3 tentativas.</text>
+<rect x="494" y="574" width="342" height="110" rx="20" ry="20" fill="#12141D" stroke="#252938" stroke-width="1"/>
+<text x="512" y="602" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#34D399" text-anchor="start">ENTREGUES (3)</text>
+<g transform="translate(512,618) scale(0.7500)"><circle fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="9"/><path fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8.5 12.2L10.8 14.5L15.8 9.5"/></g>
+<text x="540" y="632" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#F4F5F8" text-anchor="start">relatorio-2026.pdf · esboco.png · notas.txt</text>
+<text x="540" y="654" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9499B0" text-anchor="start">32,6 MB entregues com sucesso</text>
+<rect x="494" y="764" width="342" height="52" rx="16" ry="16" fill="#38BDF8"/>
+<g transform="translate(565.2,780.0) scale(0.8333)"><path fill="none" stroke="#04131C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20 11A8 8 0 0 0 6.3 5.3L4 7.5M4 4V7.5H7.5M4 13A8 8 0 0 0 17.7 18.7L20 16.5M20 20V16.5H16.5"/></g>
+<text x="593.2" y="795.25" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#04131C" text-anchor="start">Tentar os que falharam</text>
+<rect x="494" y="828" width="342" height="50" rx="16" ry="16" fill="#12141D" stroke="#4E546D" stroke-width="1.4"/>
+<text x="665.0" y="858.25" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#F4F5F8" text-anchor="middle">Concluir</text>
+  <text x="498" y="130" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="start">16:45</text>
+<circle cx="665" cy="124" r="7" fill="#050608"/>
+<rect x="784" y="123" width="3" height="6" rx="1" ry="1" fill="#FFFFFF" opacity="0.45"/>
+<rect x="789" y="121" width="3" height="8" rx="1" ry="1" fill="#FFFFFF"/>
+<rect x="794" y="119" width="3" height="10" rx="1" ry="1" fill="#FFFFFF"/>
+<rect x="804" y="119" width="24" height="11" rx="3" ry="3" fill="none" stroke="#FFFFFF" stroke-width="1.3"/>
+<rect x="806" y="121" width="17" height="7" rx="1.5" ry="1.5" fill="#FFFFFF"/>
+<rect x="829" y="122.5" width="2" height="4" rx="1" ry="1" fill="#FFFFFF"/>
+<rect x="610" y="926" width="110" height="4" rx="2" ry="2" fill="#FFFFFF" opacity="0.35"/>
+</g>
+</svg>

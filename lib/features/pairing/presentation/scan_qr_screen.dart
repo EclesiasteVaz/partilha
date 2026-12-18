@@ -7,8 +7,6 @@ import 'package:partilha/features/pairing/presentation/pairing_controller.dart';
 import 'package:partilha/features/pairing/presentation/pairing_state.dart';
 
 /// Screen displayed by the sender scanning the peer's pairing QR code.
-///
-/// Follows `features/pairing/FEATURE.md` §15 (releases camera on dispose/leave).
 class ScanQrScreen extends StatefulWidget {
   const ScanQrScreen({super.key, required this.controller, this.onPaired});
 
@@ -46,9 +44,9 @@ class _ScanQrScreenState extends State<ScanQrScreen> {
 
   void _handleBarcode(BarcodeCapture capture) {
     if (_hasScanned) return;
-    final barcodes = capture.barcodes;
-    for (final barcode in barcodes) {
-      final rawValue = barcode.rawValue;
+    final List<Barcode> barcodes = capture.barcodes;
+    for (final Barcode barcode in barcodes) {
+      final String? rawValue = barcode.rawValue;
       if (rawValue != null && rawValue.isNotEmpty) {
         _hasScanned = true;
         unawaited(widget.controller.onQrScanned(rawValue));
@@ -59,58 +57,35 @@ class _ScanQrScreenState extends State<ScanQrScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final AppColors colors = context.colors;
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Scan QR Code')),
+      appBar: AppBar(title: const Text('Ler código QR')),
       body: ListenableBuilder(
         listenable: widget.controller,
-        builder: (context, _) {
-          final state = widget.controller.state;
+        builder: (BuildContext context, _) {
+          final PairingState state = widget.controller.state;
 
           if (state is PairingStateValidating) {
-            return const Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  CircularProgressIndicator(),
-                  SizedBox(height: 16),
-                  Text('Validating connection...'),
-                ],
-              ),
-            );
-          }
-
-          if (state is PairingStateFailed) {
             return Center(
               child: Padding(
-                padding: const EdgeInsets.all(24),
+                padding: const EdgeInsets.all(AppSpacing.lg),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(
-                      Icons.error_outline,
-                      size: 48,
-                      color: context.colors.danger,
+                  children: <Widget>[
+                    TintedIconBadge(
+                      icon: AppIcons.shield,
+                      color: colors.primary,
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: AppSpacing.md),
                     Text(
-                      'Pairing Failed',
+                      'A validar ligação…',
                       style: context.textStyles.titleMedium,
                     ),
-                    const SizedBox(height: 8),
-                    Text(
-                      state.failure.userMessage,
-                      style: context.textStyles.bodyMedium.copyWith(
-                        color: context.colors.onSurfaceMuted,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 24),
-                    FilledButton(
-                      onPressed: () {
-                        _hasScanned = false;
-                        widget.controller.startScanning();
-                      },
-                      child: const Text('Scan Again'),
+                    const SizedBox(height: AppSpacing.md),
+                    const SizedBox(
+                      width: 180,
+                      child: LinearProgressIndicator(),
                     ),
                   ],
                 ),
@@ -118,39 +93,153 @@ class _ScanQrScreenState extends State<ScanQrScreen> {
             );
           }
 
-          return Stack(
-            children: [
-              MobileScanner(
-                controller: _scannerController,
-                onDetect: _handleBarcode,
-              ),
-              Center(
-                child: Container(
-                  width: 250,
-                  height: 250,
-                  decoration: BoxDecoration(
-                    border: Border.all(color: context.colors.primary, width: 3),
-                    borderRadius: BorderRadius.circular(16),
+          if (state is PairingStateFailed) {
+            return Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  maxWidth: AppSpacing.maxContentWidth,
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(AppSpacing.lg),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: <Widget>[
+                      TintedIconBadge(
+                        icon: AppIcons.error,
+                        color: colors.danger,
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                      Text(
+                        'Não foi possível emparelhar',
+                        style: context.textStyles.titleMedium,
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: AppSpacing.xs),
+                      Text(
+                        state.failure.userMessage,
+                        style: context.textStyles.bodyMedium.copyWith(
+                          color: colors.onSurfaceMuted,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: AppSpacing.lg),
+                      SizedBox(
+                        width: double.infinity,
+                        child: FilledButton.icon(
+                          onPressed: () {
+                            _hasScanned = false;
+                            widget.controller.startScanning();
+                          },
+                          icon: const AppIcon(
+                            AppIcons.scan,
+                            size: AppIconSizes.sm,
+                          ),
+                          label: const Text('Ler novamente'),
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                      SizedBox(
+                        width: double.infinity,
+                        child: OutlinedButton(
+                          onPressed: () => Navigator.of(context).maybePop(),
+                          child: const Text('Voltar'),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
+            );
+          }
+
+          return Stack(
+            children: <Widget>[
+              MobileScanner(
+                controller: _scannerController,
+                onDetect: _handleBarcode,
+                errorBuilder: (BuildContext context, MobileScannerException error) {
+                  return Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        maxWidth: AppSpacing.maxContentWidth,
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(AppSpacing.lg),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: <Widget>[
+                            TintedIconBadge(
+                              icon: AppIcons.camera,
+                              color: colors.warning,
+                            ),
+                            const SizedBox(height: AppSpacing.md),
+                            Text(
+                              'Sem acesso à câmara',
+                              style: context.textStyles.titleMedium,
+                              textAlign: TextAlign.center,
+                            ),
+                            const SizedBox(height: AppSpacing.xs),
+                            Text(
+                              'A câmara é usada apenas para ler o código QR de emparelhamento local.',
+                              style: context.textStyles.bodyMedium.copyWith(
+                                color: colors.onSurfaceMuted,
+                              ),
+                              textAlign: TextAlign.center,
+                            ),
+                            const SizedBox(height: AppSpacing.lg),
+                            SizedBox(
+                              width: double.infinity,
+                              child: OutlinedButton(
+                                onPressed: () =>
+                                    Navigator.of(context).maybePop(),
+                                child: const Text('Voltar'),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: _ScannerOverlay(color: colors.primary),
+                ),
+              ),
               Positioned(
-                bottom: 40,
-                left: 20,
-                right: 20,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 12,
-                    horizontal: 20,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.black.withValues(alpha: 0.7),
-                    borderRadius: BorderRadius.circular(24),
-                  ),
-                  child: const Text(
-                    'Point the camera at the receiving device’s QR code',
-                    style: TextStyle(color: Colors.white, fontSize: 14),
-                    textAlign: TextAlign.center,
+                bottom: AppSpacing.xl,
+                left: AppSpacing.md,
+                right: AppSpacing.md,
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 420),
+                    child: Card(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSpacing.md,
+                          vertical: AppSpacing.sm,
+                        ),
+                        child: Row(
+                          children: <Widget>[
+                            AppIcon(
+                              AppIcons.camera,
+                              size: AppIconSizes.md,
+                              color: colors.primary,
+                            ),
+                            const SizedBox(width: AppSpacing.sm),
+                            Expanded(
+                              child: Text(
+                                'Aponte para o código QR do dispositivo que está no modo Receber.',
+                                style: context.textStyles.bodySmall.copyWith(
+                                  color: colors.onSurface,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ),
@@ -160,4 +249,142 @@ class _ScanQrScreenState extends State<ScanQrScreen> {
       ),
     );
   }
+}
+
+class _ScannerOverlay extends StatefulWidget {
+  const _ScannerOverlay({required this.color});
+
+  final Color color;
+
+  @override
+  State<_ScannerOverlay> createState() => _ScannerOverlayState();
+}
+
+class _ScannerOverlayState extends State<_ScannerOverlay>
+    with SingleTickerProviderStateMixin {
+  AnimationController? _controller;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final bool animate = AppMotion.shouldAnimateAmbient(context);
+    if (animate && _controller == null) {
+      final AnimationController controller = AnimationController(
+        vsync: this,
+        duration: AppMotion.scanner,
+      );
+      unawaited(controller.repeat(reverse: true));
+      _controller = controller;
+    } else if (!animate && _controller != null) {
+      _controller?.dispose();
+      _controller = null;
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final AnimationController? controller = _controller;
+    if (controller == null) {
+      return CustomPaint(
+        painter: _ScannerCornersPainter(
+          color: widget.color,
+          laserProgress: 0.5,
+        ),
+      );
+    }
+
+    return AnimatedBuilder(
+      animation: controller,
+      builder: (BuildContext context, _) {
+        return CustomPaint(
+          painter: _ScannerCornersPainter(
+            color: widget.color,
+            laserProgress: Curves.easeInOut.transform(controller.value),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _ScannerCornersPainter extends CustomPainter {
+  const _ScannerCornersPainter({
+    required this.color,
+    required this.laserProgress,
+  });
+
+  final Color color;
+  final double laserProgress;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const double boxSize = 248;
+    const double r = 16;
+    const double leg = 32;
+    final Rect box = Rect.fromCenter(
+      center: size.center(Offset.zero),
+      width: boxSize,
+      height: boxSize,
+    );
+
+    final Path scrimPath = Path()
+      ..addRect(Offset.zero & size)
+      ..addRRect(RRect.fromRectAndRadius(box, const Radius.circular(r)))
+      ..fillType = PathFillType.evenOdd;
+    canvas.drawPath(
+      scrimPath,
+      Paint()..color = Colors.black.withValues(alpha: 0.56),
+    );
+
+    final Paint paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 4
+      ..strokeCap = StrokeCap.round;
+
+    final double left = box.left;
+    final double top = box.top;
+    final double right = box.right;
+    final double bottom = box.bottom;
+
+    final Path path = Path()
+      ..moveTo(left, top + leg)
+      ..lineTo(left, top + r)
+      ..quadraticBezierTo(left, top, left + r, top)
+      ..lineTo(left + leg, top)
+      ..moveTo(right - leg, top)
+      ..lineTo(right - r, top)
+      ..quadraticBezierTo(right, top, right, top + r)
+      ..lineTo(right, top + leg)
+      ..moveTo(right, bottom - leg)
+      ..lineTo(right, bottom - r)
+      ..quadraticBezierTo(right, bottom, right - r, bottom)
+      ..lineTo(right - leg, bottom)
+      ..moveTo(left + leg, bottom)
+      ..lineTo(left + r, bottom)
+      ..quadraticBezierTo(left, bottom, left, bottom - r)
+      ..lineTo(left, bottom - leg);
+
+    canvas.drawPath(path, paint);
+
+    final double laserY = top + 20 + (boxSize - 40) * laserProgress;
+    canvas.drawLine(
+      Offset(left + 16, laserY),
+      Offset(right - 16, laserY),
+      Paint()
+        ..color = color.withValues(alpha: 0.85)
+        ..strokeWidth = 2
+        ..strokeCap = StrokeCap.round,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _ScannerCornersPainter oldDelegate) =>
+      oldDelegate.color != color || oldDelegate.laserProgress != laserProgress;
 }

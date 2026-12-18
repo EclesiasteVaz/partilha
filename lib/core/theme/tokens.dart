@@ -46,17 +46,17 @@ abstract final class AppSpacing {
 
 /// Corner radius scale.
 abstract final class AppRadii {
-  /// 4pt. Chips and badges.
+  /// 4pt. Compact chips and badges.
   static const double xs = 4;
 
-  /// 8pt. Buttons and inputs.
-  static const double sm = 8;
+  /// 14pt. Buttons and inputs.
+  static const double sm = 14;
 
-  /// 12pt. Cards.
-  static const double md = 12;
+  /// 20pt. Cards and list rows.
+  static const double md = 20;
 
-  /// 16pt. Sheets and large surfaces.
-  static const double lg = 16;
+  /// 28pt. Hero cards, QR surfaces and sheets.
+  static const double lg = 28;
 
   /// Fully rounded, for pills and avatars.
   static const double full = 999;

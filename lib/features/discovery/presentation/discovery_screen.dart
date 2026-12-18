@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:partilha/core/di/di.dart';
 import 'package:partilha/core/errors/failure.dart';
@@ -10,12 +11,6 @@ import 'package:partilha/features/file_transfer/domain/domain.dart';
 import 'package:partilha/features/file_transfer/presentation/presentation.dart';
 
 /// Finds nearby Partilha receivers.
-///
-/// This is the first step of sending files (§5): the user searches for
-/// receivers, sees which ones are available, and selects one. No file
-/// selection happens here. The search is single-shot on demand (manual refresh),
-/// and that limitation is the deliberate trade-off described in
-/// `features/discovery/FEATURE.md` §34.2.
 class DiscoveryScreen extends StatefulWidget {
   const DiscoveryScreen({required this.controller, super.key});
 
@@ -29,8 +24,6 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
   @override
   void initState() {
     super.initState();
-    // Search when the screen appears. A build-time search would run on every
-    // rebuild, so defer to the first frame (§80).
     WidgetsBinding.instance.addPostFrameCallback((_) {
       unawaited(widget.controller.search());
     });
@@ -45,11 +38,11 @@ class _DiscoveryScreenState extends State<DiscoveryScreen> {
 
         return Scaffold(
           appBar: AppBar(
-            title: const Text('Find devices nearby'),
-            actions: [
+            title: const Text('Enviar para'),
+            actions: <Widget>[
               IconButton(
-                tooltip: 'Scan QR Code',
-                icon: const Icon(Icons.qr_code_scanner),
+                tooltip: 'Ler código QR',
+                icon: const AppIcon(AppIcons.scan, size: AppIconSizes.md),
                 onPressed: () {
                   pushRoute(context, AppRoute.scanQr);
                 },
@@ -80,22 +73,28 @@ class _Body extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return switch (state.status) {
-      DiscoveryStatus.initial ||
-      DiscoveryStatus.discovering => const _Scanning(),
-      DiscoveryStatus.empty => _Empty(onScan: controller.search),
+    final Widget child = switch (state.status) {
+      DiscoveryStatus.initial || DiscoveryStatus.discovering => const _Scanning(
+        key: ValueKey<String>('scanning'),
+      ),
+      DiscoveryStatus.empty => _Empty(
+        key: const ValueKey<String>('empty'),
+        onScan: controller.search,
+      ),
       DiscoveryStatus.error => _Error(
+        key: const ValueKey<String>('error'),
         error: state.error,
         onRetry: controller.search,
       ),
-      DiscoveryStatus.stopped => _Stopped(onScan: controller.search),
+      DiscoveryStatus.stopped => _Stopped(
+        key: const ValueKey<String>('stopped'),
+        onScan: controller.search,
+      ),
       DiscoveryStatus.devicesFound => _DeviceList(
+        key: const ValueKey<String>('devices'),
         devices: state.devices,
         onRefresh: controller.search,
         onDeviceSelected: (DiscoveredDevice device) {
-          // Projected here, at the boundary, rather than handing the discovery
-          // entity over: transfer must not depend on untrusted advertised
-          // capabilities (`features/discovery/FEATURE.md` §26).
           injectionContainer.resolve<TransferController>().setDestination(
             TransferDestination(
               deviceId: device.deviceId,
@@ -104,33 +103,83 @@ class _Body extends StatelessWidget {
               port: device.port,
             ),
           );
-          pushRoute(context, AppRoute.transfer);
+          pushRoute(context, AppRoute.scanQr);
         },
       ),
     };
+
+    return AnimatedSwitcher(
+      duration: AppMotion.normal,
+      switchInCurve: AppMotion.standardCurve,
+      switchOutCurve: AppMotion.standardCurve,
+      child: child,
+    );
   }
 }
 
 class _Scanning extends StatelessWidget {
-  const _Scanning();
+  const _Scanning({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final AppColors colors = context.colors;
+    final double width = MediaQuery.sizeOf(context).width;
+
     return Padding(
-      padding: const EdgeInsets.all(AppSpacing.md),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSpacing.pageHorizontal(width),
+        vertical: AppSpacing.md,
+      ),
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
-          const CircularProgressIndicator(),
-          const SizedBox(height: AppSpacing.md),
-          Text(
-            'Looking for nearby devices',
-            style: context.textStyles.titleMedium,
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: <Widget>[
+                RadarPulse(
+                  size: 180,
+                  color: colors.primary,
+                  child: Container(
+                    width: 78,
+                    height: 78,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: colors.primary.withValues(alpha: 0.14),
+                      border: Border.all(color: colors.primary),
+                    ),
+                    child: Center(
+                      child: AppIcon(
+                        AppIcons.radar,
+                        size: AppIconSizes.lg,
+                        color: colors.primary,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.lg),
+                Text(
+                  'A procurar dispositivos…',
+                  style: context.textStyles.titleLarge,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                Text(
+                  'Abra o modo Receber no outro dispositivo, na mesma rede Wi-Fi.',
+                  style: context.textStyles.bodyMedium.copyWith(
+                    color: colors.onSurfaceMuted,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
           ),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            'Make sure the receiver is ready.',
-            style: context.textStyles.bodySmall,
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: () => pushRoute(context, AppRoute.scanQr),
+              icon: const AppIcon(AppIcons.scan, size: AppIconSizes.sm),
+              label: const Text('Ler código QR'),
+            ),
           ),
         ],
       ),
@@ -139,31 +188,109 @@ class _Scanning extends StatelessWidget {
 }
 
 class _Empty extends StatelessWidget {
-  const _Empty({required this.onScan});
+  const _Empty({required this.onScan, super.key});
 
   final Future<void> Function() onScan;
 
   @override
   Widget build(BuildContext context) {
+    final AppColors colors = context.colors;
+    final double width = MediaQuery.sizeOf(context).width;
+
     return Padding(
-      padding: const EdgeInsets.all(AppSpacing.md),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSpacing.pageHorizontal(width),
+        vertical: AppSpacing.md,
+      ),
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
-          const AppIcon(AppIcons.device, size: AppIconSizes.xl),
-          const SizedBox(height: AppSpacing.md),
-          Text('No devices found', style: context.textStyles.titleMedium),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            'Try again once the receiver has started advertising.',
-            style: context.textStyles.bodySmall,
-            textAlign: TextAlign.center,
+          Expanded(
+            child: Center(
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: <Widget>[
+                    TintedIconBadge(
+                      icon: AppIcons.wifi,
+                      color: colors.onSurfaceMuted,
+                      borderColor: colors.outline,
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    Text(
+                      'Nenhum dispositivo encontrado',
+                      style: context.textStyles.titleMedium,
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: AppSpacing.xs),
+                    Text(
+                      'Confirme dois pontos antes de tentar de novo:',
+                      style: context.textStyles.bodySmall,
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(AppSpacing.md),
+                        child: Column(
+                          children: <Widget>[
+                            Row(
+                              children: <Widget>[
+                                AppIcon(
+                                  AppIcons.completed,
+                                  size: AppIconSizes.sm,
+                                  color: colors.primary,
+                                ),
+                                const SizedBox(width: AppSpacing.sm),
+                                Expanded(
+                                  child: Text(
+                                    'Ambos os dispositivos no mesmo Wi-Fi',
+                                    style: context.textStyles.bodyMedium,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: AppSpacing.sm),
+                            Row(
+                              children: <Widget>[
+                                AppIcon(
+                                  AppIcons.completed,
+                                  size: AppIconSizes.sm,
+                                  color: colors.primary,
+                                ),
+                                const SizedBox(width: AppSpacing.sm),
+                                Expanded(
+                                  child: Text(
+                                    'Ecrã «Receber» aberto no outro dispositivo',
+                                    style: context.textStyles.bodyMedium,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
-          const SizedBox(height: AppSpacing.md),
-          FilledButton.icon(
-            onPressed: onScan,
-            icon: const AppIcon(AppIcons.retry, size: AppIconSizes.sm),
-            label: const Text('Search again'),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              onPressed: onScan,
+              icon: const AppIcon(AppIcons.retry, size: AppIconSizes.sm),
+              label: const Text('Procurar novamente'),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: () => pushRoute(context, AppRoute.scanQr),
+              icon: const AppIcon(AppIcons.scan, size: AppIconSizes.sm),
+              label: const Text('Ler código QR'),
+            ),
           ),
         ],
       ),
@@ -172,33 +299,59 @@ class _Empty extends StatelessWidget {
 }
 
 class _Error extends StatelessWidget {
-  const _Error({required this.error, required this.onRetry});
+  const _Error({required this.error, required this.onRetry, super.key});
 
   final Failure? error;
   final Future<void> Function() onRetry;
 
   @override
   Widget build(BuildContext context) {
-    final String message = error?.userMessage ?? 'Discovery failed.';
+    final AppColors colors = context.colors;
+    final String message = error?.userMessage ?? 'A procura falhou.';
+    final double width = MediaQuery.sizeOf(context).width;
+
     return Padding(
-      padding: const EdgeInsets.all(AppSpacing.md),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSpacing.pageHorizontal(width),
+        vertical: AppSpacing.md,
+      ),
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
-          const AppIcon(AppIcons.error, size: AppIconSizes.xl),
-          const SizedBox(height: AppSpacing.md),
-          Text('Could not find devices', style: context.textStyles.titleMedium),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            message,
-            style: context.textStyles.bodySmall,
-            textAlign: TextAlign.center,
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: <Widget>[
+                TintedIconBadge(icon: AppIcons.error, color: colors.danger),
+                const SizedBox(height: AppSpacing.md),
+                Text(
+                  'Não foi possível procurar',
+                  style: context.textStyles.titleMedium,
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                Text(
+                  message,
+                  style: context.textStyles.bodySmall,
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
           ),
-          const SizedBox(height: AppSpacing.md),
-          FilledButton.icon(
-            onPressed: onRetry,
-            icon: const AppIcon(AppIcons.retry, size: AppIconSizes.sm),
-            label: const Text('Retry'),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              onPressed: onRetry,
+              icon: const AppIcon(AppIcons.retry, size: AppIconSizes.sm),
+              label: const Text('Tentar novamente'),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: () => pushRoute(context, AppRoute.scanQr),
+              icon: const AppIcon(AppIcons.scan, size: AppIconSizes.sm),
+              label: const Text('Ler código QR'),
+            ),
           ),
         ],
       ),
@@ -207,31 +360,49 @@ class _Error extends StatelessWidget {
 }
 
 class _Stopped extends StatelessWidget {
-  const _Stopped({required this.onScan});
+  const _Stopped({required this.onScan, super.key});
 
   final Future<void> Function() onScan;
 
   @override
   Widget build(BuildContext context) {
+    final AppColors colors = context.colors;
+    final double width = MediaQuery.sizeOf(context).width;
+
     return Padding(
-      padding: const EdgeInsets.all(AppSpacing.md),
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSpacing.pageHorizontal(width),
+        vertical: AppSpacing.md,
+      ),
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
         children: <Widget>[
-          const AppIcon(AppIcons.device, size: AppIconSizes.xl),
-          const SizedBox(height: AppSpacing.md),
-          Text('Search stopped', style: context.textStyles.titleMedium),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            'Start another search when you are ready.',
-            style: context.textStyles.bodySmall,
-            textAlign: TextAlign.center,
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: <Widget>[
+                TintedIconBadge(
+                  icon: AppIcons.wifi,
+                  color: colors.onSurfaceMuted,
+                  borderColor: colors.outline,
+                ),
+                const SizedBox(height: AppSpacing.md),
+                Text('Procura parada', style: context.textStyles.titleMedium),
+                const SizedBox(height: AppSpacing.xs),
+                Text(
+                  'Inicie uma nova procura quando estiver pronto.',
+                  style: context.textStyles.bodySmall,
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
           ),
-          const SizedBox(height: AppSpacing.md),
-          FilledButton.icon(
-            onPressed: onScan,
-            icon: const AppIcon(AppIcons.retry, size: AppIconSizes.sm),
-            label: const Text('Search again'),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              onPressed: onScan,
+              icon: const AppIcon(AppIcons.retry, size: AppIconSizes.sm),
+              label: const Text('Procurar novamente'),
+            ),
           ),
         ],
       ),
@@ -244,6 +415,7 @@ class _DeviceList extends StatelessWidget {
     required this.devices,
     required this.onRefresh,
     this.onDeviceSelected,
+    super.key,
   });
 
   final List<DiscoveredDevice> devices;
@@ -252,61 +424,132 @@ class _DeviceList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: <Widget>[
-        Padding(
-          padding: const EdgeInsets.all(AppSpacing.md),
-          child: Row(
-            children: <Widget>[
-              Expanded(
-                child: Text(
-                  'Devices found',
-                  style: context.textStyles.titleMedium,
-                ),
-              ),
-              IconButton(
-                onPressed: onRefresh,
-                icon: const AppIcon(AppIcons.retry, size: AppIconSizes.md),
-                tooltip: 'Refresh',
-              ),
-            ],
-          ),
-        ),
-        Expanded(
-          child: ListView.separated(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-            itemCount: devices.length,
-            separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.sm),
-            itemBuilder: (BuildContext context, int index) {
-              final DiscoveredDevice device = devices[index];
-              return Card(
-                child: ListTile(
-                  leading: const AppIcon(
-                    AppIcons.device,
-                    size: AppIconSizes.md,
+    final AppColors colors = context.colors;
+    final double width = MediaQuery.sizeOf(context).width;
+    final String countLabel = devices.length == 1
+        ? '1 dispositivo próximo'
+        : '${devices.length} dispositivos próximos';
+
+    return Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: AppSpacing.pageHorizontal(width),
+      ),
+      child: Column(
+        children: <Widget>[
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+            child: Row(
+              children: <Widget>[
+                Expanded(
+                  child: Text(
+                    countLabel,
+                    style: context.textStyles.bodyMedium.copyWith(
+                      color: colors.onSurfaceMuted,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
-                  title: Text(device.deviceName),
-                  // The address is untrusted (§26) but useful for debugging in
-                  // a local network. Do not put it on a primary line where a user
-                  // could mistake it for an identity.
-                  subtitle: Text(
-                    '${device.address}:${device.port}',
-                    style: context.textStyles.bodySmall,
-                  ),
-                  // Tapping a row selects the destination and moves on. The
-                  // into the transfer feature. The row is tappable in appearance
-                  // only for now to keep the list usable on desktop.
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () {
-                    onDeviceSelected?.call(device);
-                  },
                 ),
-              );
-            },
+                TextButton.icon(
+                  onPressed: onRefresh,
+                  icon: const AppIcon(AppIcons.retry, size: AppIconSizes.sm),
+                  label: const Text('Atualizar'),
+                ),
+              ],
+            ),
           ),
-        ),
-        const SizedBox(height: AppSpacing.md),
-      ],
+          Expanded(
+            child: ListView(
+              children: <Widget>[
+                ...devices.map(
+                  (DiscoveredDevice device) => Padding(
+                    padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                    child: FadeSlideEntrance(
+                      offsetY: 10,
+                      child: Card(
+                        child: ListTile(
+                          leading: Container(
+                            width: 44,
+                            height: 44,
+                            decoration: BoxDecoration(
+                              color: colors.surface,
+                              borderRadius: BorderRadius.circular(AppRadii.sm),
+                            ),
+                            child: Center(
+                              child: AppIcon(
+                                AppIcons.device,
+                                size: AppIconSizes.md,
+                                color: colors.primary,
+                              ),
+                            ),
+                          ),
+                          title: Text(
+                            device.deviceName,
+                            style: context.textStyles.titleSmall,
+                          ),
+                          subtitle: Text(
+                            'Pronto a receber',
+                            style: context.textStyles.bodySmall,
+                          ),
+                          trailing: AppIcon(
+                            AppIcons.chevronRight,
+                            size: AppIconSizes.md,
+                            color: colors.onSurfaceMuted,
+                          ),
+                          onTap: () {
+                            onDeviceSelected?.call(device);
+                          },
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(AppSpacing.md),
+                    child: Row(
+                      children: <Widget>[
+                        AppIcon(
+                          AppIcons.qrCode,
+                          size: AppIconSizes.md,
+                          color: colors.primary,
+                        ),
+                        const SizedBox(width: AppSpacing.sm),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: <Widget>[
+                              Text(
+                                'O próximo passo pede o código QR',
+                                style: context.textStyles.titleSmall,
+                              ),
+                              const SizedBox(height: AppSpacing.xxs),
+                              Text(
+                                'Garante que envia para o dispositivo certo.',
+                                style: context.textStyles.bodySmall,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: () => pushRoute(context, AppRoute.scanQr),
+              icon: const AppIcon(AppIcons.scan, size: AppIconSizes.sm),
+              label: const Text('Ler código QR'),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+        ],
+      ),
     );
   }
 }

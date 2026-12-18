@@ -10,7 +10,7 @@ void main() {
 
       expect(route.value, AppRoute.transfer);
       expect(route.stack, <AppRoute>[
-        AppRoute.settings,
+        AppRoute.home,
         AppRoute.send,
         AppRoute.transfer,
       ]);
@@ -21,7 +21,7 @@ void main() {
 
       route.push(AppRoute.send);
 
-      expect(route.stack, <AppRoute>[AppRoute.settings, AppRoute.send]);
+      expect(route.stack, <AppRoute>[AppRoute.home, AppRoute.send]);
     });
   });
 
@@ -40,7 +40,7 @@ void main() {
       final CurrentRoute route = CurrentRoute();
 
       expect(route.pop(), isFalse);
-      expect(route.value, AppRoute.settings);
+      expect(route.value, AppRoute.home);
     });
 
     test('unwinds all the way back to the root', () {
@@ -51,7 +51,7 @@ void main() {
       expect(route.pop(), isTrue);
       expect(route.pop(), isTrue);
       expect(route.pop(), isFalse);
-      expect(route.value, AppRoute.settings);
+      expect(route.value, AppRoute.home);
     });
   });
 
@@ -63,7 +63,7 @@ void main() {
 
       route.go(AppRoute.transfer);
 
-      expect(route.stack, <AppRoute>[AppRoute.settings, AppRoute.transfer]);
+      expect(route.stack, <AppRoute>[AppRoute.home, AppRoute.transfer]);
     });
 
     test('does not notify when the route is already showing', () {
@@ -71,7 +71,7 @@ void main() {
       int notifications = 0;
       route.addListener(() => notifications++);
 
-      route.go(AppRoute.settings);
+      route.go(AppRoute.home);
 
       expect(notifications, 0);
     });

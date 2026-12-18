@@ -38,6 +38,28 @@ abstract final class AppIcons {
   /// A single file.
   static const IconData file = HugeIcons.strokeRoundedFile01;
 
+  /// An image file.
+  static const IconData image = HugeIcons.strokeRoundedImage01;
+
+  /// A video file.
+  static const IconData video = HugeIcons.strokeRoundedVideo01;
+
+  /// An archive / compressed file.
+  static const IconData archive = HugeIcons.strokeRoundedFileZip;
+
+  /// Returns the most fitting icon for [fileName] based on its extension.
+  static IconData forFileName(String fileName) {
+    final int dot = fileName.lastIndexOf('.');
+    if (dot < 0 || dot == fileName.length - 1) return file;
+    final String ext = fileName.substring(dot + 1).toLowerCase();
+    return switch (ext) {
+      'png' || 'jpg' || 'jpeg' || 'webp' || 'gif' || 'heic' || 'svg' => image,
+      'mp4' || 'mov' || 'mkv' || 'avi' || 'webm' || 'm4v' => video,
+      'zip' || 'tar' || 'gz' || 'rar' || '7z' => archive,
+      _ => file,
+    };
+  }
+
   /// A folder. Not used for transfer; folder transfer is out of MVP scope
   /// (`AGENTS.md` §25), this is only for navigating a source folder.
   static const IconData folder = HugeIcons.strokeRoundedFolder01;
@@ -67,6 +89,22 @@ abstract final class AppIcons {
   /// Bluetooth transport indicator.
   static const IconData bluetooth = HugeIcons.strokeRoundedBluetooth;
 
+  /// Local network / Wi-Fi indicator.
+  static const IconData wifi = HugeIcons.strokeRoundedWifi01;
+
+  /// Nearby radar discovery and visibility indicator.
+  static const IconData radar = HugeIcons.strokeRoundedRadar01;
+
+  /// Verified pairing / security indicator.
+  static const IconData shield = HugeIcons.strokeRoundedShield01;
+
+  /// Camera access indicator.
+  static const IconData camera = HugeIcons.strokeRoundedCamera01;
+
+  /// Open a received file in an external app.
+  static const IconData openExternal =
+      HugeIcons.strokeRoundedSquareArrowUpRight;
+
   // Status
   /// Something failed.
   static const IconData error = HugeIcons.strokeRoundedAlert02;
@@ -86,6 +124,15 @@ abstract final class AppIcons {
 
   /// Navigate back.
   static const IconData back = HugeIcons.strokeRoundedArrowLeft01;
+
+  /// Navigate forward in a list or card.
+  static const IconData chevronRight = HugeIcons.strokeRoundedArrowRight01;
+
+  /// Collapse an expandable section.
+  static const IconData chevronUp = HugeIcons.strokeRoundedArrowUp01;
+
+  /// Expand a collapsible section.
+  static const IconData chevronDown = HugeIcons.strokeRoundedArrowDown01;
 
   // Metadata
   /// A queued transfer has not started yet.

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920">
+  <defs>
+
+  </defs>
+  <rect width="1440" height="920" fill="#06070B"/>
+<rect x="48" y="36" width="1344" height="72" rx="18" ry="18" fill="#2F240D" stroke="#FBBF24" stroke-width="1.5"/>
+<g transform="translate(70,59) scale(1.0833)"><path fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.8L2.8 19.5H21.2L12 3.8Z"/><path fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 10V13.8M12 16.8V17"/></g>
+<text x="110" y="66" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#FBBF24" text-anchor="start">EXPLORAÇÃO FUTURA — FORA DO MVP ATUAL (REQUER APROVAÇÃO)</text>
+<text x="110" y="88" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#F4F5F8" text-anchor="start">Ideias inspiradoras para ir além após o MVP. Não existem na arquitetura atual nem devem ser implementadas sem aprovação explícita.</text>
+<rect x="48" y="138" width="656" height="350" rx="24" ry="24" fill="#12141D" stroke="#4E546D" stroke-width="1.2"/>
+<rect x="510" y="158" width="144.8" height="26" rx="13.0" ry="13.0" fill="#2F240D"/>
+<g transform="translate(518,164.0) scale(0.5833)"><path fill="none" stroke="#FBBF24" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="M12 3.8L2.8 19.5H21.2L12 3.8Z"/><path fill="none" stroke="#FBBF24" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="M12 10V13.8M12 16.8V17"/></g>
+<text x="536" y="175.0" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#FBBF24" text-anchor="start">Requer aprovação</text>
+<rect x="72" y="158" width="42" height="42" rx="12" ry="12" fill="#1E2230"/>
+<g transform="translate(83,169) scale(0.8333)"><rect fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" x="3" y="4" width="18" height="12" rx="2"/><path fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8 20H16M12 16V20"/></g>
+<text x="126" y="185" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#F4F5F8" text-anchor="start">1. Arrastar e Largar (Drag &amp; Drop) no macOS</text>
+<text x="72" y="228" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9499B0" text-anchor="start">Largar ficheiros em qualquer ponto da janela ou diretamente</text>
+<text x="72" y="247" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9499B0" text-anchor="start">sobre um dispositivo na barra lateral para iniciar preparação.</text>
+<rect x="72" y="270" width="608" height="194" rx="16" ry="16" fill="#0A0B10" stroke="#252938" stroke-width="1"/>
+<rect x="736" y="138" width="656" height="350" rx="24" ry="24" fill="#12141D" stroke="#4E546D" stroke-width="1.2"/>
+<rect x="1198" y="158" width="144.8" height="26" rx="13.0" ry="13.0" fill="#2F240D"/>
+<g transform="translate(1206,164.0) scale(0.5833)"><path fill="none" stroke="#FBBF24" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="M12 3.8L2.8 19.5H21.2L12 3.8Z"/><path fill="none" stroke="#FBBF24" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="M12 10V13.8M12 16.8V17"/></g>
+<text x="1224" y="175.0" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#FBBF24" text-anchor="start">Requer aprovação</text>
+<rect x="760" y="158" width="42" height="42" rx="12" ry="12" fill="#1E2230"/>
+<g transform="translate(771,169) scale(0.8333)"><path fill="none" stroke="#F43F8E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 16V6.5C4 5.4 4.9 4.5 6 4.5H18C19.1 4.5 20 5.4 20 6.5V16M2.5 16H21.5L20 19.5H4L2.5 16Z"/></g>
+<text x="814" y="185" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#F4F5F8" text-anchor="start">2. Barra de Menus (macOS)</text>
+<text x="760" y="228" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9499B0" text-anchor="start">Popover compacto junto ao relógio para ativar «Receber»</text>
+<text x="760" y="247" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9499B0" text-anchor="start">num clique ou enviar rapidamente sem abrir a janela completa.</text>
+<rect x="760" y="270" width="608" height="194" rx="16" ry="16" fill="#0A0B10" stroke="#252938" stroke-width="1"/>
+<rect x="48" y="518" width="656" height="350" rx="24" ry="24" fill="#12141D" stroke="#4E546D" stroke-width="1.2"/>
+<rect x="510" y="538" width="144.8" height="26" rx="13.0" ry="13.0" fill="#2F240D"/>
+<g transform="translate(518,544.0) scale(0.5833)"><path fill="none" stroke="#FBBF24" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="M12 3.8L2.8 19.5H21.2L12 3.8Z"/><path fill="none" stroke="#FBBF24" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="M12 10V13.8M12 16.8V17"/></g>
+<text x="536" y="555.0" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#FBBF24" text-anchor="start">Requer aprovação</text>
+<rect x="72" y="538" width="42" height="42" rx="12" ry="12" fill="#1E2230"/>
+<g transform="translate(83,549) scale(0.8333)"><circle fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="2.5"/><path fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7.8 7.8A6 6 0 0 0 7.8 16.2M16.2 7.8A6 6 0 0 1 16.2 16.2M4.9 4.9A10 10 0 0 0 4.9 19.1M19.1 4.9A10 10 0 0 1 19.1 19.1"/></g>
+<text x="126" y="565" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#F4F5F8" text-anchor="start">3. Envio para Múltiplos Destinos em Simultâneo</text>
+<text x="72" y="608" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9499B0" text-anchor="start">Selecionar 2 ou mais dispositivos próximos e enviar o mesmo</text>
+<text x="72" y="627" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9499B0" text-anchor="start">conjunto de ficheiros com progresso independente por destino.</text>
+<rect x="72" y="650" width="608" height="194" rx="16" ry="16" fill="#0A0B10" stroke="#252938" stroke-width="1"/>
+<rect x="736" y="518" width="656" height="350" rx="24" ry="24" fill="#12141D" stroke="#4E546D" stroke-width="1.2"/>
+<rect x="1198" y="538" width="144.8" height="26" rx="13.0" ry="13.0" fill="#2F240D"/>
+<g transform="translate(1206,544.0) scale(0.5833)"><path fill="none" stroke="#FBBF24" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="M12 3.8L2.8 19.5H21.2L12 3.8Z"/><path fill="none" stroke="#FBBF24" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="M12 10V13.8M12 16.8V17"/></g>
+<text x="1224" y="555.0" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#FBBF24" text-anchor="start">Requer aprovação</text>
+<rect x="760" y="538" width="42" height="42" rx="12" ry="12" fill="#1E2230"/>
+<g transform="translate(771,549) scale(0.8333)"><path fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3.5 7C3.5 5.9 4.4 5 5.5 5H9.5L11.5 7.5H18.5C19.6 7.5 20.5 8.4 20.5 9.5V17.5C20.5 18.6 19.6 19.5 18.5 19.5H5.5C4.4 19.5 3.5 18.6 3.5 17.5V7Z"/></g>
+<text x="814" y="565" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="16.5" font-weight="700" fill="#F4F5F8" text-anchor="start">4. Seleção de Pastas</text>
+<text x="760" y="608" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9499B0" text-anchor="start">Suportar envio de pastas inteiras preservando hierarquia</text>
+<text x="760" y="627" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9499B0" text-anchor="start">(atualmente interdito no MVP por AGENTS.md §25).</text>
+<rect x="760" y="650" width="608" height="194" rx="16" ry="16" fill="#0A0B10" stroke="#252938" stroke-width="1"/>
+<rect x="96" y="294" width="560" height="146" rx="14" ry="14" fill="#0F293A" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="7 7"/>
+<g transform="translate(358,324) scale(1.4167)"><path fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 16V4M12 4L7.5 8.5M12 4L16.5 8.5M4 17V18.5C4 19.6 4.9 20.5 6 20.5H18C19.1 20.5 20 19.6 20 18.5V17"/></g>
+<text x="376" y="384" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#F4F5F8" text-anchor="middle">Largue 4 ficheiros aqui para enviar a Pixel 8 · Bruno</text>
+<text x="376" y="408" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#38BDF8" text-anchor="middle">A preparar pré-visualização instantânea…</text>
+<rect x="780" y="282" width="568" height="26" rx="6" ry="6" fill="#1E2230"/>
+<text x="1290" y="299" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#9499B0" text-anchor="end">16:45  Wi-Fi</text>
+<g transform="translate(1180,287) scale(0.6667)"><path fill="none" stroke="#F43F8E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 16V4M12 4L7.5 8.5M12 4L16.5 8.5M4 17V18.5C4 19.6 4.9 20.5 6 20.5H18C19.1 20.5 20 19.6 20 18.5V17"/></g>
+<rect x="1040" y="316" width="290" height="134" rx="14" ry="14" fill="#12141D" stroke="#4E546D" stroke-width="1"/>
+<text x="1058" y="342" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#F4F5F8" text-anchor="start">Partilha · Visível</text>
+<rect x="1214" y="325" width="54.0" height="22" rx="11.0" ry="11.0" fill="#321327"/>
+<text x="1224" y="340.0" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#F43F8E" text-anchor="start">Ativo</text>
+<rect x="1058" y="358" width="254" height="36" rx="10" ry="10" fill="#38BDF8"/>
+<text x="1185.0" y="380.375" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#04131C" text-anchor="middle">Enviar ficheiros…</text>
+<rect x="1058" y="402" width="254" height="34" rx="10" ry="10" fill="#1E2230"/>
+<text x="1185.0" y="423.2" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#F4F5F8" text-anchor="middle">Abrir janela principal</text>
+<rect x="96" y="676" width="138.0" height="32" rx="16.0" ry="16.0" fill="#0F293A"/>
+<g transform="translate(104,685.0) scale(0.5833)"><circle fill="none" stroke="#38BDF8" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="9"/><path fill="none" stroke="#38BDF8" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="M8.5 12.2L10.8 14.5L15.8 9.5"/></g>
+<text x="122" y="696.0" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#38BDF8" text-anchor="start">Pixel 8 · Bruno</text>
+<rect x="252" y="676" width="151.6" height="32" rx="16.0" ry="16.0" fill="#0F293A"/>
+<g transform="translate(260,685.0) scale(0.5833)"><circle fill="none" stroke="#38BDF8" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="9"/><path fill="none" stroke="#38BDF8" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="M8.5 12.2L10.8 14.5L15.8 9.5"/></g>
+<text x="278" y="696.0" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#38BDF8" text-anchor="start">MacBook Air · Ana</text>
+<rect x="428" y="676" width="110.8" height="32" rx="16.0" ry="16.0" fill="#1E2230"/>
+<g transform="translate(436,685.0) scale(0.5833)"><path fill="none" stroke="#9499B0" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="M12 5V19M5 12H19"/></g>
+<text x="454" y="696.0" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#9499B0" text-anchor="start">iPad · Sala</text>
+<text x="96" y="738" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="400" fill="#F4F5F8" text-anchor="start">Pixel 8 · Bruno — 82% · 24 MB/s</text>
+<rect x="96" y="750" width="560" height="6" rx="3.0" ry="3.0" fill="#1E2230"/>
+<rect x="96" y="750" width="459.2" height="6" rx="3.0" ry="3.0" fill="#38BDF8"/>
+<text x="96" y="782" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="400" fill="#F4F5F8" text-anchor="start">MacBook Air · Ana — 45% · 14 MB/s</text>
+<rect x="96" y="794" width="560" height="6" rx="3.0" ry="3.0" fill="#1E2230"/>
+<rect x="96" y="794" width="252.0" height="6" rx="3.0" ry="3.0" fill="#34D399"/>
+<rect x="784" y="678" width="560" height="74" rx="16" ry="16" fill="#12141D" stroke="#252938" stroke-width="1"/>
+<rect x="802" y="695" width="40" height="40" rx="12" ry="12" fill="#2F240D"/>
+<g transform="translate(812,705) scale(0.8333)"><path fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3.5 7C3.5 5.9 4.4 5 5.5 5H9.5L11.5 7.5H18.5C19.6 7.5 20.5 8.4 20.5 9.5V17.5C20.5 18.6 19.6 19.5 18.5 19.5H5.5C4.4 19.5 3.5 18.6 3.5 17.5V7Z"/></g>
+<text x="856" y="712" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#F4F5F8" text-anchor="start">Fotos-Casamento-2026/</text>
+<text x="856" y="732" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9499B0" text-anchor="start">142 ficheiros · 1,84 GB · Estrutura preservada</text>
+<text x="784" y="790" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#FBBF24" text-anchor="start">Nota: requer alteração explícita de âmbito em AGENTS.md §25 e protocolo.</text>
+</svg>

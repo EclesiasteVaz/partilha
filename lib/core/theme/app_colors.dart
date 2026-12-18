@@ -125,23 +125,23 @@ class AppColors extends ThemeExtension<AppColors> {
   /// pure black against saturated neon reads harsh, and OLED smear on a dark
   /// scroll is visible on scroll-up.
   static const AppColors neonDark = AppColors(
-    surface: Color(0xFF0B0B12),
-    onSurface: Color(0xFFF0F0F5),
-    surfaceMuted: Color(0xFF16161F),
-    onSurfaceMuted: Color(0xFFA0A0B0),
-    outline: Color(0xFF2A2A38),
-    outlineStrong: Color(0xFF6B6B85),
-    primary: Color(0xFF22D3EE),
-    onPrimary: Color(0xFF04141A),
-    secondary: Color(0xFFFF2D95),
-    onSecondary: Color(0xFF1A0411),
+    surface: Color(0xFF0A0B10),
+    onSurface: Color(0xFFF4F5F8),
+    surfaceMuted: Color(0xFF151824),
+    onSurfaceMuted: Color(0xFF9AA0B8),
+    outline: Color(0xFF262A3A),
+    outlineStrong: Color(0xFF6B7190),
+    primary: Color(0xFF38BDF8),
+    onPrimary: Color(0xFF04131C),
+    secondary: Color(0xFFF43F8E),
+    onSecondary: Color(0xFF1D0512),
     success: Color(0xFF7CFFB2),
     onSuccess: Color(0xFF032014),
     warning: Color(0xFFFFA300),
     onWarning: Color(0xFF1F1400),
     danger: Color(0xFFFF4D6D),
     onDanger: Color(0xFF26040C),
-    glow: Color(0xFF4DE8FF),
+    glow: Color(0xFF38BDF8),
   );
 
   /// The light palette.

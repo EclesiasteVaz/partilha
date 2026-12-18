@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+  <defs>
+<clipPath id="clip_card_send"><rect x="24" y="240" width="342" height="226" rx="28"/></clipPath><clipPath id="clip_card_recv"><rect x="24" y="486" width="342" height="226" rx="28"/></clipPath>
+<clipPath id="c_home"><rect x="0" y="0" width="390" height="844" rx="38"/></clipPath>
+  </defs>
+  
+
+<g clip-path="url(#c_home)">
+  <rect x="0" y="0" width="390" height="844" fill="#0A0B10"/>
+  <rect x="24" y="62" width="138.0" height="36" rx="18.0" ry="18.0" fill="#12141D" stroke="#252938" stroke-width="1"/>
+<g transform="translate(32,73.0) scale(0.5833)"><rect fill="none" stroke="#F4F5F8" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" x="7" y="2.5" width="10" height="19" rx="2.5"/><path fill="none" stroke="#F4F5F8" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="M11 18.5H13"/></g>
+<text x="50" y="84.0" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#F4F5F8" text-anchor="start">Pixel 8 · Bruno</text>
+<rect x="322" y="58" width="44" height="44" rx="22" ry="22" fill="#12141D" stroke="#252938" stroke-width="1"/>
+<g transform="translate(333,69) scale(0.9167)"><circle fill="none" stroke="#9499B0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="#9499B0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M19.4 15A1.65 1.65 0 0 0 19.73 16.82L19.79 16.88A2 2 0 1 1 16.96 19.71L16.9 19.65A1.65 1.65 0 0 0 15.08 19.32A1.65 1.65 0 0 0 14.08 20.83V21A2 2 0 1 1 10.08 21V20.91A1.65 1.65 0 0 0 9 19.4A1.65 1.65 0 0 0 7.18 19.73L7.12 19.79A2 2 0 1 1 4.29 16.96L4.35 16.9A1.65 1.65 0 0 0 4.68 15.08A1.65 1.65 0 0 0 3.17 14.08H3A2 2 0 1 1 3 10.08H3.09A1.65 1.65 0 0 0 4.6 9A1.65 1.65 0 0 0 4.27 7.18L4.21 7.12A2 2 0 1 1 7.04 4.29L7.1 4.35A1.65 1.65 0 0 0 8.92 4.68H9A1.65 1.65 0 0 0 10 3.17V3A2 2 0 1 1 14 3V3.09A1.65 1.65 0 0 0 15 4.6A1.65 1.65 0 0 0 16.82 4.27L16.88 4.21A2 2 0 1 1 19.71 7.04L19.65 7.1A1.65 1.65 0 0 0 19.32 8.92V9A1.65 1.65 0 0 0 20.83 10H21A2 2 0 1 1 21 14H20.91A1.65 1.65 0 0 0 19.4 15Z"/></g>
+<text x="24" y="166" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="38" font-weight="700" fill="#F4F5F8" text-anchor="start">Partilha</text>
+<text x="24" y="196" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#9499B0" text-anchor="start">Envie ou receba ficheiros na rede local.</text>
+<rect x="24" y="240" width="342" height="226" rx="28" ry="28" fill="#12141D" stroke="#4E546D" stroke-width="1.1"/>
+<g clip-path="url(#clip_card_send)"><circle cx="340" cy="260" r="140" fill="#38BDF8" opacity="0.08"/><circle cx="340" cy="260" r="85" fill="#38BDF8" opacity="0.08"/></g>
+<rect x="48" y="266" width="56" height="56" rx="18" ry="18" fill="#38BDF8"/>
+<g transform="translate(63,281) scale(1.0833)"><path fill="none" stroke="#04131C" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M12 16V4M12 4L7.5 8.5M12 4L16.5 8.5M4 17V18.5C4 19.6 4.9 20.5 6 20.5H18C19.1 20.5 20 19.6 20 18.5V17"/></g>
+<text x="48" y="362" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#F4F5F8" text-anchor="start">Enviar</text>
+<text x="48" y="390" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#9499B0" text-anchor="start">Procurar dispositivos ou ler código QR</text>
+<rect x="48" y="416" width="146" height="30" rx="15" ry="15" fill="#0F293A"/>
+<text x="62" y="435" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#38BDF8" text-anchor="start">Escolher ficheiros</text>
+<g transform="translate(322,282) scale(1.0000)"><path fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 6L15 12L9 18"/></g>
+<rect x="24" y="486" width="342" height="226" rx="28" ry="28" fill="#12141D" stroke="#252938" stroke-width="1.1"/>
+<g clip-path="url(#clip_card_recv)"><circle cx="340" cy="506" r="140" fill="#F43F8E" opacity="0.08"/><circle cx="340" cy="506" r="85" fill="#F43F8E" opacity="0.08"/></g>
+<rect x="48" y="512" width="56" height="56" rx="18" ry="18" fill="#F43F8E"/>
+<g transform="translate(63,527) scale(1.0833)"><path fill="none" stroke="#1D0512" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M12 4V16M12 16L7.5 11.5M12 16L16.5 11.5M4 17V18.5C4 19.6 4.9 20.5 6 20.5H18C19.1 20.5 20 19.6 20 18.5V17"/></g>
+<text x="48" y="608" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#F4F5F8" text-anchor="start">Receber</text>
+<text x="48" y="636" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#9499B0" text-anchor="start">Ficar visível e mostrar código QR</text>
+<rect x="48" y="662" width="182" height="30" rx="15" ry="15" fill="#321327"/>
+<text x="62" y="681" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#F43F8E" text-anchor="start">Guardar em Transferências</text>
+<g transform="translate(322,528) scale(1.0000)"><path fill="none" stroke="#F43F8E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 6L15 12L9 18"/></g>
+<rect x="24" y="744" width="342" height="50" rx="16" ry="16" fill="#12141D" stroke="#252938" stroke-width="1"/>
+<g transform="translate(40,759) scale(0.8333)"><path fill="none" stroke="#9499B0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5C8.8 9.2 15.2 9.2 19 12.5M8.2 15.6C10.3 13.8 13.7 13.8 15.8 15.6M2 9.2C7.5 4.6 16.5 4.6 22 9.2"/><circle fill="none" stroke="#9499B0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="19" r="1"/></g>
+<text x="70" y="774" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9499B0" text-anchor="start">Rede Wi-Fi local · Sem nuvem nem histórico</text>
+  <text x="28" y="30" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="start">16:45</text>
+<circle cx="195" cy="24" r="7" fill="#050608"/>
+<rect x="314" y="23" width="3" height="6" rx="1" ry="1" fill="#FFFFFF" opacity="0.45"/>
+<rect x="319" y="21" width="3" height="8" rx="1" ry="1" fill="#FFFFFF"/>
+<rect x="324" y="19" width="3" height="10" rx="1" ry="1" fill="#FFFFFF"/>
+<rect x="334" y="19" width="24" height="11" rx="3" ry="3" fill="none" stroke="#FFFFFF" stroke-width="1.3"/>
+<rect x="336" y="21" width="17" height="7" rx="1.5" ry="1.5" fill="#FFFFFF"/>
+<rect x="359" y="22.5" width="2" height="4" rx="1" ry="1" fill="#FFFFFF"/>
+<rect x="140" y="826" width="110" height="4" rx="2" ry="2" fill="#FFFFFF" opacity="0.35"/>
+</g>
+</svg>

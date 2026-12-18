@@ -6,7 +6,9 @@ import 'package:partilha/core/routing/app_route.dart';
 import 'package:partilha/features/discovery/presentation/discovery_screen.dart';
 import 'package:partilha/features/file_transfer/domain/domain.dart';
 import 'package:partilha/features/file_transfer/presentation/presentation.dart';
+import 'package:partilha/features/home/presentation/presentation.dart';
 import 'package:partilha/features/pairing/presentation/presentation.dart';
+import 'package:partilha/features/settings/presentation/settings_controller.dart';
 import 'package:partilha/features/settings/presentation/settings_screen.dart';
 
 /// Turns [Uri]s into [AppRoute]s.
@@ -23,9 +25,8 @@ class AppRouteInformationParser extends RouteInformationParser<AppRoute> {
     final AppRoute? route = AppRoute.fromLocation(routeInformation.uri);
     // Unknown locations resolve to the first screen rather than throwing: a
     // stale deep link or restored state must not leave the user on a blank
-    // window, and Settings is where a user can correct their device identity
-    // (`AGENTS.md` §83).
-    return route ?? AppRoute.settings;
+    // window (`AGENTS.md` §83).
+    return route ?? AppRoute.home;
   }
 
   @override
@@ -82,6 +83,12 @@ class AppRouterDelegate extends RouterDelegate<AppRoute>
   /// value appears here. A route without a screen would be a screen the user can
   /// reach that renders nothing, which is worse than not offering it.
   Page<void> _pageFor(AppRoute route) => switch (route) {
+    AppRoute.home => MaterialPage<void>(
+      key: const ValueKey<String>('home'),
+      child: HomeScreen(
+        settingsController: injectionContainer.resolve<SettingsController>(),
+      ),
+    ),
     AppRoute.settings => MaterialPage<void>(
       key: const ValueKey<String>('settings'),
       child: injectionContainer.resolve<SettingsScreen>(),

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="960" viewBox="0 0 1320 960">
+  <defs>
+<clipPath id="c_err1"><rect x="40" y="100" width="390" height="844" rx="38"/></clipPath>
+<clipPath id="c_err2"><rect x="460" y="100" width="390" height="844" rx="38"/></clipPath>
+<clipPath id="c_err3"><rect x="880" y="100" width="390" height="844" rx="38"/></clipPath>
+  </defs>
+  <rect width="1320" height="960" fill="#06070B"/>
+<text x="40" y="48" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#F4F5F8" text-anchor="start">Estados de Erro Críticos &amp; Recuperação (AGENTS.md §83–84)</text>
+<text x="40" y="72" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#9499B0" text-anchor="start">Mensagem clara sem detalhes técnicos sensíveis, ícone + texto + ação imediata de saída ou recuperação</text>
+<text x="40" y="90" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#FB7185" text-anchor="start">1. Espaço insuficiente (pré-validação)</text>
+<rect x="38" y="98" width="394" height="848" rx="40" ry="40" fill="none" stroke="#4E546D" stroke-width="1.5" opacity="0.6"/>
+<g clip-path="url(#c_err1)">
+  <rect x="40" y="100" width="390" height="844" fill="#0A0B10"/>
+  <rect x="56" y="154" width="44" height="44" rx="22" ry="22" fill="#12141D" stroke="#252938" stroke-width="1"/>
+<g transform="translate(66,164) scale(1.0000)"><path fill="none" stroke="#F4F5F8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M15 18L9 12L15 6"/></g>
+<text x="114" y="182" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#F4F5F8" text-anchor="start">Preparar envio</text>
+<rect x="191" y="280" width="88" height="88" rx="28" ry="28" fill="#34141D" stroke="#FB7185" stroke-width="1.4"/>
+<g transform="translate(215,304) scale(1.6667)"><rect fill="none" stroke="#FB7185" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="4.5" width="17" height="6" rx="1.5"/><rect fill="none" stroke="#FB7185" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" x="3.5" y="13.5" width="17" height="6" rx="1.5"/><circle fill="none" stroke="#FB7185" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="7.5" r="0.8"/><circle fill="none" stroke="#FB7185" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" cx="7" cy="16.5" r="0.8"/></g>
+<text x="235" y="408" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#F4F5F8" text-anchor="middle">Sem espaço no destino</text>
+<text x="235" y="438" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#9499B0" text-anchor="middle">MacBook Pro de Ana não tem espaço livre</text>
+<text x="235" y="458" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#9499B0" text-anchor="middle">suficiente para receber 2,4 GB.</text>
+<rect x="64" y="492" width="342" height="104" rx="18" ry="18" fill="#12141D" stroke="#252938" stroke-width="1"/>
+<text x="82" y="522" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9499B0" text-anchor="start">Necessário</text>
+<text x="388" y="522" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="600" fill="#F4F5F8" text-anchor="end">2,40 GB</text>
+<text x="82" y="548" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9499B0" text-anchor="start">Disponível no destino</text>
+<text x="388" y="548" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="600" fill="#FB7185" text-anchor="end">1,98 GB</text>
+<text x="82" y="576" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#636880" text-anchor="start">A transferência não foi iniciada.</text>
+<rect x="64" y="764" width="342" height="52" rx="16" ry="16" fill="#38BDF8"/>
+<g transform="translate(104.0,780.0) scale(0.8333)"><path fill="none" stroke="#04131C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M15.5 4.5L19.5 8.5L8 20H4V16L15.5 4.5Z"/></g>
+<text x="132.0" y="795.25" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#04131C" text-anchor="start">Ajustar ficheiros selecionados</text>
+<rect x="64" y="828" width="342" height="50" rx="16" ry="16" fill="#12141D" stroke="#4E546D" stroke-width="1.4"/>
+<text x="235.0" y="858.25" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#F4F5F8" text-anchor="middle">Cancelar</text>
+  <text x="68" y="130" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="start">16:45</text>
+<circle cx="235" cy="124" r="7" fill="#050608"/>
+<rect x="354" y="123" width="3" height="6" rx="1" ry="1" fill="#FFFFFF" opacity="0.45"/>
+<rect x="359" y="121" width="3" height="8" rx="1" ry="1" fill="#FFFFFF"/>
+<rect x="364" y="119" width="3" height="10" rx="1" ry="1" fill="#FFFFFF"/>
+<rect x="374" y="119" width="24" height="11" rx="3" ry="3" fill="none" stroke="#FFFFFF" stroke-width="1.3"/>
+<rect x="376" y="121" width="17" height="7" rx="1.5" ry="1.5" fill="#FFFFFF"/>
+<rect x="399" y="122.5" width="2" height="4" rx="1" ry="1" fill="#FFFFFF"/>
+<rect x="180" y="926" width="110" height="4" rx="2" ry="2" fill="#FFFFFF" opacity="0.35"/>
+</g>
+<text x="460" y="90" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#FBBF24" text-anchor="start">2. Permissão de câmara negada</text>
+<rect x="458" y="98" width="394" height="848" rx="40" ry="40" fill="none" stroke="#4E546D" stroke-width="1.5" opacity="0.6"/>
+<g clip-path="url(#c_err2)">
+  <rect x="460" y="100" width="390" height="844" fill="#0A0B10"/>
+  <rect x="476" y="154" width="44" height="44" rx="22" ry="22" fill="#12141D" stroke="#252938" stroke-width="1"/>
+<g transform="translate(486,164) scale(1.0000)"><path fill="none" stroke="#F4F5F8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M15 18L9 12L15 6"/></g>
+<text x="534" y="182" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#F4F5F8" text-anchor="start">Ler código QR</text>
+<rect x="611" y="280" width="88" height="88" rx="28" ry="28" fill="#2F240D" stroke="#FBBF24" stroke-width="1.4"/>
+<g transform="translate(635,304) scale(1.6667)"><path fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 8C4 6.9 4.9 6 6 6H8.5L10 4H14L15.5 6H18C19.1 6 20 6.9 20 8V18C20 19.1 19.1 20 18 20H6C4.9 20 4 19.1 4 18V8Z"/><circle fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="13" r="3.5"/></g>
+<text x="655" y="408" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#F4F5F8" text-anchor="middle">Acesso à câmara bloqueado</text>
+<text x="655" y="438" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#9499B0" text-anchor="middle">A câmara é usada apenas para ler o código</text>
+<text x="655" y="458" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#9499B0" text-anchor="middle">QR de emparelhamento local.</text>
+<rect x="484" y="492" width="342" height="82" rx="18" ry="18" fill="#12141D" stroke="#252938" stroke-width="1"/>
+<g transform="translate(502,522) scale(0.8333)"><path fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3L4.5 6.5V12C4.5 16.8 7.7 20.2 12 21.5C16.3 20.2 19.5 16.8 19.5 12V6.5L12 3Z"/><path fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9.5 12L11.2 13.8L15 10"/></g>
+<text x="534" y="528" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#F4F5F8" text-anchor="start">Privacidade garantida</text>
+<text x="534" y="548" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9499B0" text-anchor="start">Nenhuma imagem é gravada ou enviada.</text>
+<rect x="484" y="764" width="342" height="52" rx="16" ry="16" fill="#38BDF8"/>
+<g transform="translate(535.7,780.0) scale(0.8333)"><circle fill="none" stroke="#04131C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="#04131C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M19.4 15A1.65 1.65 0 0 0 19.73 16.82L19.79 16.88A2 2 0 1 1 16.96 19.71L16.9 19.65A1.65 1.65 0 0 0 15.08 19.32A1.65 1.65 0 0 0 14.08 20.83V21A2 2 0 1 1 10.08 21V20.91A1.65 1.65 0 0 0 9 19.4A1.65 1.65 0 0 0 7.18 19.73L7.12 19.79A2 2 0 1 1 4.29 16.96L4.35 16.9A1.65 1.65 0 0 0 4.68 15.08A1.65 1.65 0 0 0 3.17 14.08H3A2 2 0 1 1 3 10.08H3.09A1.65 1.65 0 0 0 4.6 9A1.65 1.65 0 0 0 4.27 7.18L4.21 7.12A2 2 0 1 1 7.04 4.29L7.1 4.35A1.65 1.65 0 0 0 8.92 4.68H9A1.65 1.65 0 0 0 10 3.17V3A2 2 0 1 1 14 3V3.09A1.65 1.65 0 0 0 15 4.6A1.65 1.65 0 0 0 16.82 4.27L16.88 4.21A2 2 0 1 1 19.71 7.04L19.65 7.1A1.65 1.65 0 0 0 19.32 8.92V9A1.65 1.65 0 0 0 20.83 10H21A2 2 0 1 1 21 14H20.91A1.65 1.65 0 0 0 19.4 15Z"/></g>
+<text x="563.7" y="795.25" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#04131C" text-anchor="start">Abrir Definições do sistema</text>
+<rect x="484" y="828" width="342" height="50" rx="16" ry="16" fill="#12141D" stroke="#4E546D" stroke-width="1.4"/>
+<text x="655.0" y="858.25" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#F4F5F8" text-anchor="middle">Voltar à descoberta Wi-Fi</text>
+  <text x="488" y="130" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="start">16:45</text>
+<circle cx="655" cy="124" r="7" fill="#050608"/>
+<rect x="774" y="123" width="3" height="6" rx="1" ry="1" fill="#FFFFFF" opacity="0.45"/>
+<rect x="779" y="121" width="3" height="8" rx="1" ry="1" fill="#FFFFFF"/>
+<rect x="784" y="119" width="3" height="10" rx="1" ry="1" fill="#FFFFFF"/>
+<rect x="794" y="119" width="24" height="11" rx="3" ry="3" fill="none" stroke="#FFFFFF" stroke-width="1.3"/>
+<rect x="796" y="121" width="17" height="7" rx="1.5" ry="1.5" fill="#FFFFFF"/>
+<rect x="819" y="122.5" width="2" height="4" rx="1" ry="1" fill="#FFFFFF"/>
+<rect x="600" y="926" width="110" height="4" rx="2" ry="2" fill="#FFFFFF" opacity="0.35"/>
+</g>
+<text x="880" y="90" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#FB7185" text-anchor="start">3. Ligação perdida durante envio</text>
+<rect x="878" y="98" width="394" height="848" rx="40" ry="40" fill="none" stroke="#4E546D" stroke-width="1.5" opacity="0.6"/>
+<g clip-path="url(#c_err3)">
+  <rect x="880" y="100" width="390" height="844" fill="#0A0B10"/>
+  <text x="904" y="182" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#F4F5F8" text-anchor="start">Ligação perdida</text>
+<rect x="1031" y="280" width="88" height="88" rx="28" ry="28" fill="#34141D" stroke="#FB7185" stroke-width="1.4"/>
+<g transform="translate(1055,304) scale(1.6667)"><path fill="none" stroke="#FB7185" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5C8.8 9.2 15.2 9.2 19 12.5M8.2 15.6C10.3 13.8 13.7 13.8 15.8 15.6M2 9.2C7.5 4.6 16.5 4.6 22 9.2"/><circle fill="none" stroke="#FB7185" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="19" r="1"/></g>
+<text x="1075" y="408" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#F4F5F8" text-anchor="middle">Ligação interrompida</text>
+<text x="1075" y="438" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#9499B0" text-anchor="middle">MacBook Pro de Ana deixou de responder</text>
+<text x="1075" y="458" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#9499B0" text-anchor="middle">após 3 tentativas de recuperação.</text>
+<rect x="904" y="492" width="342" height="86" rx="18" ry="18" fill="#12141D" stroke="#252938" stroke-width="1"/>
+<g transform="translate(922,514) scale(0.7500)"><circle fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="9"/><path fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8.5 12.2L10.8 14.5L15.8 9.5"/></g>
+<text x="950" y="528" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#F4F5F8" text-anchor="start">Ficheiros parciais removidos do destino</text>
+<text x="950" y="548" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9499B0" text-anchor="start">Nenhum ficheiro corrompido ficou guardado.</text>
+<rect x="904" y="764" width="342" height="52" rx="16" ry="16" fill="#38BDF8"/>
+<g transform="translate(944.0,780.0) scale(0.8333)"><path fill="none" stroke="#04131C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20 11A8 8 0 0 0 6.3 5.3L4 7.5M4 4V7.5H7.5M4 13A8 8 0 0 0 17.7 18.7L20 16.5M20 20V16.5H16.5"/></g>
+<text x="972.0" y="795.25" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#04131C" text-anchor="start">Procurar dispositivo novamente</text>
+<rect x="904" y="828" width="342" height="50" rx="16" ry="16" fill="#12141D" stroke="#4E546D" stroke-width="1.4"/>
+<text x="1075.0" y="858.25" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#F4F5F8" text-anchor="middle">Voltar ao início</text>
+  <text x="908" y="130" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="start">16:45</text>
+<circle cx="1075" cy="124" r="7" fill="#050608"/>
+<rect x="1194" y="123" width="3" height="6" rx="1" ry="1" fill="#FFFFFF" opacity="0.45"/>
+<rect x="1199" y="121" width="3" height="8" rx="1" ry="1" fill="#FFFFFF"/>
+<rect x="1204" y="119" width="3" height="10" rx="1" ry="1" fill="#FFFFFF"/>
+<rect x="1214" y="119" width="24" height="11" rx="3" ry="3" fill="none" stroke="#FFFFFF" stroke-width="1.3"/>
+<rect x="1216" y="121" width="17" height="7" rx="1.5" ry="1.5" fill="#FFFFFF"/>
+<rect x="1239" y="122.5" width="2" height="4" rx="1" ry="1" fill="#FFFFFF"/>
+<rect x="1020" y="926" width="110" height="4" rx="2" ry="2" fill="#FFFFFF" opacity="0.35"/>
+</g>
+</svg>

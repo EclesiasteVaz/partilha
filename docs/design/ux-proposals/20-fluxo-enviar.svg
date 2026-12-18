@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960">
+  <defs>
+
+  </defs>
+  <rect width="1600" height="960" fill="#06070B"/>
+<text x="48" y="52" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#F4F5F8" text-anchor="start">Fluxo Completo · Enviar Ficheiros (Proposta UX)</text>
+<text x="48" y="76" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#9499B0" text-anchor="start">Caminho principal sem bloqueios ocultos + ramos explícitos de emparelhamento QR, validação de espaço, tentativas e erros</text>
+<rect x="48" y="130" width="200" height="118" rx="18" ry="18" fill="#12141D" stroke="#38BDF8" stroke-width="1.4"/>
+<rect x="62" y="144" width="10" height="10" rx="5" ry="5" fill="#38BDF8"/>
+<text x="80" y="154" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#F4F5F8" text-anchor="start">1. Início</text>
+<rect x="190.0" y="140" width="47.2" height="22" rx="11.0" ry="11.0" fill="#1E2230"/>
+<text x="200.0" y="155.0" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#38BDF8" text-anchor="start">Raiz</text>
+<text x="64" y="178" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">Cartão «Enviar»</text>
+<text x="64" y="196" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">Identidade visível</text>
+<text x="64" y="214" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">Acesso a Definições</text>
+<rect x="300" y="130" width="230" height="118" rx="18" ry="18" fill="#12141D" stroke="#38BDF8" stroke-width="1.4"/>
+<rect x="314" y="144" width="10" height="10" rx="5" ry="5" fill="#38BDF8"/>
+<text x="332" y="154" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#F4F5F8" text-anchor="start">2. Procurar (mDNS)</text>
+<text x="316" y="178" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">Procura automática</text>
+<text x="316" y="196" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">Lista de dispositivos</text>
+<text x="316" y="214" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">Botão «Ler QR»</text>
+<rect x="582" y="130" width="230" height="118" rx="18" ry="18" fill="#12141D" stroke="#F43F8E" stroke-width="1.4"/>
+<rect x="596" y="144" width="10" height="10" rx="5" ry="5" fill="#F43F8E"/>
+<text x="614" y="154" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#F4F5F8" text-anchor="start">3. Ler QR (Pairing)</text>
+<text x="598" y="178" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">Câmara c/ moldura</text>
+<text x="598" y="196" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">Valida token + host</text>
+<text x="598" y="214" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">Sem token → bloqueia</text>
+<rect x="864" y="130" width="230" height="118" rx="18" ry="18" fill="#12141D" stroke="#38BDF8" stroke-width="1.4"/>
+<rect x="878" y="144" width="10" height="10" rx="5" ry="5" fill="#38BDF8"/>
+<text x="896" y="154" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#F4F5F8" text-anchor="start">4. Escolher ficheiros</text>
+<text x="880" y="178" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">Destino emparelhado</text>
+<text x="880" y="196" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">Seleção única/múltipla</text>
+<text x="880" y="214" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">Total em bytes visível</text>
+<rect x="1146" y="130" width="210" height="118" rx="18" ry="18" fill="#12141D" stroke="#38BDF8" stroke-width="1.4"/>
+<rect x="1160" y="144" width="10" height="10" rx="5" ry="5" fill="#38BDF8"/>
+<text x="1178" y="154" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#F4F5F8" text-anchor="start">5. Fila em curso</text>
+<text x="1162" y="178" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">Streaming por blocos</text>
+<text x="1162" y="196" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">Bytes reais + MB/s</text>
+<text x="1162" y="214" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">Retry até 3x backoff</text>
+<rect x="1400" y="130" width="160" height="118" rx="18" ry="18" fill="#12141D" stroke="#34D399" stroke-width="1.4"/>
+<rect x="1414" y="144" width="10" height="10" rx="5" ry="5" fill="#34D399"/>
+<text x="1432" y="154" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#F4F5F8" text-anchor="start">6. Resultado</text>
+<text x="1416" y="178" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">Sucesso total</text>
+<text x="1416" y="196" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">ou parcial c/ retry</text>
+<path d="M 248 189 L 300 189" fill="none" stroke="#38BDF8" stroke-width="1.8"/>
+<path d="M 292 184 L 300 189 L 292 194" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="258" y="178" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#38BDF8" text-anchor="start">Tocar</text>
+<path d="M 530 189 L 582 189" fill="none" stroke="#38BDF8" stroke-width="1.8"/>
+<path d="M 574 184 L 582 189 L 574 194" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="545" y="178" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#38BDF8" text-anchor="start">Par</text>
+<path d="M 812 189 L 864 189" fill="none" stroke="#34D399" stroke-width="1.8"/>
+<path d="M 856 184 L 864 189 L 856 194" fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="820" y="178" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#34D399" text-anchor="start">Válido</text>
+<path d="M 1094 189 L 1146 189" fill="none" stroke="#38BDF8" stroke-width="1.8"/>
+<path d="M 1138 184 L 1146 189 L 1138 194" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1102" y="178" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#38BDF8" text-anchor="start">Enviar</text>
+<path d="M 1356 189 L 1400 189" fill="none" stroke="#34D399" stroke-width="1.8"/>
+<path d="M 1392 184 L 1400 189 L 1392 194" fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1368" y="178" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#34D399" text-anchor="start">Fim</text>
+<rect x="300" y="340" width="230" height="120" rx="18" ry="18" fill="#12141D" stroke="#FBBF24" stroke-width="1.4"/>
+<rect x="314" y="354" width="10" height="10" rx="5" ry="5" fill="#FBBF24"/>
+<text x="332" y="364" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#F4F5F8" text-anchor="start">Vazio / Erro mDNS</text>
+<text x="316" y="388" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">Checklist: mesmo Wi-Fi</text>
+<text x="316" y="406" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">+ modo Receber ativo</text>
+<text x="316" y="424" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">Tentar de novo ou QR</text>
+<rect x="582" y="340" width="230" height="120" rx="18" ry="18" fill="#12141D" stroke="#FB7185" stroke-width="1.4"/>
+<rect x="596" y="354" width="10" height="10" rx="5" ry="5" fill="#FB7185"/>
+<text x="614" y="364" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#F4F5F8" text-anchor="start">QR Inválido / Sem câmara</text>
+<text x="598" y="388" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">Permissão negada →</text>
+<text x="598" y="406" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">abrir Definições SO</text>
+<text x="598" y="424" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">ou voltar à lista Wi-Fi</text>
+<rect x="864" y="340" width="230" height="120" rx="18" ry="18" fill="#12141D" stroke="#FB7185" stroke-width="1.4"/>
+<rect x="878" y="354" width="10" height="10" rx="5" ry="5" fill="#FB7185"/>
+<text x="896" y="364" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#F4F5F8" text-anchor="start">Validar armazenamento</text>
+<text x="880" y="388" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">Destino verifica espaço</text>
+<text x="880" y="406" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">antes de abrir stream</text>
+<text x="880" y="424" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">Insuficiente → não inicia</text>
+<rect x="1146" y="340" width="210" height="120" rx="18" ry="18" fill="#12141D" stroke="#FBBF24" stroke-width="1.4"/>
+<rect x="1160" y="354" width="10" height="10" rx="5" ry="5" fill="#FBBF24"/>
+<text x="1178" y="364" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#F4F5F8" text-anchor="start">Falha / Cancelamento</text>
+<text x="1162" y="388" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">Item falha → fila segue</text>
+<text x="1162" y="406" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">3 tentativas (1s, 2s)</text>
+<text x="1162" y="424" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">Cancelar apaga parcial</text>
+<path d="M 415 248 L 415 340" fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-dasharray="5 5"/>
+<path d="M 410 332 L 415 340 L 420 332" fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="424" y="296" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#FBBF24" text-anchor="start">0 devices / erro</text>
+<path d="M 530 400 L 582 400" fill="none" stroke="#F43F8E" stroke-width="1.8" stroke-dasharray="5 5"/>
+<path d="M 574 395 L 582 400 L 574 405" fill="none" stroke="#F43F8E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="547" y="388" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#F43F8E" text-anchor="start">QR</text>
+<path d="M 697 248 L 697 340" fill="none" stroke="#FB7185" stroke-width="1.8" stroke-dasharray="5 5"/>
+<path d="M 692 332 L 697 340 L 702 332" fill="none" stroke="#FB7185" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="706" y="296" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#FB7185" text-anchor="start">Falha QR</text>
+<path d="M 979 248 L 979 340" fill="none" stroke="#FB7185" stroke-width="1.8" stroke-dasharray="5 5"/>
+<path d="M 974 332 L 979 340 L 984 332" fill="none" stroke="#FB7185" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="988" y="296" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#FB7185" text-anchor="start">Sem espaço</text>
+<path d="M 1251 248 L 1251 340" fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-dasharray="5 5"/>
+<path d="M 1246 332 L 1251 340 L 1256 332" fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1260" y="296" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#FBBF24" text-anchor="start">Erro rede</text>
+<path d="M 1251 460 L 1251 520 L 1480 520 L 1480 248" fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-dasharray="5 5"/>
+<path d="M 1475 256 L 1480 248 L 1485 256" fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1260" y="542" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#FBBF24" text-anchor="start">Fila continua até concluir os restantes</text>
+<rect x="48" y="590" width="1512" height="310" rx="24" ry="24" fill="#12141D" stroke="#252938" stroke-width="1"/>
+<text x="80" y="634" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#38BDF8" text-anchor="start">MELHORIAS-CHAVE DE FLUXO FACE À VERSÃO ATUAL</text>
+<text x="80" y="674" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#F4F5F8" text-anchor="start">1. Raiz orientada à tarefa: abre em «Início» (Enviar / Receber), não em Definições.</text>
+<text x="80" y="706" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#F4F5F8" text-anchor="start">2. Emparelhamento QR antes da preparação: o utilizador nunca escolhe ficheiros para só depois descobrir o botão «Send» desativado.</text>
+<text x="80" y="738" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#F4F5F8" text-anchor="start">3. Separação clara de estados: preparar ficheiros ≠ acompanhar fila ativa ≠ consultar resumo final.</text>
+<text x="80" y="770" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#F4F5F8" text-anchor="start">4. Privacidade visual: IP:porta oculto da interface principal (reservado a diagnóstico/QR interno).</text>
+<text x="80" y="802" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#9499B0" text-anchor="start">5. Sem dívida fora do MVP: sem histórico persistente, sem dispositivos guardados, sem pastas, sem background.</text>
+</svg>

@@ -795,9 +795,11 @@ The design system includes:
 - Typography tokens.
 - `AppTextStyles`.
 - `AppIcons`.
-- Reusable components.
+- Reusable components (`StatusBadge`).
 - Responsive layout primitives.
 - Accessibility conventions.
+
+Visual UI/UX proposals and SVG specifications live in [`docs/design/ux-proposals/`](docs/design/ux-proposals/README.md).
 
 ## Icons
 
