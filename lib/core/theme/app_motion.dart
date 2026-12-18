@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import 'tokens.dart';
@@ -122,8 +124,12 @@ class _RadarPulseState extends State<RadarPulse>
     super.didChangeDependencies();
     final bool animate = AppMotion.shouldAnimateAmbient(context);
     if (animate && _controller == null) {
-      _controller = AnimationController(vsync: this, duration: AppMotion.radar)
-        ..repeat();
+      final AnimationController controller = AnimationController(
+        vsync: this,
+        duration: AppMotion.radar,
+      );
+      unawaited(controller.repeat());
+      _controller = controller;
     } else if (!animate && _controller != null) {
       _controller?.dispose();
       _controller = null;

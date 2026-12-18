@@ -269,10 +269,12 @@ class _ScannerOverlayState extends State<_ScannerOverlay>
     super.didChangeDependencies();
     final bool animate = AppMotion.shouldAnimateAmbient(context);
     if (animate && _controller == null) {
-      _controller = AnimationController(
+      final AnimationController controller = AnimationController(
         vsync: this,
         duration: AppMotion.scanner,
-      )..repeat(reverse: true);
+      );
+      unawaited(controller.repeat(reverse: true));
+      _controller = controller;
     } else if (!animate && _controller != null) {
       _controller?.dispose();
       _controller = null;
