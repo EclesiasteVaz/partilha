@@ -44,26 +44,31 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('shows the destination name and address', (tester) async {
+  testWidgets('shows the destination name without exposing IP and port', (
+    tester,
+  ) async {
     controller.setDestination(destination);
 
     await pump(tester);
 
     expect(find.text('Alice'), findsOneWidget);
-    expect(find.text('192.168.1.10:4443'), findsOneWidget);
+    expect(find.text('192.168.1.10:4443'), findsNothing);
   });
 
   testWidgets('says so when there is no destination', (tester) async {
     await pump(tester);
 
-    expect(find.textContaining('No device selected'), findsOneWidget);
+    expect(
+      find.textContaining('Nenhum dispositivo selecionado'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('invites a selection when nothing is chosen', (tester) async {
     await pump(tester);
 
-    expect(find.text('No files selected yet.'), findsOneWidget);
-    expect(find.text('Choose files'), findsOneWidget);
+    expect(find.text('Ainda não escolheu ficheiros.'), findsOneWidget);
+    expect(find.text('Adicionar ficheiros'), findsOneWidget);
   });
 
   testWidgets('lists each selected file with its size', (tester) async {
@@ -71,12 +76,10 @@ void main() {
     controller.setDestination(destination);
 
     await pump(tester);
-    await tester.tap(find.text('Choose files'));
+    await tester.tap(find.text('Adicionar ficheiros'));
     await tester.pumpAndSettle();
 
     expect(find.text('report.pdf'), findsOneWidget);
-    // Twice: the row and the running total, which agree because there is one
-    // file. Both are correct, so this is not a duplicate-label bug.
     expect(find.text('2.0 KB'), findsNWidgets(2));
   });
 
@@ -87,26 +90,24 @@ void main() {
     controller.setDestination(destination);
 
     await pump(tester);
-    await tester.tap(find.text('Choose files'));
+    await tester.tap(find.text('Adicionar ficheiros'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Remove report.pdf'));
+    await tester.tap(find.byTooltip('Remover report.pdf'));
     await tester.pumpAndSettle();
 
     expect(find.text('report.pdf'), findsNothing);
-    expect(find.text('No files selected yet.'), findsOneWidget);
+    expect(find.text('Ainda não escolheu ficheiros.'), findsOneWidget);
   });
 
   testWidgets('the remove tooltip names the file it removes', (tester) async {
-    // The trailing icon alone tells a screen reader nothing about which file it
-    // acts on, so the label is part of the contract (AGENTS.md §50).
     service.result = const Result<List<SelectedFile>, Failure>.success(files);
     controller.setDestination(destination);
 
     await pump(tester);
-    await tester.tap(find.text('Choose files'));
+    await tester.tap(find.text('Adicionar ficheiros'));
     await tester.pumpAndSettle();
 
-    expect(find.byTooltip('Remove report.pdf'), findsOneWidget);
+    expect(find.byTooltip('Remover report.pdf'), findsOneWidget);
   });
 
   testWidgets('renders the failure message when the picker fails', (
@@ -118,7 +119,7 @@ void main() {
     controller.setDestination(destination);
 
     await pump(tester);
-    await tester.tap(find.text('Choose files'));
+    await tester.tap(find.text('Adicionar ficheiros'));
     await tester.pumpAndSettle();
 
     expect(find.text('The files could not be opened.'), findsOneWidget);
@@ -133,22 +134,22 @@ void main() {
     );
 
     await pump(tester);
-    await tester.tap(find.text('Choose files'));
+    await tester.tap(find.text('Adicionar ficheiros'));
     await tester.pumpAndSettle();
 
-    // The cause holds a filesystem path and must never reach the UI
-    // (AGENTS.md §52, §83).
     expect(find.textContaining('secret'), findsNothing);
   });
 
-  testWidgets('offers Add more files once something is chosen', (tester) async {
+  testWidgets('offers Adicionar mais ficheiros once something is chosen', (
+    tester,
+  ) async {
     service.result = const Result<List<SelectedFile>, Failure>.success(files);
 
     await pump(tester);
-    await tester.tap(find.text('Choose files'));
+    await tester.tap(find.text('Adicionar ficheiros'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Add more files'), findsOneWidget);
+    expect(find.text('Adicionar mais ficheiros'), findsOneWidget);
   });
 
   testWidgets('leaves Send disabled when destination is not paired', (
@@ -158,14 +159,14 @@ void main() {
     controller.setDestination(destination);
 
     await pump(tester);
-    await tester.tap(find.text('Choose files'));
+    await tester.tap(find.text('Adicionar ficheiros'));
     await tester.pumpAndSettle();
 
-    final Finder send = find.widgetWithText(FilledButton, 'Send');
+    final Finder send = find.widgetWithText(FilledButton, 'Enviar 1 ficheiro');
     expect(send, findsOneWidget);
     expect(tester.widget<FilledButton>(send).onPressed, isNull);
     expect(
-      find.text('Pair with this device to enable transfer.'),
+      find.text('Emparelhe com este dispositivo para ativar o envio.'),
       findsOneWidget,
     );
   });
@@ -182,7 +183,7 @@ void main() {
         ]);
 
     await pump(tester);
-    await tester.tap(find.text('Choose files'));
+    await tester.tap(find.text('Adicionar ficheiros'));
     await tester.pumpAndSettle();
 
     expect(find.text('1.0 MB'), findsWidgets);
@@ -198,15 +199,15 @@ void main() {
         ]);
 
     await pump(tester);
-    await tester.tap(find.text('Choose files'));
+    await tester.tap(find.text('Adicionar ficheiros'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Total unknown'), findsOneWidget);
-    expect(find.text('Size unknown'), findsOneWidget);
+    expect(find.text('Total desconhecido'), findsOneWidget);
+    expect(find.text('Tamanho desconhecido'), findsOneWidget);
   });
 
   testWidgets(
-    'shows Clear completed button when terminal items exist in queue and calls clearCompleted',
+    'shows result view when all items are terminal and Concluir calls clearCompleted',
     (tester) async {
       final StreamController<List<TransferItem>> streamController =
           StreamController<List<TransferItem>>.broadcast();
@@ -236,8 +237,9 @@ void main() {
 
       await pump(tester);
 
-      expect(find.text('Clear completed'), findsOneWidget);
-      await tester.tap(find.text('Clear completed'));
+      expect(find.text('Tudo enviado!'), findsOneWidget);
+      expect(find.text('Concluir'), findsOneWidget);
+      await tester.tap(find.text('Concluir'));
       await tester.pumpAndSettle();
 
       expect(cleared, isTrue);
@@ -245,7 +247,53 @@ void main() {
     },
   );
 
-  testWidgets('shows Add more files button and queue items simultaneously', (
+  testWidgets('shows partial result summary when one item fails', (
+    tester,
+  ) async {
+    final StreamController<List<TransferItem>> streamController =
+        StreamController<List<TransferItem>>.broadcast();
+    final _FakeTransferQueue fakeQueue = _FakeTransferQueue(
+      stream: streamController.stream,
+      initialItems: <TransferItem>[
+        TransferItem(
+          request: TransferRequest(
+            id: '1',
+            destination: destination,
+            file: files.first,
+          ),
+          status: TransferStatus.completed,
+        ),
+        const TransferItem(
+          request: TransferRequest(
+            id: '2',
+            destination: destination,
+            file: SelectedFile(
+              name: 'large.zip',
+              path: '/tmp/large.zip',
+              sizeInBytes: 4096,
+            ),
+          ),
+          status: TransferStatus.failed,
+          failure: StorageFailure(),
+        ),
+      ],
+    );
+
+    controller = TransferController(
+      selectFiles: SelectFilesUseCase(service),
+      transferQueue: fakeQueue,
+    );
+
+    await pump(tester);
+
+    expect(find.text('1 de 2 enviados'), findsOneWidget);
+    expect(find.text('Não enviado (1)'), findsOneWidget);
+    expect(find.text('Entregues (1)'), findsOneWidget);
+    expect(find.text('large.zip'), findsOneWidget);
+    await streamController.close();
+  });
+
+  testWidgets('shows Adicionar mais ficheiros and active queue items', (
     tester,
   ) async {
     final StreamController<List<TransferItem>> streamController =
@@ -272,7 +320,8 @@ void main() {
     await pump(tester);
 
     expect(find.text('report.pdf'), findsOneWidget);
-    expect(find.text('Add more files'), findsOneWidget);
+    expect(find.text('A transferir'), findsOneWidget);
+    expect(find.text('Adicionar mais ficheiros'), findsOneWidget);
 
     await streamController.close();
   });
@@ -283,13 +332,16 @@ void main() {
       controller.setDestination(destination);
       await pump(tester);
 
-      expect(find.byTooltip('Disconnect'), findsOneWidget);
-      await tester.tap(find.byTooltip('Disconnect'));
+      expect(find.byTooltip('Desligar'), findsOneWidget);
+      await tester.tap(find.byTooltip('Desligar'));
       await tester.pumpAndSettle();
 
       expect(controller.state.destination, isNull);
-      expect(find.textContaining('No device selected'), findsOneWidget);
-      expect(find.text('Choose another device'), findsOneWidget);
+      expect(
+        find.textContaining('Nenhum dispositivo selecionado'),
+        findsOneWidget,
+      );
+      expect(find.text('Escolher outro dispositivo'), findsOneWidget);
     },
   );
 
@@ -320,28 +372,28 @@ void main() {
 
     await pump(tester);
 
-    await tester.tap(find.byTooltip('Disconnect'));
+    await tester.tap(find.byTooltip('Desligar'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Disconnect from device?'), findsOneWidget);
+    expect(find.text('Desligar do dispositivo?'), findsOneWidget);
     expect(
       find.text(
-        'A file transfer is in progress. Disconnecting will cancel ongoing transfers.',
+        'Está a decorrer uma transferência. Desligar cancela as transferências em curso.',
       ),
       findsOneWidget,
     );
 
     // Cancel dismissal
-    await tester.tap(find.text('Keep connected'));
+    await tester.tap(find.text('Manter ligado'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Disconnect from device?'), findsNothing);
+    expect(find.text('Desligar do dispositivo?'), findsNothing);
     expect(controller.state.destination, destination);
 
     // Confirm disconnect
-    await tester.tap(find.byTooltip('Disconnect'));
+    await tester.tap(find.byTooltip('Desligar'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(FilledButton, 'Disconnect'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Desligar'));
     await tester.pumpAndSettle();
 
     expect(controller.state.destination, isNull);

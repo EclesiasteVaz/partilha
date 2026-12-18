@@ -1,19 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:partilha/core/di/di.dart';
-import 'package:partilha/core/routing/routing.dart';
 import 'package:partilha/core/theme/theme.dart';
-import 'package:partilha/features/file_transfer/presentation/presentation.dart';
 import 'package:partilha/features/settings/domain/domain.dart';
 import 'package:partilha/features/settings/presentation/settings_controller.dart';
 
 /// Where the user sets the name this device is known by.
-///
-/// The name is the one piece of identity a user controls before any device is
-/// nearby, and it is what a peer sees in its device list, so it is the natural
-/// first screen: it needs no discovery, no pairing and no network, which means
-/// it can be built and verified before the rest of the chain exists.
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({required this.controller, super.key});
 
@@ -31,9 +23,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
     super.initState();
     _field = TextEditingController();
     widget.controller.addListener(_onControllerChanged);
-    // Started after the first frame so a failure to read the stored name
-    // arrives through the controller's state and can be rendered, rather than
-    // throwing during build (§83).
     WidgetsBinding.instance.addPostFrameCallback((_) {
       unawaited(widget.controller.load());
     });
@@ -52,31 +41,34 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final double width = MediaQuery.sizeOf(context).width;
+
     return ListenableBuilder(
       listenable: widget.controller,
       builder: (BuildContext context, _) {
         final SettingsState state = widget.controller.state;
 
         return Scaffold(
-          appBar: AppBar(title: const Text('Settings')),
+          appBar: AppBar(title: const Text('Definições')),
           body: SafeArea(
             child: Center(
               child: ConstrainedBox(
-                // Caps the column on a desktop window instead of letting one
-                // text field stretch across a 27-inch display, which would be
-                // unreadable and is what §49 asks to be considered from the
-                // start rather than retrofitted.
                 constraints: const BoxConstraints(
                   maxWidth: AppSpacing.maxContentWidth,
                 ),
                 child: ListView(
-                  padding: const EdgeInsets.all(AppSpacing.md),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: AppSpacing.pageHorizontal(width),
+                    vertical: AppSpacing.md,
+                  ),
                   children: <Widget>[
                     _DeviceNameSection(
                       field: _field,
                       controller: widget.controller,
                       state: state,
                     ),
+                    const SizedBox(height: AppSpacing.lg),
+                    const _StorageSection(),
                   ],
                 ),
               ),
@@ -88,11 +80,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   /// Pushes [draft] into the field only when it differs from what is shown.
-  ///
-  /// A text field is the source of truth while the user is typing, so writing to
-  /// it on every rebuild would move the caret and drop characters. Assigning only
-  /// on a real difference keeps the two in step after a load or a save without
-  /// fighting the user mid-edit.
   void _syncField(String? draft) {
     if (draft == null || draft == _field.text) return;
     _field.value = TextEditingValue(
@@ -116,72 +103,137 @@ class _DeviceNameSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool busy = state.status == SettingsStatus.saving;
+    final AppColors colors = context.colors;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Text('Device name', style: context.textStyles.titleMedium),
-        const SizedBox(height: AppSpacing.xxs),
         Text(
-          'This is the name nearby devices will see for this one.',
-          style: context.textStyles.bodySmall,
+          'IDENTIDADE DO DISPOSITIVO',
+          style: context.textStyles.labelMedium.copyWith(letterSpacing: 0.8),
         ),
-        const SizedBox(height: AppSpacing.sm),
-        TextField(
-          controller: field,
-          enabled: !busy,
-          maxLength: DeviceName.maxLength,
-          // Announced as the field is typed rather than only on save, so the
-          // limit is discovered before the user hits the limit (§50).
-          textInputAction: TextInputAction.done,
-          onChanged: controller.onDraftChanged,
-          onSubmitted: busy ? null : (_) => controller.save(),
-          decoration: InputDecoration(
-            hintText: DeviceName.fallback.value,
-            border: const OutlineInputBorder(),
-            // The count comes from the field's own maxLength so it cannot drift
-            // from the limit the domain enforces.
-            helperText: 'Up to ${DeviceName.maxLength} characters',
+        const SizedBox(height: AppSpacing.xs),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  'Nome do dispositivo',
+                  style: context.textStyles.titleMedium,
+                ),
+                const SizedBox(height: AppSpacing.xxs),
+                Text(
+                  'Este é o nome que os dispositivos próximos vão ver.',
+                  style: context.textStyles.bodySmall,
+                ),
+                const SizedBox(height: AppSpacing.md),
+                TextField(
+                  controller: field,
+                  enabled: !busy,
+                  maxLength: DeviceName.maxLength,
+                  textInputAction: TextInputAction.done,
+                  onChanged: controller.onDraftChanged,
+                  onSubmitted: busy ? null : (_) => controller.save(),
+                  decoration: InputDecoration(
+                    hintText: DeviceName.fallback.value,
+                    filled: true,
+                    fillColor: colors.surface,
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(AppRadii.sm),
+                      borderSide: BorderSide(color: colors.outlineStrong),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(AppRadii.sm),
+                      borderSide: BorderSide(color: colors.outline),
+                    ),
+                    helperText: 'Até ${DeviceName.maxLength} caracteres',
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                _StatusLine(state: state),
+                const SizedBox(height: AppSpacing.md),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: FilledButton.icon(
+                    onPressed: busy ? null : controller.save,
+                    icon: busy
+                        ? const SizedBox.square(
+                            dimension: AppIconSizes.sm,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const AppIcon(
+                            AppIcons.completed,
+                            size: AppIconSizes.sm,
+                          ),
+                    label: const Text('Guardar'),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
-        const SizedBox(height: AppSpacing.sm),
-        _StatusLine(state: state),
-        const SizedBox(height: AppSpacing.md),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: FilledButton(
-            onPressed: busy ? null : controller.save,
-            child: busy
-                ? const SizedBox.square(
-                    dimension: AppSpacing.md,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                : const Text('Save'),
-          ),
+      ],
+    );
+  }
+}
+
+class _StorageSection extends StatelessWidget {
+  const _StorageSection();
+
+  @override
+  Widget build(BuildContext context) {
+    final AppColors colors = context.colors;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Text(
+          'ARMAZENAMENTO (RECEÇÃO)',
+          style: context.textStyles.labelMedium.copyWith(letterSpacing: 0.8),
         ),
-        const SizedBox(height: AppSpacing.md),
-        Wrap(
-          spacing: AppSpacing.sm,
-          runSpacing: AppSpacing.sm,
-          children: <Widget>[
-            FilledButton.tonal(
-              // Pushed rather than replacing Settings, so Back returns to the
-              // device name the user may have just edited (`AGENTS.md` §49).
-              onPressed: () => pushRoute(context, AppRoute.send),
-              child: const Text('Send files'),
+        const SizedBox(height: AppSpacing.xs),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: Row(
+              children: <Widget>[
+                Container(
+                  width: 44,
+                  height: 44,
+                  decoration: BoxDecoration(
+                    color: colors.secondary.withValues(alpha: 0.14),
+                    borderRadius: BorderRadius.circular(AppRadii.sm),
+                  ),
+                  child: Center(
+                    child: AppIcon(
+                      AppIcons.folder,
+                      size: AppIconSizes.md,
+                      color: colors.secondary,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.md),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        'Pasta Transferências',
+                        style: context.textStyles.titleSmall,
+                      ),
+                      const SizedBox(height: AppSpacing.xxs),
+                      Text(
+                        'Local predefinido pelo sistema',
+                        style: context.textStyles.bodySmall,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
-            FilledButton.tonal(
-              onPressed: () {
-                unawaited(
-                  injectionContainer
-                      .resolve<ReceiverController>()
-                      .startReceiving(),
-                );
-                pushRoute(context, AppRoute.showQr);
-              },
-              child: const Text('Receive files'),
-            ),
-          ],
+          ),
         ),
       ],
     );
@@ -189,10 +241,6 @@ class _DeviceNameSection extends StatelessWidget {
 }
 
 /// Reports the outcome of the last action in text.
-///
-/// Text rather than colour or an icon alone: a status conveyed only by colour is
-/// invisible to a screen reader and to a colour-blind user, and §84 requires
-/// states to stay understandable without it. The icon is decoration on top.
 class _StatusLine extends StatelessWidget {
   const _StatusLine({required this.state});
 
@@ -200,28 +248,23 @@ class _StatusLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ({String message, IconData icon, bool isError})? status = _status(
+    final ({String message, IconData icon, Color color})? status = _status(
+      context,
       state,
     );
 
     if (status == null) return const SizedBox.shrink();
 
     return Semantics(
-      // A polite live region: the message appears in response to the user's own
-      // action, so it should be announced without interrupting anything.
       liveRegion: true,
       child: Row(
         children: <Widget>[
-          AppIcon(status.icon, size: AppIconSizes.sm),
+          AppIcon(status.icon, size: AppIconSizes.sm, color: status.color),
           const SizedBox(width: AppSpacing.xs),
           Expanded(
             child: Text(
               status.message,
-              style: status.isError
-                  ? context.textStyles.bodySmall.copyWith(
-                      color: context.colors.danger,
-                    )
-                  : context.textStyles.bodySmall,
+              style: context.textStyles.bodySmall.copyWith(color: status.color),
             ),
           ),
         ],
@@ -229,24 +272,25 @@ class _StatusLine extends StatelessWidget {
     );
   }
 
-  /// The message to show, or `null` when there is nothing to say.
-  ///
-  /// Nothing is shown while loading or while typing: a screen that narrates every
-  /// keystroke is noise, and the field already shows what was typed.
-  static ({String message, IconData icon, bool isError})? _status(
+  static ({String message, IconData icon, Color color})? _status(
+    BuildContext context,
     SettingsState state,
   ) {
     if (state.status == SettingsStatus.loading) return null;
 
     if (state.error case final error?) {
-      return (message: error.userMessage, icon: AppIcons.error, isError: true);
+      return (
+        message: error.userMessage,
+        icon: AppIcons.error,
+        color: context.colors.danger,
+      );
     }
 
     return switch (state.status) {
       SettingsStatus.saved => (
-        message: 'Device name saved.',
+        message: 'Nome guardado.',
         icon: AppIcons.completed,
-        isError: false,
+        color: context.colors.success,
       ),
       _ => null,
     };

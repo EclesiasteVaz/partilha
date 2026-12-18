@@ -1,7 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:partilha/core/errors/failure.dart';
 import 'package:partilha/core/theme/theme.dart';
+import 'package:partilha/features/file_transfer/domain/domain.dart';
 import 'package:partilha/features/file_transfer/presentation/receiver_controller.dart';
 import 'package:partilha/features/pairing/presentation/pairing_controller.dart';
 import 'package:partilha/features/pairing/presentation/pairing_state.dart';
@@ -9,9 +11,6 @@ import 'package:qr_flutter/qr_flutter.dart';
 
 /// Screen displayed by the receiver showing the pairing QR code and live
 /// reception feedback.
-///
-/// Follows `features/pairing/FEATURE.md` §27 (semantic label and accessible alternative)
-/// and `features/file_transfer/FEATURE.md` §6 (transfer progress, destination storage).
 class ShowQrScreen extends StatelessWidget {
   const ShowQrScreen({
     super.key,
@@ -29,18 +28,18 @@ class ShowQrScreen extends StatelessWidget {
       context: context,
       builder: (BuildContext dialogContext) {
         return AlertDialog(
-          title: const Text('Cancel receiving?'),
+          title: const Text('Cancelar receção?'),
           content: const Text(
-            'A file is currently being transferred. Leaving now will cancel the transfer.',
+            'Está a ser transferido um ficheiro. Sair agora cancela a transferência.',
           ),
           actions: <Widget>[
             TextButton(
               onPressed: () => Navigator.of(dialogContext).pop(false),
-              child: const Text('Continue receiving'),
+              child: const Text('Continuar a receber'),
             ),
             FilledButton(
               onPressed: () => Navigator.of(dialogContext).pop(true),
-              child: const Text('Cancel transfer'),
+              child: const Text('Cancelar transferência'),
             ),
           ],
         );
@@ -51,6 +50,7 @@ class ShowQrScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final AppColors colors = context.colors;
     final Listenable listenable = receiverController != null
         ? Listenable.merge(<Listenable>[controller, receiverController!])
         : controller;
@@ -59,12 +59,13 @@ class ShowQrScreen extends StatelessWidget {
       listenable: listenable,
       builder: (BuildContext context, _) {
         final bool isReceiving = receiverController?.currentOffer != null;
-        final state = controller.state;
-        final receiverError = receiverController?.lastError;
+        final PairingState state = controller.state;
+        final Failure? receiverError = receiverController?.lastError;
+        final double width = MediaQuery.sizeOf(context).width;
 
         return PopScope(
           canPop: !isReceiving,
-          onPopInvokedWithResult: (bool didPop, result) async {
+          onPopInvokedWithResult: (bool didPop, Object? result) async {
             if (didPop) {
               onDismiss?.call();
               return;
@@ -79,9 +80,10 @@ class ShowQrScreen extends StatelessWidget {
           },
           child: Scaffold(
             appBar: AppBar(
-              title: const Text('Receive Files'),
+              title: const Text('Receber'),
               leading: IconButton(
-                icon: const Icon(Icons.arrow_back),
+                tooltip: 'Voltar',
+                icon: const AppIcon(AppIcons.back, size: AppIconSizes.md),
                 onPressed: () async {
                   if (isReceiving) {
                     final bool shouldPop = await _confirmCancel(context);
@@ -96,158 +98,256 @@ class ShowQrScreen extends StatelessWidget {
                 },
               ),
             ),
-            body: Builder(
-              builder: (context) {
-                if (receiverError != null && state is! PairingStateShowingQr) {
-                  return Center(
-                    child: Padding(
-                      padding: const EdgeInsets.all(24),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(
-                            Icons.error_outline,
-                            size: 48,
-                            color: context.colors.danger,
-                          ),
-                          const SizedBox(height: 16),
-                          Text(
-                            'Failed to prepare receiver',
-                            style: context.textStyles.titleMedium,
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            receiverError.userMessage,
-                            style: context.textStyles.bodyMedium.copyWith(
-                              color: context.colors.onSurfaceMuted,
-                            ),
-                            textAlign: TextAlign.center,
-                          ),
-                          const SizedBox(height: 24),
-                          FilledButton(
-                            onPressed: () {
-                              controller.reset();
-                              unawaited(receiverController?.startReceiving());
-                            },
-                            child: const Text('Try Again'),
-                          ),
-                        ],
-                      ),
-                    ),
-                  );
-                }
+            body: SafeArea(
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    maxWidth: AppSpacing.maxContentWidth,
+                  ),
+                  child: Builder(
+                    builder: (BuildContext context) {
+                      if (receiverError != null &&
+                          state is! PairingStateShowingQr) {
+                        return _ErrorState(
+                          title: 'Não foi possível preparar a receção',
+                          message: receiverError.userMessage,
+                          onRetry: () {
+                            controller.reset();
+                            unawaited(receiverController?.startReceiving());
+                          },
+                        );
+                      }
 
-                return switch (state) {
-                  PairingStateInitial() || PairingStateGeneratingQr() =>
-                    const Center(child: CircularProgressIndicator()),
-                  PairingStateShowingQr(:final payload, :final rawQrString) =>
-                    Center(
-                      child: SingleChildScrollView(
-                        padding: const EdgeInsets.all(24),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(
-                              'Scan to Connect',
-                              style: context.textStyles.titleLarge,
-                            ),
-                            const SizedBox(height: 8),
-                            Text(
-                              'Show this QR code to the sending device.',
-                              style: context.textStyles.bodyMedium.copyWith(
-                                color: context.colors.onSurfaceMuted,
-                              ),
-                              textAlign: TextAlign.center,
-                            ),
-                            const SizedBox(height: 24),
-                            Semantics(
-                              label:
-                                  'Pairing QR Code for ${payload.deviceName}',
-                              child: Container(
-                                padding: const EdgeInsets.all(16),
-                                decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius: BorderRadius.circular(16),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Colors.black.withValues(
-                                        alpha: 0.1,
-                                      ),
-                                      blurRadius: 10,
-                                      offset: const Offset(0, 4),
-                                    ),
-                                  ],
+                      return switch (state) {
+                        PairingStateInitial() ||
+                        PairingStateGeneratingQr() => Center(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: <Widget>[
+                              const CircularProgressIndicator(),
+                              const SizedBox(height: AppSpacing.md),
+                              Text(
+                                'A preparar…',
+                                style: context.textStyles.bodyMedium.copyWith(
+                                  color: colors.onSurfaceMuted,
                                 ),
-                                child: QrImageView(
-                                  data: rawQrString,
-                                  version: QrVersions.auto,
-                                  size: 220,
-                                  backgroundColor: Colors.white,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(height: 20),
-                            Text(
-                              payload.deviceName,
-                              style: context.textStyles.titleMedium,
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              '${payload.host}:${payload.port}',
-                              style: context.textStyles.labelMedium.copyWith(
-                                color: context.colors.onSurfaceMuted,
-                              ),
-                            ),
-                            if (receiverController != null) ...[
-                              const SizedBox(height: 24),
-                              _ReceiverStatusSection(
-                                receiver: receiverController!,
                               ),
                             ],
-                          ],
+                          ),
                         ),
-                      ),
-                    ),
-                  PairingStateFailed(:final failure) => Center(
-                    child: Padding(
-                      padding: const EdgeInsets.all(24),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(
-                            Icons.error_outline,
-                            size: 48,
-                            color: context.colors.danger,
-                          ),
-                          const SizedBox(height: 16),
-                          Text(
-                            'Failed to generate pairing QR',
-                            style: context.textStyles.titleMedium,
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            failure.userMessage,
-                            style: context.textStyles.bodyMedium.copyWith(
-                              color: context.colors.onSurfaceMuted,
+                        PairingStateShowingQr(
+                          :final payload,
+                          :final rawQrString,
+                        ) =>
+                          SingleChildScrollView(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: AppSpacing.pageHorizontal(width),
+                              vertical: AppSpacing.md,
                             ),
-                            textAlign: TextAlign.center,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: <Widget>[
+                                if (isReceiving)
+                                  _CollapsibleQrCard(
+                                    deviceName: payload.deviceName,
+                                    rawQrString: rawQrString,
+                                  )
+                                else
+                                  _ExpandedQrSection(
+                                    deviceName: payload.deviceName,
+                                    rawQrString: rawQrString,
+                                  ),
+                                if (receiverController != null) ...<Widget>[
+                                  const SizedBox(height: AppSpacing.lg),
+                                  _ReceiverStatusSection(
+                                    receiver: receiverController!,
+                                  ),
+                                ],
+                              ],
+                            ),
                           ),
-                          const SizedBox(height: 24),
-                          FilledButton(
-                            onPressed: controller.reset,
-                            child: const Text('Try Again'),
-                          ),
-                        ],
-                      ),
-                    ),
+                        PairingStateFailed(:final failure) => _ErrorState(
+                          title: 'Não foi possível gerar o código QR',
+                          message: failure.userMessage,
+                          onRetry: controller.reset,
+                        ),
+                        _ => const SizedBox.shrink(),
+                      };
+                    },
                   ),
-                  _ => const SizedBox.shrink(),
-                };
-              },
+                ),
+              ),
             ),
           ),
         );
       },
+    );
+  }
+}
+
+class _ExpandedQrSection extends StatelessWidget {
+  const _ExpandedQrSection({
+    required this.deviceName,
+    required this.rawQrString,
+  });
+
+  final String deviceName;
+  final String rawQrString;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppColors colors = context.colors;
+
+    return Column(
+      children: <Widget>[
+        const StatusBadge(
+          label: 'Visível na rede local',
+          icon: AppIcons.radar,
+          tone: StatusTone.info,
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        Text(
+          'Mostre este código a quem vai enviar',
+          style: context.textStyles.bodyMedium.copyWith(
+            color: colors.onSurfaceMuted,
+          ),
+          textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        Semantics(
+          label: 'Código QR de emparelhamento para $deviceName',
+          child: Card(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(AppRadii.lg),
+              side: BorderSide(color: colors.outline),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.md),
+              child: Column(
+                children: <Widget>[
+                  Container(
+                    padding: const EdgeInsets.all(AppSpacing.md),
+                    decoration: BoxDecoration(
+                      // High-contrast white quiet zone is required for optical QR scanners.
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(AppRadii.md),
+                    ),
+                    child: QrImageView(
+                      data: rawQrString,
+                      version: QrVersions.auto,
+                      size: 208,
+                      backgroundColor: Colors.white,
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  Text(deviceName, style: context.textStyles.titleMedium),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _CollapsibleQrCard extends StatefulWidget {
+  const _CollapsibleQrCard({
+    required this.deviceName,
+    required this.rawQrString,
+  });
+
+  final String deviceName;
+  final String rawQrString;
+
+  @override
+  State<_CollapsibleQrCard> createState() => _CollapsibleQrCardState();
+}
+
+class _CollapsibleQrCardState extends State<_CollapsibleQrCard> {
+  bool _expanded = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppColors colors = context.colors;
+
+    return Card(
+      child: Column(
+        children: <Widget>[
+          InkWell(
+            borderRadius: BorderRadius.circular(AppRadii.md),
+            onTap: () => setState(() => _expanded = !_expanded),
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.sm),
+              child: Row(
+                children: <Widget>[
+                  Container(
+                    padding: const EdgeInsets.all(AppSpacing.xxs),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(AppRadii.xs),
+                    ),
+                    child: QrImageView(
+                      data: widget.rawQrString,
+                      version: QrVersions.auto,
+                      size: 36,
+                      padding: EdgeInsets.zero,
+                      backgroundColor: Colors.white,
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Text(
+                          'Código QR · ${widget.deviceName}',
+                          style: context.textStyles.titleSmall,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        Text(
+                          _expanded
+                              ? 'Toque para recolher o código'
+                              : 'Toque para expandir o código',
+                          style: context.textStyles.bodySmall,
+                        ),
+                      ],
+                    ),
+                  ),
+                  Icon(
+                    _expanded
+                        ? Icons.keyboard_arrow_up
+                        : Icons.keyboard_arrow_down,
+                    color: colors.onSurfaceMuted,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          if (_expanded)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.md,
+                0,
+                AppSpacing.md,
+                AppSpacing.md,
+              ),
+              child: Container(
+                padding: const EdgeInsets.all(AppSpacing.md),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(AppRadii.md),
+                ),
+                child: QrImageView(
+                  data: widget.rawQrString,
+                  version: QrVersions.auto,
+                  size: 200,
+                  backgroundColor: Colors.white,
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }
@@ -259,172 +359,201 @@ class _ReceiverStatusSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final activeOffer = receiver.currentOffer;
-    final receivedFiles = receiver.receivedFiles;
-    final lastError = receiver.lastError;
+    final AppColors colors = context.colors;
+    final TransferOffer? activeOffer = receiver.currentOffer;
+    final List<SelectedFile> receivedFiles = receiver.receivedFiles;
+    final Failure? lastError = receiver.lastError;
 
     if (activeOffer == null && receivedFiles.isEmpty && lastError == null) {
-      return Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        decoration: BoxDecoration(
-          color: context.colors.surfaceMuted,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(
-              Icons.radio_button_checked,
-              size: 16,
-              color: Colors.green,
-            ),
-            const SizedBox(width: 8),
-            Text('Ready to receive files', style: context.textStyles.bodySmall),
-          ],
+      return Card(
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.md),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Row(
+                children: <Widget>[
+                  Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: colors.secondary.withValues(alpha: 0.14),
+                      borderRadius: BorderRadius.circular(AppRadii.sm),
+                    ),
+                    child: Center(
+                      child: AppIcon(
+                        AppIcons.queued,
+                        size: AppIconSizes.md,
+                        color: colors.secondary,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        Text(
+                          'À espera de ficheiros…',
+                          style: context.textStyles.titleSmall,
+                        ),
+                        const SizedBox(height: AppSpacing.xxs),
+                        Text(
+                          'Mantenha este ecrã aberto até concluir.',
+                          style: context.textStyles.bodySmall,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.sm,
+                  vertical: AppSpacing.xs,
+                ),
+                decoration: BoxDecoration(
+                  color: colors.surface,
+                  borderRadius: BorderRadius.circular(AppRadii.xs),
+                ),
+                child: Text(
+                  'Destino: pasta Transferências',
+                  style: context.textStyles.bodySmall,
+                ),
+              ),
+            ],
+          ),
         ),
       );
     }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (lastError != null) ...[
+      children: <Widget>[
+        if (lastError != null) ...<Widget>[
           Container(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.all(AppSpacing.sm),
             decoration: BoxDecoration(
-              color: context.colors.danger.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: context.colors.danger),
+              color: colors.danger.withValues(alpha: 0.14),
+              borderRadius: BorderRadius.circular(AppRadii.md),
+              border: Border.all(color: colors.danger),
             ),
             child: Row(
-              children: [
-                Icon(
-                  Icons.error_outline,
-                  color: context.colors.danger,
-                  size: 20,
-                ),
-                const SizedBox(width: 10),
+              children: <Widget>[
+                AppIcon(AppIcons.error, color: colors.danger, size: 20),
+                const SizedBox(width: AppSpacing.sm),
                 Expanded(
                   child: Text(
                     lastError.userMessage,
                     style: context.textStyles.bodySmall.copyWith(
-                      color: context.colors.danger,
+                      color: colors.danger,
                     ),
                   ),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppSpacing.sm),
         ],
-        if (activeOffer != null) ...[
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      const Icon(Icons.downloading, size: 20),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          'Receiving ${activeOffer.name}...',
-                          style: context.textStyles.titleSmall,
-                          overflow: TextOverflow.ellipsis,
+        if (activeOffer != null) ...<Widget>[
+          _ActiveIncomingCard(
+            offer: activeOffer,
+            receivedBytes: receiver.currentReceivedBytes,
+          ),
+          const SizedBox(height: AppSpacing.md),
+        ],
+        if (receivedFiles.isNotEmpty) ...<Widget>[
+          Text(
+            'Recebidos agora (${receivedFiles.length})',
+            style: context.textStyles.titleMedium,
+          ),
+          const SizedBox(height: AppSpacing.xxs),
+          Text(
+            'Guardados na pasta Transferências',
+            style: context.textStyles.bodySmall,
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          ...receivedFiles.map(
+            (SelectedFile file) => Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+              child: Card(
+                child: ListTile(
+                  onTap: () async {
+                    final ScaffoldMessengerState? messenger =
+                        ScaffoldMessenger.maybeOf(context);
+                    final bool opened = await receiver.openReceivedFile(file);
+                    if (!opened && messenger != null) {
+                      messenger.showSnackBar(
+                        const SnackBar(
+                          content: Text(
+                            'Não foi possível abrir este ficheiro neste dispositivo.',
+                          ),
                         ),
+                      );
+                    }
+                  },
+                  leading: Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: colors.success.withValues(alpha: 0.14),
+                      borderRadius: BorderRadius.circular(AppRadii.sm),
+                    ),
+                    child: Center(
+                      child: AppIcon(
+                        AppIcons.completed,
+                        color: colors.success,
+                        size: AppIconSizes.md,
                       ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  LinearProgressIndicator(
-                    value:
-                        activeOffer.sizeInBytes != null &&
-                            activeOffer.sizeInBytes! > 0
-                        ? (receiver.currentReceivedBytes /
-                                  activeOffer.sizeInBytes!)
-                              .clamp(0.0, 1.0)
-                        : null,
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    activeOffer.sizeInBytes != null
-                        ? '${_formatBytes(receiver.currentReceivedBytes)} / ${_formatBytes(activeOffer.sizeInBytes)}'
-                        : _formatBytes(receiver.currentReceivedBytes),
-                    style: context.textStyles.bodySmall.copyWith(
-                      color: context.colors.onSurfaceMuted,
                     ),
                   ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-        ],
-        if (receivedFiles.isNotEmpty) ...[
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Text(
-              'Received Files (${receivedFiles.length})',
-              style: context.textStyles.titleSmall,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Text(
-              'Saved to Downloads folder',
-              style: context.textStyles.labelMedium.copyWith(
-                color: context.colors.onSurfaceMuted,
-              ),
-            ),
-          ),
-          const SizedBox(height: 8),
-          ...receivedFiles.map(
-            (file) => Card(
-              margin: const EdgeInsets.only(bottom: 6),
-              child: ListTile(
-                dense: true,
-                onTap: () async {
-                  final messenger = ScaffoldMessenger.maybeOf(context);
-                  final opened = await receiver.openReceivedFile(file);
-                  if (!opened && messenger != null) {
-                    messenger.showSnackBar(
-                      const SnackBar(
-                        content: Text(
-                          'Could not open this file on this device.',
-                        ),
-                      ),
-                    );
-                  }
-                },
-                leading: const Icon(
-                  Icons.check_circle,
-                  color: Colors.green,
-                  size: 20,
-                ),
-                title: Text(
-                  file.name,
-                  overflow: TextOverflow.ellipsis,
-                  style: context.textStyles.bodyMedium,
-                ),
-                subtitle: Text(
-                  file.path.isNotEmpty
-                      ? '${_formatBytes(file.sizeInBytes)} • ${file.path}'
-                      : _formatBytes(file.sizeInBytes),
-                  style: context.textStyles.bodySmall.copyWith(
-                    color: context.colors.onSurfaceMuted,
+                  title: Text(
+                    file.name,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.textStyles.titleSmall,
                   ),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                trailing: Icon(
-                  Icons.open_in_new,
-                  size: 18,
-                  color: context.colors.onSurfaceMuted,
+                  subtitle: Text(
+                    _formatBytes(file.sizeInBytes),
+                    style: context.textStyles.bodySmall,
+                  ),
+                  trailing: AppIcon(
+                    AppIcons.openExternal,
+                    size: AppIconSizes.sm,
+                    color: colors.onSurfaceMuted,
+                  ),
                 ),
               ),
+            ),
+          ),
+        ],
+        if (activeOffer != null) ...<Widget>[
+          const SizedBox(height: AppSpacing.sm),
+          Container(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.md,
+              vertical: AppSpacing.sm,
+            ),
+            decoration: BoxDecoration(
+              color: colors.surfaceMuted,
+              borderRadius: BorderRadius.circular(AppRadii.sm),
+            ),
+            child: Row(
+              children: <Widget>[
+                AppIcon(
+                  AppIcons.warning,
+                  size: AppIconSizes.sm,
+                  color: colors.onSurfaceMuted,
+                ),
+                const SizedBox(width: AppSpacing.xs),
+                Expanded(
+                  child: Text(
+                    'Sair agora cancela a receção em curso',
+                    style: context.textStyles.bodySmall,
+                  ),
+                ),
+              ],
             ),
           ),
         ],
@@ -433,8 +562,129 @@ class _ReceiverStatusSection extends StatelessWidget {
   }
 }
 
+class _ActiveIncomingCard extends StatelessWidget {
+  const _ActiveIncomingCard({required this.offer, required this.receivedBytes});
+
+  final TransferOffer offer;
+  final int receivedBytes;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppColors colors = context.colors;
+    final int? total = offer.sizeInBytes;
+    final double? fraction = (total != null && total > 0)
+        ? (receivedBytes / total).clamp(0.0, 1.0)
+        : null;
+    final String progressLabel = total != null && total > 0
+        ? '${_formatBytes(receivedBytes)} / ${_formatBytes(total)} (${(fraction! * 100).round()}%)'
+        : _formatBytes(receivedBytes);
+
+    return Card(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadii.md),
+        side: BorderSide(color: colors.primary),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.md),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            const StatusBadge(
+              label: 'A receber',
+              icon: AppIcons.receive,
+              tone: StatusTone.info,
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            Text(
+              offer.name,
+              style: context.textStyles.titleMedium,
+              overflow: TextOverflow.ellipsis,
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(AppRadii.full),
+              child: LinearProgressIndicator(value: fraction, minHeight: 8),
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              progressLabel,
+              style: context.textStyles.mono.copyWith(
+                color: colors.onSurfaceMuted,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ErrorState extends StatelessWidget {
+  const _ErrorState({
+    required this.title,
+    required this.message,
+    required this.onRetry,
+  });
+
+  final String title;
+  final String message;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppColors colors = context.colors;
+
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: <Widget>[
+            Container(
+              width: 72,
+              height: 72,
+              decoration: BoxDecoration(
+                color: colors.danger.withValues(alpha: 0.14),
+                borderRadius: BorderRadius.circular(AppRadii.md),
+                border: Border.all(color: colors.danger),
+              ),
+              child: Center(
+                child: AppIcon(
+                  AppIcons.error,
+                  size: AppIconSizes.lg,
+                  color: colors.danger,
+                ),
+              ),
+            ),
+            const SizedBox(height: AppSpacing.md),
+            Text(
+              title,
+              style: context.textStyles.titleMedium,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            Text(
+              message,
+              style: context.textStyles.bodyMedium.copyWith(
+                color: colors.onSurfaceMuted,
+              ),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            FilledButton.icon(
+              onPressed: onRetry,
+              icon: const AppIcon(AppIcons.retry, size: AppIconSizes.sm),
+              label: const Text('Tentar novamente'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 String _formatBytes(int? bytes) {
-  if (bytes == null) return 'Size unknown';
+  if (bytes == null) return 'Tamanho desconhecido';
   if (bytes < 1024) return '$bytes B';
   final double kilobytes = bytes / 1024;
   if (kilobytes < 1024) return '${kilobytes.toStringAsFixed(1)} KB';

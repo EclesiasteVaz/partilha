@@ -10,6 +10,7 @@ import 'package:partilha/features/discovery/domain/domain.dart';
 import 'package:partilha/features/file_transfer/application/application.dart';
 import 'package:partilha/features/file_transfer/domain/domain.dart';
 import 'package:partilha/features/file_transfer/presentation/presentation.dart';
+import 'package:partilha/features/pairing/presentation/presentation.dart';
 
 /// A [DiscoveryService] that answers with a scripted list.
 ///
@@ -91,11 +92,13 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('lists the devices it found', (tester) async {
+  testWidgets('lists the devices it found without exposing IP and port', (
+    tester,
+  ) async {
     await pump(tester);
 
     expect(find.text('Alice'), findsOneWidget);
-    expect(find.text('192.168.1.10:4443'), findsOneWidget);
+    expect(find.text('192.168.1.10:4443'), findsNothing);
   });
 
   testWidgets('tapping a device hands over the destination', (tester) async {
@@ -116,16 +119,16 @@ void main() {
     expect(destination.port, 4443);
   });
 
-  testWidgets('tapping a device opens the transfer screen', (tester) async {
+  testWidgets('tapping a device opens QR pairing before file selection', (
+    tester,
+  ) async {
     await pump(tester);
 
     await tester.tap(find.text('Alice'));
     await tester.pumpAndSettle();
 
-    expect(find.byType(TransferScreen), findsOneWidget);
-    // The chosen device is visible on the next screen, so the user can see what
-    // they picked before choosing files.
-    expect(find.text('Alice'), findsOneWidget);
+    expect(currentRoute.value, AppRoute.scanQr);
+    expect(find.byType(ScanQrScreen), findsOneWidget);
   });
 
   testWidgets('the destination excludes untrusted advertised capabilities', (
@@ -158,7 +161,7 @@ void main() {
 
     await pump(tester);
 
-    expect(find.textContaining('No devices'), findsWidgets);
+    expect(find.text('Nenhum dispositivo encontrado'), findsOneWidget);
   });
 }
 

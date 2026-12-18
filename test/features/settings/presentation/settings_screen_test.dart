@@ -77,10 +77,10 @@ void main() {
     await tester.enterText(find.byType(TextField), 'Kitchen phone');
     await tester.pump();
 
-    await tester.tap(find.text('Save'));
+    await tester.tap(find.text('Guardar'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Device name saved.'), findsOneWidget);
+    expect(find.text('Nome guardado.'), findsOneWidget);
     expect(repository.written?.value, 'Kitchen phone');
   });
 
@@ -92,7 +92,7 @@ void main() {
     await tester.enterText(find.byType(TextField), 'Phone');
     await tester.pump();
 
-    await tester.tap(find.text('Save'));
+    await tester.tap(find.text('Guardar'));
     await tester.pumpAndSettle();
 
     expect(find.text('Could not access local storage.'), findsOneWidget);
@@ -105,7 +105,7 @@ void main() {
 
     await tester.enterText(find.byType(TextField), '   ');
     await tester.pump();
-    await tester.tap(find.text('Save'));
+    await tester.tap(find.text('Guardar'));
     await tester.pumpAndSettle();
 
     expect(repository.written, isNull);
@@ -124,11 +124,11 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'Phone');
     await tester.pump();
-    await tester.tap(find.text('Save'));
+    await tester.tap(find.text('Guardar'));
     await tester.pumpAndSettle();
 
     final Finder status = find.ancestor(
-      of: find.text('Device name saved.'),
+      of: find.text('Nome guardado.'),
       matching: find.byType(Semantics),
     );
     expect(status, findsWidgets);
@@ -142,7 +142,9 @@ void main() {
   testWidgets('the save control is a real touch target', (tester) async {
     await pump(tester);
 
-    final Size size = tester.getSize(find.widgetWithText(FilledButton, 'Save'));
+    final Size size = tester.getSize(
+      find.widgetWithText(FilledButton, 'Guardar'),
+    );
 
     expect(size.height, greaterThanOrEqualTo(AppSizes.minTouchTarget));
   });

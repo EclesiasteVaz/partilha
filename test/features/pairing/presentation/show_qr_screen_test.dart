@@ -173,8 +173,8 @@ void main() {
 
     expect(find.byType(QrImageView), findsOneWidget);
     expect(find.text('My Device'), findsOneWidget);
-    expect(find.text('192.168.1.10:8080'), findsOneWidget);
-    expect(find.text('Ready to receive files'), findsOneWidget);
+    expect(find.text('192.168.1.10:8080'), findsNothing);
+    expect(find.text('À espera de ficheiros…'), findsOneWidget);
   });
 
   testWidgets('calls onDismiss when back button is tapped', (tester) async {
@@ -197,7 +197,7 @@ void main() {
     await pumpScreen(tester, onDismiss: () => dismissed = true);
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byIcon(Icons.arrow_back));
+    await tester.tap(find.byTooltip('Voltar'));
     await tester.pumpAndSettle();
 
     expect(dismissed, isTrue);
@@ -235,16 +235,16 @@ void main() {
       transferServer._events.add(TransferServerOfferReceived(offer: offer));
       await tester.pump();
 
-      await tester.tap(find.byIcon(Icons.arrow_back));
+      await tester.tap(find.byTooltip('Voltar'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Cancel receiving?'), findsOneWidget);
+      expect(find.text('Cancelar receção?'), findsOneWidget);
       expect(dismissed, isFalse);
 
-      await tester.tap(find.text('Continue receiving'));
+      await tester.tap(find.text('Continuar a receber'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Cancel receiving?'), findsNothing);
+      expect(find.text('Cancelar receção?'), findsNothing);
       expect(dismissed, isFalse);
       expect(find.byType(ShowQrScreen), findsOneWidget);
     },
@@ -282,12 +282,12 @@ void main() {
       transferServer._events.add(TransferServerOfferReceived(offer: offer));
       await tester.pump();
 
-      await tester.tap(find.byIcon(Icons.arrow_back));
+      await tester.tap(find.byTooltip('Voltar'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Cancel receiving?'), findsOneWidget);
+      expect(find.text('Cancelar receção?'), findsOneWidget);
 
-      await tester.tap(find.text('Cancel transfer'));
+      await tester.tap(find.text('Cancelar transferência'));
       await tester.pumpAndSettle();
 
       expect(dismissed, isTrue);
@@ -304,10 +304,10 @@ void main() {
     await pumpScreen(tester);
     await tester.pumpAndSettle();
 
-    expect(find.text('Failed to generate pairing QR'), findsOneWidget);
-    expect(find.text('Try Again'), findsOneWidget);
+    expect(find.text('Não foi possível gerar o código QR'), findsOneWidget);
+    expect(find.text('Tentar novamente'), findsOneWidget);
 
-    await tester.tap(find.text('Try Again'));
+    await tester.tap(find.text('Tentar novamente'));
     await tester.pump();
 
     expect(pairingController.state, const PairingState.initial());
@@ -344,7 +344,9 @@ void main() {
     transferServer._events.add(TransferServerOfferReceived(offer: offer));
     await tester.pump();
 
-    expect(find.text('Receiving document.pdf...'), findsOneWidget);
+    expect(find.text('A receber'), findsOneWidget);
+    expect(find.text('document.pdf'), findsOneWidget);
+    expect(find.text('Código QR · My Device'), findsOneWidget);
     expect(find.byType(LinearProgressIndicator), findsOneWidget);
 
     // Emit done
@@ -358,10 +360,16 @@ void main() {
     );
     await tester.pump();
 
-    expect(find.text('Received Files (1)'), findsOneWidget);
-    expect(find.text('Saved to Downloads folder'), findsOneWidget);
+    expect(find.text('Recebidos agora (1)'), findsOneWidget);
+    expect(find.text('Guardados na pasta Transferências'), findsOneWidget);
     expect(find.text('document.pdf'), findsOneWidget);
-    expect(find.byIcon(Icons.check_circle), findsOneWidget);
+    expect(
+      find.byWidgetPredicate(
+        (Widget widget) =>
+            widget is AppIcon && widget.icon == AppIcons.completed,
+      ),
+      findsOneWidget,
+    );
 
     await tester.ensureVisible(find.text('document.pdf'));
     await tester.tap(find.text('document.pdf'));
