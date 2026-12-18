@@ -6,7 +6,7 @@ import 'app_text_styles.dart';
 import 'tokens.dart';
 
 /// Semantic tone for a [StatusBadge].
-enum StatusTone { neutral, info, success, warning, danger }
+enum StatusTone { neutral, info, accent, success, warning, danger }
 
 /// Pill badge combining an icon and a text label (`AGENTS.md` §84).
 ///
@@ -35,6 +35,7 @@ class StatusBadge extends StatelessWidget {
     final Color foreground = switch (tone) {
       StatusTone.neutral => colors.onSurfaceMuted,
       StatusTone.info => colors.primary,
+      StatusTone.accent => colors.secondary,
       StatusTone.success => colors.success,
       StatusTone.warning => colors.warning,
       StatusTone.danger => colors.danger,

@@ -38,6 +38,28 @@ abstract final class AppIcons {
   /// A single file.
   static const IconData file = HugeIcons.strokeRoundedFile01;
 
+  /// An image file.
+  static const IconData image = HugeIcons.strokeRoundedImage01;
+
+  /// A video file.
+  static const IconData video = HugeIcons.strokeRoundedVideo01;
+
+  /// An archive / compressed file.
+  static const IconData archive = HugeIcons.strokeRoundedFileZip;
+
+  /// Returns the most fitting icon for [fileName] based on its extension.
+  static IconData forFileName(String fileName) {
+    final int dot = fileName.lastIndexOf('.');
+    if (dot < 0 || dot == fileName.length - 1) return file;
+    final String ext = fileName.substring(dot + 1).toLowerCase();
+    return switch (ext) {
+      'png' || 'jpg' || 'jpeg' || 'webp' || 'gif' || 'heic' || 'svg' => image,
+      'mp4' || 'mov' || 'mkv' || 'avi' || 'webm' || 'm4v' => video,
+      'zip' || 'tar' || 'gz' || 'rar' || '7z' => archive,
+      _ => file,
+    };
+  }
+
   /// A folder. Not used for transfer; folder transfer is out of MVP scope
   /// (`AGENTS.md` §25), this is only for navigating a source folder.
   static const IconData folder = HugeIcons.strokeRoundedFolder01;

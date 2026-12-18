@@ -125,31 +125,36 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ),
                       const SizedBox(height: AppSpacing.lg),
-                      _ActionHeroCard(
-                        title: 'Enviar',
-                        subtitle: 'Procurar dispositivos ou ler código QR',
-                        pillLabel: 'Escolher ficheiros',
-                        icon: AppIcons.send,
-                        accent: colors.primary,
-                        onAccent: colors.onPrimary,
-                        onTap: () => pushRoute(context, AppRoute.send),
+                      FadeSlideEntrance(
+                        child: _ActionHeroCard(
+                          title: 'Enviar',
+                          subtitle: 'Procurar dispositivos ou ler código QR',
+                          pillLabel: 'Escolher ficheiros',
+                          icon: AppIcons.send,
+                          accent: colors.primary,
+                          onAccent: colors.onPrimary,
+                          onTap: () => pushRoute(context, AppRoute.send),
+                        ),
                       ),
                       const SizedBox(height: AppSpacing.md),
-                      _ActionHeroCard(
-                        title: 'Receber',
-                        subtitle: 'Ficar visível e mostrar código QR',
-                        pillLabel: 'Guardar em Transferências',
-                        icon: AppIcons.receive,
-                        accent: colors.secondary,
-                        onAccent: colors.onSecondary,
-                        onTap: () {
-                          unawaited(
-                            injectionContainer
-                                .resolve<ReceiverController>()
-                                .startReceiving(),
-                          );
-                          pushRoute(context, AppRoute.showQr);
-                        },
+                      FadeSlideEntrance(
+                        offsetY: 18,
+                        child: _ActionHeroCard(
+                          title: 'Receber',
+                          subtitle: 'Ficar visível e mostrar código QR',
+                          pillLabel: 'Guardar em Transferências',
+                          icon: AppIcons.receive,
+                          accent: colors.secondary,
+                          onAccent: colors.onSecondary,
+                          onTap: () {
+                            unawaited(
+                              injectionContainer
+                                  .resolve<ReceiverController>()
+                                  .startReceiving(),
+                            );
+                            pushRoute(context, AppRoute.showQr);
+                          },
+                        ),
                       ),
                       const SizedBox(height: AppSpacing.lg),
                       Container(
@@ -217,69 +222,108 @@ class _ActionHeroCard extends StatelessWidget {
     return Semantics(
       button: true,
       label: '$title. $subtitle',
-      child: Material(
-        color: colors.surfaceMuted,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadii.lg),
-          side: BorderSide(color: colors.outlineStrong.withValues(alpha: 0.45)),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(minHeight: 180),
-            child: Padding(
-              padding: const EdgeInsets.all(AppSpacing.lg),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: <Widget>[
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: <Widget>[
-                      Container(
-                        width: 56,
-                        height: 56,
-                        decoration: BoxDecoration(
-                          color: accent,
-                          borderRadius: BorderRadius.circular(AppRadii.md),
-                        ),
-                        child: Center(
-                          child: AppIcon(icon, size: 26, color: onAccent),
-                        ),
-                      ),
-                      Icon(Icons.chevron_right, color: accent),
-                    ],
-                  ),
-                  const SizedBox(height: AppSpacing.md),
-                  Text(title, style: context.textStyles.displaySmall),
-                  const SizedBox(height: AppSpacing.xxs),
-                  Text(
-                    subtitle,
-                    style: context.textStyles.bodyMedium.copyWith(
-                      color: colors.onSurfaceMuted,
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.sm),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.sm,
-                      vertical: AppSpacing.xxs + 2,
-                    ),
-                    decoration: BoxDecoration(
-                      color: accent.withValues(alpha: 0.14),
-                      borderRadius: BorderRadius.circular(AppRadii.full),
-                    ),
-                    child: Text(
-                      pillLabel,
-                      style: context.textStyles.labelMedium.copyWith(
-                        color: accent,
-                        fontWeight: FontWeight.w600,
+      child: PressScale(
+        onTap: onTap,
+        child: Material(
+          color: colors.surfaceMuted,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadii.lg),
+            side: BorderSide(
+              color: colors.outlineStrong.withValues(alpha: 0.45),
+            ),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: Stack(
+              children: <Widget>[
+                Positioned(
+                  right: -46,
+                  top: -46,
+                  child: IgnorePointer(
+                    child: Container(
+                      width: 190,
+                      height: 190,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: accent.withValues(alpha: 0.08),
                       ),
                     ),
                   ),
-                ],
-              ),
+                ),
+                Positioned(
+                  right: -12,
+                  top: -12,
+                  child: IgnorePointer(
+                    child: Container(
+                      width: 112,
+                      height: 112,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: accent.withValues(alpha: 0.08),
+                      ),
+                    ),
+                  ),
+                ),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 180),
+                  child: Padding(
+                    padding: const EdgeInsets.all(AppSpacing.lg),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: <Widget>[
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: <Widget>[
+                            Container(
+                              width: 56,
+                              height: 56,
+                              decoration: BoxDecoration(
+                                color: accent,
+                                borderRadius: BorderRadius.circular(
+                                  AppRadii.md,
+                                ),
+                              ),
+                              child: Center(
+                                child: AppIcon(icon, size: 26, color: onAccent),
+                              ),
+                            ),
+                            Icon(Icons.chevron_right, color: accent),
+                          ],
+                        ),
+                        const SizedBox(height: AppSpacing.md),
+                        Text(title, style: context.textStyles.displaySmall),
+                        const SizedBox(height: AppSpacing.xxs),
+                        Text(
+                          subtitle,
+                          style: context.textStyles.bodyMedium.copyWith(
+                            color: colors.onSurfaceMuted,
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.sm),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppSpacing.sm,
+                            vertical: AppSpacing.xxs + 2,
+                          ),
+                          decoration: BoxDecoration(
+                            color: accent.withValues(alpha: 0.14),
+                            borderRadius: BorderRadius.circular(AppRadii.full),
+                          ),
+                          child: Text(
+                            pillLabel,
+                            style: context.textStyles.labelMedium.copyWith(
+                              color: accent,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ),

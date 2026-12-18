@@ -73,16 +73,25 @@ class _Body extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return switch (state.status) {
-      DiscoveryStatus.initial ||
-      DiscoveryStatus.discovering => const _Scanning(),
-      DiscoveryStatus.empty => _Empty(onScan: controller.search),
+    final Widget child = switch (state.status) {
+      DiscoveryStatus.initial || DiscoveryStatus.discovering => const _Scanning(
+        key: ValueKey<String>('scanning'),
+      ),
+      DiscoveryStatus.empty => _Empty(
+        key: const ValueKey<String>('empty'),
+        onScan: controller.search,
+      ),
       DiscoveryStatus.error => _Error(
+        key: const ValueKey<String>('error'),
         error: state.error,
         onRetry: controller.search,
       ),
-      DiscoveryStatus.stopped => _Stopped(onScan: controller.search),
+      DiscoveryStatus.stopped => _Stopped(
+        key: const ValueKey<String>('stopped'),
+        onScan: controller.search,
+      ),
       DiscoveryStatus.devicesFound => _DeviceList(
+        key: const ValueKey<String>('devices'),
         devices: state.devices,
         onRefresh: controller.search,
         onDeviceSelected: (DiscoveredDevice device) {
@@ -98,11 +107,18 @@ class _Body extends StatelessWidget {
         },
       ),
     };
+
+    return AnimatedSwitcher(
+      duration: AppMotion.normal,
+      switchInCurve: AppMotion.standardCurve,
+      switchOutCurve: AppMotion.standardCurve,
+      child: child,
+    );
   }
 }
 
 class _Scanning extends StatelessWidget {
-  const _Scanning();
+  const _Scanning({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -120,49 +136,24 @@ class _Scanning extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: <Widget>[
-                SizedBox(
-                  width: 180,
-                  height: 180,
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: <Widget>[
-                      Container(
-                        width: 180,
-                        height: 180,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: colors.primary.withValues(alpha: 0.18),
-                          ),
-                        ),
+                RadarPulse(
+                  size: 180,
+                  color: colors.primary,
+                  child: Container(
+                    width: 78,
+                    height: 78,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: colors.primary.withValues(alpha: 0.14),
+                      border: Border.all(color: colors.primary),
+                    ),
+                    child: Center(
+                      child: AppIcon(
+                        AppIcons.radar,
+                        size: AppIconSizes.lg,
+                        color: colors.primary,
                       ),
-                      Container(
-                        width: 128,
-                        height: 128,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: colors.primary.withValues(alpha: 0.32),
-                          ),
-                        ),
-                      ),
-                      Container(
-                        width: 78,
-                        height: 78,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: colors.primary.withValues(alpha: 0.14),
-                          border: Border.all(color: colors.primary),
-                        ),
-                        child: Center(
-                          child: AppIcon(
-                            AppIcons.radar,
-                            size: AppIconSizes.lg,
-                            color: colors.primary,
-                          ),
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
                 ),
                 const SizedBox(height: AppSpacing.lg),
@@ -197,7 +188,7 @@ class _Scanning extends StatelessWidget {
 }
 
 class _Empty extends StatelessWidget {
-  const _Empty({required this.onScan});
+  const _Empty({required this.onScan, super.key});
 
   final Future<void> Function() onScan;
 
@@ -319,7 +310,7 @@ class _Empty extends StatelessWidget {
 }
 
 class _Error extends StatelessWidget {
-  const _Error({required this.error, required this.onRetry});
+  const _Error({required this.error, required this.onRetry, super.key});
 
   final Failure? error;
   final Future<void> Function() onRetry;
@@ -395,7 +386,7 @@ class _Error extends StatelessWidget {
 }
 
 class _Stopped extends StatelessWidget {
-  const _Stopped({required this.onScan});
+  const _Stopped({required this.onScan, super.key});
 
   final Future<void> Function() onScan;
 
@@ -461,6 +452,7 @@ class _DeviceList extends StatelessWidget {
     required this.devices,
     required this.onRefresh,
     this.onDeviceSelected,
+    super.key,
   });
 
   final List<DiscoveredDevice> devices;
@@ -508,38 +500,41 @@ class _DeviceList extends StatelessWidget {
                 ...devices.map(
                   (DiscoveredDevice device) => Padding(
                     padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                    child: Card(
-                      child: ListTile(
-                        leading: Container(
-                          width: 44,
-                          height: 44,
-                          decoration: BoxDecoration(
-                            color: colors.surface,
-                            borderRadius: BorderRadius.circular(AppRadii.sm),
-                          ),
-                          child: Center(
-                            child: AppIcon(
-                              AppIcons.device,
-                              size: AppIconSizes.md,
-                              color: colors.primary,
+                    child: FadeSlideEntrance(
+                      offsetY: 10,
+                      child: Card(
+                        child: ListTile(
+                          leading: Container(
+                            width: 44,
+                            height: 44,
+                            decoration: BoxDecoration(
+                              color: colors.surface,
+                              borderRadius: BorderRadius.circular(AppRadii.sm),
+                            ),
+                            child: Center(
+                              child: AppIcon(
+                                AppIcons.device,
+                                size: AppIconSizes.md,
+                                color: colors.primary,
+                              ),
                             ),
                           ),
+                          title: Text(
+                            device.deviceName,
+                            style: context.textStyles.titleSmall,
+                          ),
+                          subtitle: Text(
+                            'Pronto a receber',
+                            style: context.textStyles.bodySmall,
+                          ),
+                          trailing: Icon(
+                            Icons.chevron_right,
+                            color: colors.onSurfaceMuted,
+                          ),
+                          onTap: () {
+                            onDeviceSelected?.call(device);
+                          },
                         ),
-                        title: Text(
-                          device.deviceName,
-                          style: context.textStyles.titleSmall,
-                        ),
-                        subtitle: Text(
-                          'Pronto a receber',
-                          style: context.textStyles.bodySmall,
-                        ),
-                        trailing: Icon(
-                          Icons.chevron_right,
-                          color: colors.onSurfaceMuted,
-                        ),
-                        onTap: () {
-                          onDeviceSelected?.call(device);
-                        },
                       ),
                     ),
                   ),

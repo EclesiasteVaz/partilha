@@ -97,6 +97,30 @@ class ShowQrScreen extends StatelessWidget {
                   }
                 },
               ),
+              actions: <Widget>[
+                if (state is PairingStateShowingQr)
+                  Padding(
+                    padding: const EdgeInsets.only(right: AppSpacing.md),
+                    child: Center(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSpacing.sm,
+                          vertical: AppSpacing.xxs + 2,
+                        ),
+                        decoration: BoxDecoration(
+                          color: colors.surfaceMuted,
+                          borderRadius: BorderRadius.circular(AppRadii.full),
+                          border: Border.all(color: colors.outline),
+                        ),
+                        child: Text(
+                          state.payload.deviceName,
+                          style: context.textStyles.labelMedium,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
             ),
             body: SafeArea(
               child: Center(
@@ -139,32 +163,103 @@ class ShowQrScreen extends StatelessWidget {
                           :final payload,
                           :final rawQrString,
                         ) =>
-                          SingleChildScrollView(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: AppSpacing.pageHorizontal(width),
-                              vertical: AppSpacing.md,
-                            ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: <Widget>[
-                                if (isReceiving)
-                                  _CollapsibleQrCard(
-                                    deviceName: payload.deviceName,
-                                    rawQrString: rawQrString,
-                                  )
-                                else
-                                  _ExpandedQrSection(
-                                    deviceName: payload.deviceName,
-                                    rawQrString: rawQrString,
+                          Column(
+                            children: <Widget>[
+                              Expanded(
+                                child: SingleChildScrollView(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: AppSpacing.pageHorizontal(
+                                      width,
+                                    ),
+                                    vertical: AppSpacing.md,
                                   ),
-                                if (receiverController != null) ...<Widget>[
-                                  const SizedBox(height: AppSpacing.lg),
-                                  _ReceiverStatusSection(
-                                    receiver: receiverController!,
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    children: <Widget>[
+                                      AnimatedSwitcher(
+                                        duration: AppMotion.normal,
+                                        switchInCurve: AppMotion.standardCurve,
+                                        switchOutCurve: AppMotion.standardCurve,
+                                        child: isReceiving
+                                            ? _CollapsibleQrCard(
+                                                key: const ValueKey<String>(
+                                                  'qr_collapsed',
+                                                ),
+                                                deviceName: payload.deviceName,
+                                                rawQrString: rawQrString,
+                                              )
+                                            : _ExpandedQrSection(
+                                                key: const ValueKey<String>(
+                                                  'qr_expanded',
+                                                ),
+                                                deviceName: payload.deviceName,
+                                                rawQrString: rawQrString,
+                                              ),
+                                      ),
+                                      if (receiverController !=
+                                          null) ...<Widget>[
+                                        const SizedBox(height: AppSpacing.lg),
+                                        _ReceiverStatusSection(
+                                          receiver: receiverController!,
+                                        ),
+                                      ],
+                                    ],
                                   ),
-                                ],
-                              ],
-                            ),
+                                ),
+                              ),
+                              Padding(
+                                padding: EdgeInsets.fromLTRB(
+                                  AppSpacing.pageHorizontal(width),
+                                  AppSpacing.xs,
+                                  AppSpacing.pageHorizontal(width),
+                                  AppSpacing.md,
+                                ),
+                                child: SizedBox(
+                                  width: double.infinity,
+                                  child: isReceiving
+                                      ? OutlinedButton.icon(
+                                          style: OutlinedButton.styleFrom(
+                                            foregroundColor: colors.danger,
+                                            backgroundColor: colors.danger
+                                                .withValues(alpha: 0.14),
+                                            side: BorderSide(
+                                              color: colors.danger,
+                                            ),
+                                          ),
+                                          onPressed: () async {
+                                            final bool shouldPop =
+                                                await _confirmCancel(context);
+                                            if (shouldPop && context.mounted) {
+                                              onDismiss?.call();
+                                              Navigator.of(context).pop();
+                                            }
+                                          },
+                                          icon: AppIcon(
+                                            AppIcons.cancel,
+                                            size: AppIconSizes.sm,
+                                            color: colors.danger,
+                                          ),
+                                          label: const Text('Cancelar receção'),
+                                        )
+                                      : OutlinedButton.icon(
+                                          onPressed: () {
+                                            onDismiss?.call();
+                                            unawaited(
+                                              Navigator.of(context).maybePop(),
+                                            );
+                                          },
+                                          icon: const AppIcon(
+                                            AppIcons.cancel,
+                                            size: AppIconSizes.sm,
+                                          ),
+                                          label: const Text(
+                                            'Deixar de receber',
+                                          ),
+                                        ),
+                                ),
+                              ),
+                            ],
                           ),
                         PairingStateFailed(:final failure) => _ErrorState(
                           title: 'Não foi possível gerar o código QR',
@@ -189,6 +284,7 @@ class _ExpandedQrSection extends StatelessWidget {
   const _ExpandedQrSection({
     required this.deviceName,
     required this.rawQrString,
+    super.key,
   });
 
   final String deviceName;
@@ -203,7 +299,7 @@ class _ExpandedQrSection extends StatelessWidget {
         const StatusBadge(
           label: 'Visível na rede local',
           icon: AppIcons.radar,
-          tone: StatusTone.info,
+          tone: StatusTone.accent,
         ),
         const SizedBox(height: AppSpacing.sm),
         Text(
@@ -214,37 +310,47 @@ class _ExpandedQrSection extends StatelessWidget {
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: AppSpacing.lg),
-        Semantics(
-          label: 'Código QR de emparelhamento para $deviceName',
-          child: Card(
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(AppRadii.lg),
-              side: BorderSide(color: colors.outline),
+        Stack(
+          alignment: Alignment.center,
+          children: <Widget>[
+            RadarPulse(
+              size: 320,
+              color: colors.secondary,
+              child: const SizedBox.shrink(),
             ),
-            child: Padding(
-              padding: const EdgeInsets.all(AppSpacing.md),
-              child: Column(
-                children: <Widget>[
-                  Container(
-                    padding: const EdgeInsets.all(AppSpacing.md),
-                    decoration: BoxDecoration(
-                      // High-contrast white quiet zone is required for optical QR scanners.
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(AppRadii.md),
-                    ),
-                    child: QrImageView(
-                      data: rawQrString,
-                      version: QrVersions.auto,
-                      size: 208,
-                      backgroundColor: Colors.white,
-                    ),
+            Semantics(
+              label: 'Código QR de emparelhamento para $deviceName',
+              child: Card(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(AppRadii.lg),
+                  side: BorderSide(color: colors.outline),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(AppSpacing.md),
+                  child: Column(
+                    children: <Widget>[
+                      Container(
+                        padding: const EdgeInsets.all(AppSpacing.md),
+                        decoration: BoxDecoration(
+                          // High-contrast white quiet zone is required for optical QR scanners.
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(AppRadii.md),
+                        ),
+                        child: QrImageView(
+                          data: rawQrString,
+                          version: QrVersions.auto,
+                          size: 208,
+                          backgroundColor: Colors.white,
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                      Text(deviceName, style: context.textStyles.titleMedium),
+                    ],
                   ),
-                  const SizedBox(height: AppSpacing.md),
-                  Text(deviceName, style: context.textStyles.titleMedium),
-                ],
+                ),
               ),
             ),
-          ),
+          ],
         ),
       ],
     );
@@ -255,6 +361,7 @@ class _CollapsibleQrCard extends StatefulWidget {
   const _CollapsibleQrCard({
     required this.deviceName,
     required this.rawQrString,
+    super.key,
   });
 
   final String deviceName;
@@ -324,28 +431,33 @@ class _CollapsibleQrCardState extends State<_CollapsibleQrCard> {
               ),
             ),
           ),
-          if (_expanded)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.md,
-                0,
-                AppSpacing.md,
-                AppSpacing.md,
-              ),
-              child: Container(
-                padding: const EdgeInsets.all(AppSpacing.md),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(AppRadii.md),
-                ),
-                child: QrImageView(
-                  data: widget.rawQrString,
-                  version: QrVersions.auto,
-                  size: 200,
-                  backgroundColor: Colors.white,
-                ),
-              ),
-            ),
+          AnimatedSize(
+            duration: AppMotion.normal,
+            curve: AppMotion.standardCurve,
+            child: _expanded
+                ? Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      AppSpacing.md,
+                      0,
+                      AppSpacing.md,
+                      AppSpacing.md,
+                    ),
+                    child: Container(
+                      padding: const EdgeInsets.all(AppSpacing.md),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(AppRadii.md),
+                      ),
+                      child: QrImageView(
+                        data: widget.rawQrString,
+                        version: QrVersions.auto,
+                        size: 200,
+                        backgroundColor: Colors.white,
+                      ),
+                    ),
+                  )
+                : const SizedBox.shrink(),
+          ),
         ],
       ),
     );
@@ -419,7 +531,7 @@ class _ReceiverStatusSection extends StatelessWidget {
                   borderRadius: BorderRadius.circular(AppRadii.xs),
                 ),
                 child: Text(
-                  'Destino: pasta Transferências',
+                  'Destino: pasta Transferências · Ligação por Wi-Fi',
                   style: context.textStyles.bodySmall,
                 ),
               ),
@@ -600,11 +712,14 @@ class _ActiveIncomingCard extends StatelessWidget {
               style: context.textStyles.titleMedium,
               overflow: TextOverflow.ellipsis,
             ),
-            const SizedBox(height: AppSpacing.sm),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(AppRadii.full),
-              child: LinearProgressIndicator(value: fraction, minHeight: 8),
+            const SizedBox(height: AppSpacing.xxs),
+            Text(
+              'Destino: Transferências/${offer.name}',
+              style: context.textStyles.bodySmall,
+              overflow: TextOverflow.ellipsis,
             ),
+            const SizedBox(height: AppSpacing.sm),
+            AnimatedProgressBar(value: fraction, minHeight: 8),
             const SizedBox(height: AppSpacing.xs),
             Text(
               progressLabel,

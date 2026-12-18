@@ -172,7 +172,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(QrImageView), findsOneWidget);
-    expect(find.text('My Device'), findsOneWidget);
+    expect(find.text('My Device'), findsNWidgets(2));
     expect(find.text('192.168.1.10:8080'), findsNothing);
     expect(find.text('À espera de ficheiros…'), findsOneWidget);
   });

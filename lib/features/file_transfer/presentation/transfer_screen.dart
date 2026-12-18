@@ -88,26 +88,35 @@ class _Body extends StatelessWidget {
         state.files.isEmpty &&
         queueItems.any((TransferItem item) => !item.status.isTerminal);
 
-    if (showingResult) {
-      return _ResultView(controller: controller, items: queueItems);
-    }
+    final Widget view = showingResult
+        ? _ResultView(
+            key: const ValueKey<String>('result'),
+            controller: controller,
+            items: queueItems,
+          )
+        : showingInProgress
+        ? _InProgressView(
+            key: const ValueKey<String>('in_progress'),
+            controller: controller,
+            destination: state.destination,
+            items: queueItems,
+            error: state.error,
+            onDisconnect: state.destination == null
+                ? null
+                : () => _handleDisconnect(context),
+          )
+        : _SetupView(
+            key: const ValueKey<String>('setup'),
+            controller: controller,
+            state: state,
+            onDisconnect: () => _handleDisconnect(context),
+          );
 
-    if (showingInProgress) {
-      return _InProgressView(
-        controller: controller,
-        destination: state.destination,
-        items: queueItems,
-        error: state.error,
-        onDisconnect: state.destination == null
-            ? null
-            : () => _handleDisconnect(context),
-      );
-    }
-
-    return _SetupView(
-      controller: controller,
-      state: state,
-      onDisconnect: () => _handleDisconnect(context),
+    return AnimatedSwitcher(
+      duration: AppMotion.normal,
+      switchInCurve: AppMotion.standardCurve,
+      switchOutCurve: AppMotion.standardCurve,
+      child: view,
     );
   }
 }
@@ -117,6 +126,7 @@ class _SetupView extends StatelessWidget {
     required this.controller,
     required this.state,
     required this.onDisconnect,
+    super.key,
   });
 
   final TransferController controller;
@@ -264,13 +274,42 @@ class _SetupView extends StatelessWidget {
                   ),
                 ),
               const SizedBox(height: AppSpacing.sm),
-              OutlinedButton.icon(
-                onPressed: controller.pickFiles,
-                icon: const AppIcon(AppIcons.add, size: AppIconSizes.md),
-                label: Text(
-                  state.files.isEmpty && queueItems.isEmpty
-                      ? 'Adicionar ficheiros'
-                      : 'Adicionar mais ficheiros',
+              DashedBorderBox(
+                color: colors.outlineStrong,
+                radius: AppRadii.sm,
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(AppRadii.sm),
+                  onTap: controller.pickFiles,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      minHeight: AppSizes.minTouchTarget,
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.md,
+                        vertical: AppSpacing.sm,
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: <Widget>[
+                          AppIcon(
+                            AppIcons.add,
+                            size: AppIconSizes.md,
+                            color: colors.primary,
+                          ),
+                          const SizedBox(width: AppSpacing.xs),
+                          Text(
+                            state.files.isEmpty && queueItems.isEmpty
+                                ? 'Adicionar ficheiros'
+                                : 'Adicionar mais ficheiros',
+                            style: context.textStyles.labelLarge.copyWith(
+                              color: colors.primary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
               ),
               if (queueItems.isNotEmpty) ...<Widget>[
@@ -338,6 +377,7 @@ class _InProgressView extends StatelessWidget {
     required this.items,
     required this.error,
     this.onDisconnect,
+    super.key,
   });
 
   final TransferController controller;
@@ -435,6 +475,27 @@ class _InProgressView extends StatelessWidget {
             icon: const AppIcon(AppIcons.add, size: AppIconSizes.md),
             label: const Text('Adicionar mais ficheiros'),
           ),
+          const SizedBox(height: AppSpacing.sm),
+          OutlinedButton.icon(
+            style: OutlinedButton.styleFrom(
+              foregroundColor: colors.danger,
+              backgroundColor: colors.danger.withValues(alpha: 0.14),
+              side: BorderSide(color: colors.danger),
+            ),
+            onPressed: () {
+              for (final TransferItem item in items) {
+                if (!item.status.isTerminal) {
+                  controller.cancelTransfer(item.transferId);
+                }
+              }
+            },
+            icon: AppIcon(
+              AppIcons.cancel,
+              size: AppIconSizes.sm,
+              color: colors.danger,
+            ),
+            label: const Text('Cancelar transferências'),
+          ),
         ],
       ),
     );
@@ -442,7 +503,7 @@ class _InProgressView extends StatelessWidget {
 }
 
 class _ResultView extends StatelessWidget {
-  const _ResultView({required this.controller, required this.items});
+  const _ResultView({required this.controller, required this.items, super.key});
 
   final TransferController controller;
   final List<TransferItem> items;
@@ -472,22 +533,31 @@ class _ResultView extends StatelessWidget {
               children: <Widget>[
                 const SizedBox(height: AppSpacing.md),
                 Center(
-                  child: Container(
-                    width: 80,
-                    height: 80,
-                    decoration: BoxDecoration(
-                      color: (allSucceeded ? colors.success : colors.warning)
-                          .withValues(alpha: 0.14),
-                      borderRadius: BorderRadius.circular(AppRadii.lg),
-                      border: Border.all(
-                        color: allSucceeded ? colors.success : colors.warning,
+                  child: TweenAnimationBuilder<double>(
+                    tween: Tween<double>(begin: 0.85, end: 1),
+                    duration: AppMotion.entrance,
+                    curve: Curves.easeOutBack,
+                    builder:
+                        (BuildContext context, double scale, Widget? child) {
+                          return Transform.scale(scale: scale, child: child);
+                        },
+                    child: Container(
+                      width: 80,
+                      height: 80,
+                      decoration: BoxDecoration(
+                        color: (allSucceeded ? colors.success : colors.warning)
+                            .withValues(alpha: 0.14),
+                        borderRadius: BorderRadius.circular(AppRadii.lg),
+                        border: Border.all(
+                          color: allSucceeded ? colors.success : colors.warning,
+                        ),
                       ),
-                    ),
-                    child: Center(
-                      child: AppIcon(
-                        allSucceeded ? AppIcons.completed : AppIcons.warning,
-                        size: AppIconSizes.xl,
-                        color: allSucceeded ? colors.success : colors.warning,
+                      child: Center(
+                        child: AppIcon(
+                          allSucceeded ? AppIcons.completed : AppIcons.warning,
+                          size: AppIconSizes.xl,
+                          color: allSucceeded ? colors.success : colors.warning,
+                        ),
                       ),
                     ),
                   ),
@@ -699,7 +769,7 @@ class _FileItemCard extends StatelessWidget {
           ),
           child: Center(
             child: AppIcon(
-              AppIcons.file,
+              AppIcons.forFileName(file.name),
               size: AppIconSizes.md,
               color: colors.primary,
             ),
@@ -819,7 +889,10 @@ class _QueueItemCard extends StatelessWidget {
           children: <Widget>[
             Row(
               children: <Widget>[
-                const AppIcon(AppIcons.file, size: AppIconSizes.md),
+                AppIcon(
+                  AppIcons.forFileName(item.fileName),
+                  size: AppIconSizes.md,
+                ),
                 const SizedBox(width: AppSpacing.xs),
                 Expanded(
                   child: Text(
@@ -840,10 +913,7 @@ class _QueueItemCard extends StatelessWidget {
             ),
             if (!item.status.isTerminal) ...<Widget>[
               const SizedBox(height: AppSpacing.sm),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(AppRadii.full),
-                child: LinearProgressIndicator(value: progress, minHeight: 6),
-              ),
+              AnimatedProgressBar(value: progress, minHeight: 6),
               const SizedBox(height: AppSpacing.xs),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,

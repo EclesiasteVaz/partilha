@@ -69,6 +69,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ),
                     const SizedBox(height: AppSpacing.lg),
                     const _StorageSection(),
+                    const SizedBox(height: AppSpacing.lg),
+                    const _TechnicalInfoSection(),
+                    const SizedBox(height: AppSpacing.lg),
+                    Center(
+                      child: Text(
+                        'Partilha · Código aberto',
+                        style: context.textStyles.bodySmall,
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -151,24 +160,27 @@ class _DeviceNameSection extends StatelessWidget {
                     helperText: 'Até ${DeviceName.maxLength} caracteres',
                   ),
                 ),
-                const SizedBox(height: AppSpacing.sm),
-                _StatusLine(state: state),
                 const SizedBox(height: AppSpacing.md),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: FilledButton.icon(
-                    onPressed: busy ? null : controller.save,
-                    icon: busy
-                        ? const SizedBox.square(
-                            dimension: AppIconSizes.sm,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : const AppIcon(
-                            AppIcons.completed,
-                            size: AppIconSizes.sm,
-                          ),
-                    label: const Text('Guardar'),
-                  ),
+                Wrap(
+                  spacing: AppSpacing.md,
+                  runSpacing: AppSpacing.sm,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: <Widget>[
+                    FilledButton.icon(
+                      onPressed: busy ? null : controller.save,
+                      icon: busy
+                          ? const SizedBox.square(
+                              dimension: AppIconSizes.sm,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const AppIcon(
+                              AppIcons.completed,
+                              size: AppIconSizes.sm,
+                            ),
+                      label: const Text('Guardar'),
+                    ),
+                    _StatusLine(state: state),
+                  ],
                 ),
               ],
             ),
@@ -240,6 +252,57 @@ class _StorageSection extends StatelessWidget {
   }
 }
 
+class _TechnicalInfoSection extends StatelessWidget {
+  const _TechnicalInfoSection();
+
+  @override
+  Widget build(BuildContext context) {
+    final AppColors colors = context.colors;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Text(
+          'INFORMAÇÃO TÉCNICA',
+          style: context.textStyles.labelMedium.copyWith(letterSpacing: 0.8),
+        ),
+        const SizedBox(height: AppSpacing.xs),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: Row(
+              children: <Widget>[
+                AppIcon(
+                  AppIcons.shield,
+                  size: AppIconSizes.md,
+                  color: colors.onSurfaceMuted,
+                ),
+                const SizedBox(width: AppSpacing.md),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        'Identidade local do dispositivo',
+                        style: context.textStyles.titleSmall,
+                      ),
+                      const SizedBox(height: AppSpacing.xxs),
+                      Text(
+                        'Token persistente ativo · Sem registo de pares',
+                        style: context.textStyles.bodySmall,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 /// Reports the outcome of the last action in text.
 class _StatusLine extends StatelessWidget {
   const _StatusLine({required this.state});
@@ -258,10 +321,11 @@ class _StatusLine extends StatelessWidget {
     return Semantics(
       liveRegion: true,
       child: Row(
+        mainAxisSize: MainAxisSize.min,
         children: <Widget>[
           AppIcon(status.icon, size: AppIconSizes.sm, color: status.color),
           const SizedBox(width: AppSpacing.xs),
-          Expanded(
+          Flexible(
             child: Text(
               status.message,
               style: context.textStyles.bodySmall.copyWith(color: status.color),

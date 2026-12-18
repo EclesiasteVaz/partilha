@@ -240,12 +240,9 @@ class _ScanQrScreenState extends State<ScanQrScreen> {
                   );
                 },
               ),
-              IgnorePointer(
-                child: Center(
-                  child: CustomPaint(
-                    size: const Size.square(248),
-                    painter: _ScannerCornersPainter(color: colors.primary),
-                  ),
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: _ScannerOverlay(color: colors.primary),
                 ),
               ),
               Positioned(
@@ -292,48 +289,138 @@ class _ScanQrScreenState extends State<ScanQrScreen> {
   }
 }
 
-class _ScannerCornersPainter extends CustomPainter {
-  const _ScannerCornersPainter({required this.color});
+class _ScannerOverlay extends StatefulWidget {
+  const _ScannerOverlay({required this.color});
 
   final Color color;
 
   @override
+  State<_ScannerOverlay> createState() => _ScannerOverlayState();
+}
+
+class _ScannerOverlayState extends State<_ScannerOverlay>
+    with SingleTickerProviderStateMixin {
+  AnimationController? _controller;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final bool animate = AppMotion.shouldAnimateAmbient(context);
+    if (animate && _controller == null) {
+      _controller = AnimationController(
+        vsync: this,
+        duration: AppMotion.scanner,
+      )..repeat(reverse: true);
+    } else if (!animate && _controller != null) {
+      _controller?.dispose();
+      _controller = null;
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final AnimationController? controller = _controller;
+    if (controller == null) {
+      return CustomPaint(
+        painter: _ScannerCornersPainter(
+          color: widget.color,
+          laserProgress: 0.5,
+        ),
+      );
+    }
+
+    return AnimatedBuilder(
+      animation: controller,
+      builder: (BuildContext context, _) {
+        return CustomPaint(
+          painter: _ScannerCornersPainter(
+            color: widget.color,
+            laserProgress: Curves.easeInOut.transform(controller.value),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _ScannerCornersPainter extends CustomPainter {
+  const _ScannerCornersPainter({
+    required this.color,
+    required this.laserProgress,
+  });
+
+  final Color color;
+  final double laserProgress;
+
+  @override
   void paint(Canvas canvas, Size size) {
+    const double boxSize = 248;
+    const double r = 16;
+    const double leg = 32;
+    final Rect box = Rect.fromCenter(
+      center: size.center(Offset.zero),
+      width: boxSize,
+      height: boxSize,
+    );
+
+    final Path scrimPath = Path()
+      ..addRect(Offset.zero & size)
+      ..addRRect(RRect.fromRectAndRadius(box, const Radius.circular(r)))
+      ..fillType = PathFillType.evenOdd;
+    canvas.drawPath(
+      scrimPath,
+      Paint()..color = Colors.black.withValues(alpha: 0.56),
+    );
+
     final Paint paint = Paint()
       ..color = color
       ..style = PaintingStyle.stroke
       ..strokeWidth = 4
       ..strokeCap = StrokeCap.round;
 
-    const double leg = 32;
-    const double r = 16;
+    final double left = box.left;
+    final double top = box.top;
+    final double right = box.right;
+    final double bottom = box.bottom;
 
     final Path path = Path()
-      // Top-left
-      ..moveTo(0, leg)
-      ..lineTo(0, r)
-      ..quadraticBezierTo(0, 0, r, 0)
-      ..lineTo(leg, 0)
-      // Top-right
-      ..moveTo(size.width - leg, 0)
-      ..lineTo(size.width - r, 0)
-      ..quadraticBezierTo(size.width, 0, size.width, r)
-      ..lineTo(size.width, leg)
-      // Bottom-right
-      ..moveTo(size.width, size.height - leg)
-      ..lineTo(size.width, size.height - r)
-      ..quadraticBezierTo(size.width, size.height, size.width - r, size.height)
-      ..lineTo(size.width - leg, size.height)
-      // Bottom-left
-      ..moveTo(leg, size.height)
-      ..lineTo(r, size.height)
-      ..quadraticBezierTo(0, size.height, 0, size.height - r)
-      ..lineTo(0, size.height - leg);
+      ..moveTo(left, top + leg)
+      ..lineTo(left, top + r)
+      ..quadraticBezierTo(left, top, left + r, top)
+      ..lineTo(left + leg, top)
+      ..moveTo(right - leg, top)
+      ..lineTo(right - r, top)
+      ..quadraticBezierTo(right, top, right, top + r)
+      ..lineTo(right, top + leg)
+      ..moveTo(right, bottom - leg)
+      ..lineTo(right, bottom - r)
+      ..quadraticBezierTo(right, bottom, right - r, bottom)
+      ..lineTo(right - leg, bottom)
+      ..moveTo(left + leg, bottom)
+      ..lineTo(left + r, bottom)
+      ..quadraticBezierTo(left, bottom, left, bottom - r)
+      ..lineTo(left, bottom - leg);
 
     canvas.drawPath(path, paint);
+
+    final double laserY = top + 20 + (boxSize - 40) * laserProgress;
+    canvas.drawLine(
+      Offset(left + 16, laserY),
+      Offset(right - 16, laserY),
+      Paint()
+        ..color = color.withValues(alpha: 0.85)
+        ..strokeWidth = 2
+        ..strokeCap = StrokeCap.round,
+    );
   }
 
   @override
   bool shouldRepaint(covariant _ScannerCornersPainter oldDelegate) =>
-      oldDelegate.color != color;
+      oldDelegate.color != color || oldDelegate.laserProgress != laserProgress;
 }
