@@ -67,6 +67,22 @@ abstract final class AppIcons {
   /// Bluetooth transport indicator.
   static const IconData bluetooth = HugeIcons.strokeRoundedBluetooth;
 
+  /// Local network / Wi-Fi indicator.
+  static const IconData wifi = HugeIcons.strokeRoundedWifi01;
+
+  /// Nearby radar discovery and visibility indicator.
+  static const IconData radar = HugeIcons.strokeRoundedRadar01;
+
+  /// Verified pairing / security indicator.
+  static const IconData shield = HugeIcons.strokeRoundedShield01;
+
+  /// Camera access indicator.
+  static const IconData camera = HugeIcons.strokeRoundedCamera01;
+
+  /// Open a received file in an external app.
+  static const IconData openExternal =
+      HugeIcons.strokeRoundedSquareArrowUpRight;
+
   // Status
   /// Something failed.
   static const IconData error = HugeIcons.strokeRoundedAlert02;
