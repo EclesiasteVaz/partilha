@@ -7,6 +7,7 @@ import 'package:partilha/features/file_transfer/application/application.dart';
 import 'package:partilha/features/file_transfer/data/data.dart';
 import 'package:partilha/features/file_transfer/domain/domain.dart';
 import 'package:partilha/features/file_transfer/presentation/presentation.dart';
+import 'package:partilha/features/home/presentation/presentation.dart';
 import 'package:partilha/features/settings/application/application.dart';
 import 'package:partilha/features/settings/data/data.dart';
 import 'package:partilha/features/settings/domain/domain.dart';
@@ -118,11 +119,11 @@ void main() {
     );
   });
 
-  testWidgets('lands on a real screen, not a placeholder', (tester) async {
+  testWidgets('lands on HomeScreen, not a placeholder', (tester) async {
     await tester.pumpWidget(PartilhaApp(currentRoute: CurrentRoute()));
     await tester.pumpAndSettle();
 
-    expect(find.byType(SettingsScreen), findsOneWidget);
+    expect(find.byType(HomeScreen), findsOneWidget);
     expect(
       find.text('Under construction. No feature is implemented yet.'),
       findsNothing,
@@ -167,7 +168,8 @@ void main() {
     await tester.pump();
 
     expect(tester.takeException(), isNull);
-    expect(find.byType(SettingsScreen), findsOneWidget);
-    expect(find.byType(TextField), findsOneWidget);
+    expect(find.byType(HomeScreen), findsOneWidget);
+    expect(find.text('Enviar'), findsOneWidget);
+    expect(find.text('Receber'), findsOneWidget);
   });
 }

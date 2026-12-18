@@ -7,8 +7,11 @@ import 'package:flutter/foundation.dart';
 /// runtime "route not found" on a user's device, whereas a missing case here is
 /// an exhaustiveness error for the compiler (`AGENTS.md` §83).
 enum AppRoute {
-  /// Device name and identity settings. The first real screen.
-  settings('/'),
+  /// Task-oriented entry screen (Send or Receive). The root screen.
+  home('/'),
+
+  /// Device name and identity settings.
+  settings('/settings'),
 
   /// Where a user picks the device to send to.
   send('/send'),
@@ -50,9 +53,9 @@ enum AppRoute {
 /// navigation callbacks. Using a full `ChangeNotifier` here would imply
 /// listeners that must be disposed without there being any state to invalidate.
 class CurrentRoute extends ValueNotifier<AppRoute> {
-  CurrentRoute() : super(AppRoute.settings);
+  CurrentRoute() : super(AppRoute.home);
 
-  final List<AppRoute> _stack = <AppRoute>[AppRoute.settings];
+  final List<AppRoute> _stack = <AppRoute>[AppRoute.home];
 
   /// The routes below the current one, oldest first.
   ///

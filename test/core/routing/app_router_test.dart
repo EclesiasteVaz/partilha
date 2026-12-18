@@ -67,15 +67,15 @@ void main() {
     // Push Send
     currentRoute.push(AppRoute.send);
     await tester.pumpAndSettle();
-    expect(currentRoute.stack, <AppRoute>[AppRoute.settings, AppRoute.send]);
+    expect(currentRoute.stack, <AppRoute>[AppRoute.home, AppRoute.send]);
 
     // Tap back button in AppBar
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
 
     // onDidRemovePage should have popped CurrentRoute
-    expect(currentRoute.stack, <AppRoute>[AppRoute.settings]);
-    expect(currentRoute.value, AppRoute.settings);
+    expect(currentRoute.stack, <AppRoute>[AppRoute.home]);
+    expect(currentRoute.value, AppRoute.home);
   });
 
   testWidgets('popRoute delegates to Navigator and pops CurrentRoute', (
@@ -95,7 +95,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(handled, isTrue);
-    expect(currentRoute.stack, <AppRoute>[AppRoute.settings]);
+    expect(currentRoute.stack, <AppRoute>[AppRoute.home]);
   });
 
   testWidgets(
@@ -114,7 +114,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(currentRoute.stack, <AppRoute>[
-        AppRoute.settings,
+        AppRoute.home,
         AppRoute.send,
         AppRoute.transfer,
         AppRoute.scanQr,
@@ -136,7 +136,7 @@ void main() {
 
       // Stack should NOT contain duplicate transfer screens
       expect(currentRoute.stack, <AppRoute>[
-        AppRoute.settings,
+        AppRoute.home,
         AppRoute.send,
         AppRoute.transfer,
       ]);
@@ -165,7 +165,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(currentRoute.stack, <AppRoute>[
-        AppRoute.settings,
+        AppRoute.home,
         AppRoute.send,
         AppRoute.scanQr,
       ]);
@@ -185,7 +185,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(currentRoute.stack, <AppRoute>[
-        AppRoute.settings,
+        AppRoute.home,
         AppRoute.send,
         AppRoute.transfer,
       ]);
