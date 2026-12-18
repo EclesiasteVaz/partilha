@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+  <defs>
+<radialGradient id="mac_rad" cx="50%" cy="50%" r="50%">  <stop offset="0%" stop-color="#F43F8E" stop-opacity="0.16"/>  <stop offset="100%" stop-color="#12141D" stop-opacity="0"/></radialGradient>
+<clipPath id="clip_mac_0_0"><rect x="0" y="0" width="1280" height="800" rx="18"/></clipPath>
+  </defs>
+  
+<rect x="0" y="0" width="1280" height="800" rx="18" ry="18" fill="#0A0B10" stroke="#4E546D" stroke-width="1.2"/>
+<g clip-path="url(#clip_mac_0_0)">
+<rect x="0" y="0" width="1280" height="800" fill="#0A0B10"/>
+<rect x="0" y="0" width="290" height="800" fill="#12141D"/>
+<line x1="290" y1="0" x2="290" y2="800" stroke="#252938" stroke-width="1"/>
+<text x="24" y="72" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#F4F5F8" text-anchor="start">Partilha</text>
+<text x="24" y="92" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9499B0" text-anchor="start">Rede local direta</text>
+<rect x="20" y="114" width="250" height="44" rx="14" ry="14" fill="#1E2230"/>
+<rect x="145" y="118" width="121" height="36" rx="11" ry="11" fill="#F43F8E"/>
+<text x="84" y="141" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#9499B0" text-anchor="middle">Enviar</text>
+<text x="205" y="141" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#1D0512" text-anchor="middle">Receber</text>
+<text x="24" y="194" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#9499B0" text-anchor="start">DISPOSITIVOS PRÓXIMOS</text>
+<g transform="translate(248,180) scale(0.6667)"><path fill="none" stroke="#9499B0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M20 11A8 8 0 0 0 6.3 5.3L4 7.5M4 4V7.5H7.5M4 13A8 8 0 0 0 17.7 18.7L20 16.5M20 20V16.5H16.5"/></g>
+<rect x="20" y="208" width="250" height="66" rx="16" ry="16" fill="#1E2230" stroke="#252938" stroke-width="1"/>
+<g transform="translate(36,230) scale(0.8333)"><rect fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" x="7" y="2.5" width="10" height="19" rx="2.5"/><path fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M11 18.5H13"/></g>
+<text x="68" y="236" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F4F5F8" text-anchor="start">Pixel 8 · Bruno</text>
+<text x="68" y="255" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">Emparelhado · Android</text>
+<rect x="20" y="284" width="250" height="66" rx="16" ry="16" fill="#0A0B10" stroke="#252938" stroke-width="1"/>
+<g transform="translate(36,306) scale(0.8333)"><path fill="none" stroke="#9499B0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 16V6.5C4 5.4 4.9 4.5 6 4.5H18C19.1 4.5 20 5.4 20 6.5V16M2.5 16H21.5L20 19.5H4L2.5 16Z"/></g>
+<text x="68" y="312" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F4F5F8" text-anchor="start">MacBook Air · Ana</text>
+<text x="68" y="331" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">Pronto a receber · macOS</text>
+<rect x="20" y="360" width="250" height="66" rx="16" ry="16" fill="#0A0B10" stroke="#252938" stroke-width="1"/>
+<g transform="translate(36,382) scale(0.8333)"><rect fill="none" stroke="#9499B0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" x="7" y="2.5" width="10" height="19" rx="2.5"/><path fill="none" stroke="#9499B0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M11 18.5H13"/></g>
+<text x="68" y="388" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#F4F5F8" text-anchor="start">Galaxy S24 · Diogo</text>
+<text x="68" y="407" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">Pronto a receber · Android</text>
+<rect x="20" y="444" width="250" height="46" rx="14" ry="14" fill="#1E2230" stroke="#4E546D" stroke-width="1.4"/>
+<g transform="translate(85.37,457.0) scale(0.8333)"><path fill="none" stroke="#F4F5F8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 8V5.5C4 4.67 4.67 4 5.5 4H8M16 4H18.5C19.33 4 20 4.67 20 5.5V8M20 16V18.5C20 19.33 19.33 20 18.5 20H16M8 20H5.5C4.67 20 4 19.33 4 18.5V16M7 12H17"/></g>
+<text x="113.37" y="471.725" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#F4F5F8" text-anchor="start">Ler código QR</text>
+<rect x="20" y="714" width="250" height="64" rx="16" ry="16" fill="#0A0B10" stroke="#252938" stroke-width="1"/>
+<g transform="translate(36,735) scale(0.8333)"><path fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 16V6.5C4 5.4 4.9 4.5 6 4.5H18C19.1 4.5 20 5.4 20 6.5V16M2.5 16H21.5L20 19.5H4L2.5 16Z"/></g>
+<text x="68" y="742" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#F4F5F8" text-anchor="start">MacBook Pro · Bruno</text>
+<text x="68" y="760" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">Definições do dispositivo</text>
+<g transform="translate(236,736) scale(0.7500)"><circle fill="none" stroke="#9499B0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="3"/><path fill="none" stroke="#9499B0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M19.4 15A1.65 1.65 0 0 0 19.73 16.82L19.79 16.88A2 2 0 1 1 16.96 19.71L16.9 19.65A1.65 1.65 0 0 0 15.08 19.32A1.65 1.65 0 0 0 14.08 20.83V21A2 2 0 1 1 10.08 21V20.91A1.65 1.65 0 0 0 9 19.4A1.65 1.65 0 0 0 7.18 19.73L7.12 19.79A2 2 0 1 1 4.29 16.96L4.35 16.9A1.65 1.65 0 0 0 4.68 15.08A1.65 1.65 0 0 0 3.17 14.08H3A2 2 0 1 1 3 10.08H3.09A1.65 1.65 0 0 0 4.6 9A1.65 1.65 0 0 0 4.27 7.18L4.21 7.12A2 2 0 1 1 7.04 4.29L7.1 4.35A1.65 1.65 0 0 0 8.92 4.68H9A1.65 1.65 0 0 0 10 3.17V3A2 2 0 1 1 14 3V3.09A1.65 1.65 0 0 0 15 4.6A1.65 1.65 0 0 0 16.82 4.27L16.88 4.21A2 2 0 1 1 19.71 7.04L19.65 7.1A1.65 1.65 0 0 0 19.32 8.92V9A1.65 1.65 0 0 0 20.83 10H21A2 2 0 1 1 21 14H20.91A1.65 1.65 0 0 0 19.4 15Z"/></g>
+<text x="336" y="62" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="26" font-weight="700" fill="#F4F5F8" text-anchor="start">Modo Receber ativo</text>
+<rect x="336" y="76" width="178.79999999999998" height="28" rx="14.0" ry="14.0" fill="#321327"/>
+<g transform="translate(344,83.0) scale(0.5833)"><circle fill="none" stroke="#F43F8E" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="2.5"/><path fill="none" stroke="#F43F8E" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="M7.8 7.8A6 6 0 0 0 7.8 16.2M16.2 7.8A6 6 0 0 1 16.2 16.2M4.9 4.9A10 10 0 0 0 4.9 19.1M19.1 4.9A10 10 0 0 1 19.1 19.1"/></g>
+<text x="362" y="94.0" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#F43F8E" text-anchor="start">Visível na rede local</text>
+<text x="534" y="94" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9499B0" text-anchor="start">Os ficheiros recebidos são guardados em ~/Downloads</text>
+<rect x="1062" y="48" width="178" height="42" rx="12" ry="12" fill="#12141D" stroke="#4E546D" stroke-width="1.4"/>
+<g transform="translate(1093.06,59.0) scale(0.8333)"><path fill="none" stroke="#F4F5F8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6.5 6.5L17.5 17.5M17.5 6.5L6.5 17.5"/></g>
+<text x="1121.06" y="73.55" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#F4F5F8" text-anchor="start">Parar receção</text>
+<rect x="336" y="132" width="360" height="620" rx="24" ry="24" fill="#12141D" stroke="#252938" stroke-width="1"/>
+<circle cx="516" cy="316" r="165" fill="url(#mac_rad)"/>
+<circle cx="516" cy="316" r="150" fill="none" stroke="#F43F8E" stroke-width="1" opacity="0.24"/>
+<text x="516" y="172" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#F4F5F8" text-anchor="middle">Emparelhar por Código QR</text>
+<text x="516" y="194" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9499B0" text-anchor="middle">Leia este código no telemóvel</text>
+<rect x="400" y="218" width="232" height="232" rx="24" ry="24" fill="#F8FAFC"/>
+<rect x="420" y="238" width="192" height="192" rx="6" ry="6" fill="#F8FAFC"/>
+<rect x="420.0" y="238.0" width="64.0" height="64.0" rx="2" ry="2" fill="#0A0B10"/>
+<rect x="429.14285714285717" y="247.14285714285714" width="45.71428571428571" height="45.71428571428571" rx="1" ry="1" fill="#F8FAFC"/>
+<rect x="438.2857142857143" y="256.2857142857143" width="27.428571428571427" height="27.428571428571427" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="548.0" y="238.0" width="64.0" height="64.0" rx="2" ry="2" fill="#0A0B10"/>
+<rect x="557.1428571428571" y="247.14285714285714" width="45.71428571428571" height="45.71428571428571" rx="1" ry="1" fill="#F8FAFC"/>
+<rect x="566.2857142857142" y="256.2857142857143" width="27.428571428571427" height="27.428571428571427" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="420.0" y="366.0" width="64.0" height="64.0" rx="2" ry="2" fill="#0A0B10"/>
+<rect x="429.14285714285717" y="375.1428571428571" width="45.71428571428571" height="45.71428571428571" rx="1" ry="1" fill="#F8FAFC"/>
+<rect x="438.2857142857143" y="384.2857142857143" width="27.428571428571427" height="27.428571428571427" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="502.68571428571425" y="238.4" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="520.9714285714285" y="238.4" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="511.8285714285714" y="247.54285714285714" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="530.1142857142856" y="247.54285714285714" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="493.5428571428571" y="256.68571428571425" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="511.8285714285714" y="256.68571428571425" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="530.1142857142856" y="256.68571428571425" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="511.8285714285714" y="265.8285714285714" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="493.5428571428571" y="274.97142857142853" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="511.8285714285714" y="274.97142857142853" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="502.68571428571425" y="284.1142857142857" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="511.8285714285714" y="284.1142857142857" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="530.1142857142856" y="284.1142857142857" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="493.5428571428571" y="293.2571428571428" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="511.8285714285714" y="293.2571428571428" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="530.1142857142856" y="293.2571428571428" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="493.5428571428571" y="302.4" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="502.68571428571425" y="302.4" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="420.4" y="311.5428571428571" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="438.68571428571425" y="311.5428571428571" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="456.97142857142853" y="311.5428571428571" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="475.2571428571428" y="311.5428571428571" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="511.8285714285714" y="311.5428571428571" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="520.9714285714285" y="311.5428571428571" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="539.2571428571429" y="311.5428571428571" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="557.5428571428571" y="311.5428571428571" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="594.1142857142856" y="311.5428571428571" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="603.2571428571429" y="311.5428571428571" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="420.4" y="320.68571428571425" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="447.8285714285714" y="320.68571428571425" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="548.4" y="320.68571428571425" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="566.6857142857142" y="320.68571428571425" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="575.8285714285714" y="320.68571428571425" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="584.9714285714285" y="320.68571428571425" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="594.1142857142856" y="320.68571428571425" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="447.8285714285714" y="329.8285714285714" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="456.97142857142853" y="329.8285714285714" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="475.2571428571428" y="329.8285714285714" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="493.5428571428571" y="329.8285714285714" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="520.9714285714285" y="329.8285714285714" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="530.1142857142856" y="329.8285714285714" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="548.4" y="329.8285714285714" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="575.8285714285714" y="329.8285714285714" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="420.4" y="338.97142857142853" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="429.54285714285714" y="338.97142857142853" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="438.68571428571425" y="338.97142857142853" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="466.1142857142857" y="338.97142857142853" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="484.4" y="338.97142857142853" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="493.5428571428571" y="338.97142857142853" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="511.8285714285714" y="338.97142857142853" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="520.9714285714285" y="338.97142857142853" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="548.4" y="338.97142857142853" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="603.2571428571429" y="338.97142857142853" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="429.54285714285714" y="348.1142857142857" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="447.8285714285714" y="348.1142857142857" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="456.97142857142853" y="348.1142857142857" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="475.2571428571428" y="348.1142857142857" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="520.9714285714285" y="348.1142857142857" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="530.1142857142856" y="348.1142857142857" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="539.2571428571429" y="348.1142857142857" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="557.5428571428571" y="348.1142857142857" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="566.6857142857142" y="348.1142857142857" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="493.5428571428571" y="357.2571428571428" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="502.68571428571425" y="357.2571428571428" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="511.8285714285714" y="357.2571428571428" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="520.9714285714285" y="357.2571428571428" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="603.2571428571429" y="357.2571428571428" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="502.68571428571425" y="366.4" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="530.1142857142856" y="366.4" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="548.4" y="366.4" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="566.6857142857142" y="366.4" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="539.2571428571429" y="375.5428571428571" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="557.5428571428571" y="375.5428571428571" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="575.8285714285714" y="375.5428571428571" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="584.9714285714285" y="375.5428571428571" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="594.1142857142856" y="375.5428571428571" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="603.2571428571429" y="375.5428571428571" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="511.8285714285714" y="384.68571428571425" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="520.9714285714285" y="384.68571428571425" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="539.2571428571429" y="384.68571428571425" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="557.5428571428571" y="384.68571428571425" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="575.8285714285714" y="384.68571428571425" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="594.1142857142856" y="384.68571428571425" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="548.4" y="393.8285714285714" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="584.9714285714285" y="393.8285714285714" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="603.2571428571429" y="393.8285714285714" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="493.5428571428571" y="402.97142857142853" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="520.9714285714285" y="402.97142857142853" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="530.1142857142856" y="402.97142857142853" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="548.4" y="402.97142857142853" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="566.6857142857142" y="402.97142857142853" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="584.9714285714285" y="402.97142857142853" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="603.2571428571429" y="402.97142857142853" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="493.5428571428571" y="412.11428571428564" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="511.8285714285714" y="412.11428571428564" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="520.9714285714285" y="412.11428571428564" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="548.4" y="412.11428571428564" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="584.9714285714285" y="412.11428571428564" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="520.9714285714285" y="421.2571428571428" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="530.1142857142856" y="421.2571428571428" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="539.2571428571429" y="421.2571428571428" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="557.5428571428571" y="421.2571428571428" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="566.6857142857142" y="421.2571428571428" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<rect x="584.9714285714285" y="421.2571428571428" width="8.342857142857142" height="8.342857142857142" rx="1" ry="1" fill="#0A0B10"/>
+<text x="516" y="484" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#F4F5F8" text-anchor="middle">MacBook Pro · Bruno</text>
+<rect x="364" y="512" width="304" height="72" rx="16" ry="16" fill="#1E2230"/>
+<g transform="translate(382,536) scale(0.8333)"><path fill="none" stroke="#F43F8E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3.5 7C3.5 5.9 4.4 5 5.5 5H9.5L11.5 7.5H18.5C19.6 7.5 20.5 8.4 20.5 9.5V17.5C20.5 18.6 19.6 19.5 18.5 19.5H5.5C4.4 19.5 3.5 18.6 3.5 17.5V7Z"/></g>
+<text x="414" y="542" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#F4F5F8" text-anchor="start">Destino: Transferências</text>
+<text x="414" y="562" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9499B0" text-anchor="start">Conflitos renomeados: foto (1).jpg</text>
+<rect x="364" y="602" width="304" height="48" rx="14" ry="14" fill="#321327"/>
+<text x="516" y="631" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#F43F8E" text-anchor="middle">Mantenha esta janela aberta para receber</text>
+<text x="720" y="152" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#F4F5F8" text-anchor="start">A receber agora</text>
+<rect x="720" y="168" width="520" height="156" rx="22" ry="22" fill="#12141D" stroke="#38BDF8" stroke-width="1.3"/>
+<text x="742" y="198" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#38BDF8" text-anchor="start">De Pixel 8 · Bruno</text>
+<rect x="1126" y="178" width="97.19999999999999" height="26" rx="13.0" ry="13.0" fill="#0F293A"/>
+<g transform="translate(1134,184.0) scale(0.5833)"><path fill="none" stroke="#38BDF8" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="M12 4V16M12 16L7.5 11.5M12 16L16.5 11.5M4 17V18.5C4 19.6 4.9 20.5 6 20.5H18C19.1 20.5 20 19.6 20 18.5V17"/></g>
+<text x="1152" y="195.0" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#38BDF8" text-anchor="start">A receber</text>
+<text x="742" y="232" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="16.5" font-weight="600" fill="#F4F5F8" text-anchor="start">video-familia-2026.mp4</text>
+<rect x="742" y="254" width="476" height="8" rx="4.0" ry="4.0" fill="#1E2230"/>
+<rect x="742" y="254" width="247.52" height="8" rx="4.0" ry="4.0" fill="#38BDF8"/>
+<text x="742" y="290" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="400" fill="#F4F5F8" text-anchor="start">156,0 MB / 300,0 MB · 52%</text>
+<text x="1218" y="290" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="400" fill="#38BDF8" text-anchor="end">34,2 MB/s · ~4 s</text>
+<text x="720" y="366" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#F4F5F8" text-anchor="start">Recebidos nesta sessão (3)</text>
+<rect x="720" y="384" width="520" height="74" rx="18" ry="18" fill="#12141D" stroke="#252938" stroke-width="1"/>
+<rect x="738" y="401" width="40" height="40" rx="12" ry="12" fill="#0E2B22"/>
+<g transform="translate(748,411) scale(0.8333)"><circle fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="9"/><path fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8.5 12.2L10.8 14.5L15.8 9.5"/></g>
+<text x="792" y="417" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#F4F5F8" text-anchor="start">IMG_4821 (1).jpg</text>
+<text x="792" y="437" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9499B0" text-anchor="start">6,4 MB · Guardado em Downloads (renomeado)</text>
+<g transform="translate(1200,411) scale(0.7500)"><path fill="none" stroke="#9499B0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14 4H20V10M20 4L11 13M18 14V18.5C18 19.6 17.1 20.5 16 20.5H5.5C4.4 20.5 3.5 19.6 3.5 18.5V8C3.5 6.9 4.4 6 5.5 6H10"/></g>
+<rect x="720" y="470" width="520" height="74" rx="18" ry="18" fill="#12141D" stroke="#252938" stroke-width="1"/>
+<rect x="738" y="487" width="40" height="40" rx="12" ry="12" fill="#0E2B22"/>
+<g transform="translate(748,497) scale(0.8333)"><circle fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="9"/><path fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8.5 12.2L10.8 14.5L15.8 9.5"/></g>
+<text x="792" y="503" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#F4F5F8" text-anchor="start">bilhetes-viagem.pdf</text>
+<text x="792" y="523" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9499B0" text-anchor="start">1,8 MB · Toque para abrir</text>
+<g transform="translate(1200,497) scale(0.7500)"><path fill="none" stroke="#9499B0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14 4H20V10M20 4L11 13M18 14V18.5C18 19.6 17.1 20.5 16 20.5H5.5C4.4 20.5 3.5 19.6 3.5 18.5V8C3.5 6.9 4.4 6 5.5 6H10"/></g>
+<rect x="720" y="556" width="520" height="74" rx="18" ry="18" fill="#12141D" stroke="#252938" stroke-width="1"/>
+<rect x="738" y="573" width="40" height="40" rx="12" ry="12" fill="#0E2B22"/>
+<g transform="translate(748,583) scale(0.8333)"><circle fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="9"/><path fill="none" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8.5 12.2L10.8 14.5L15.8 9.5"/></g>
+<text x="792" y="589" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#F4F5F8" text-anchor="start">notas-projeto.md</text>
+<text x="792" y="609" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9499B0" text-anchor="start">42 KB · Toque para abrir</text>
+<g transform="translate(1200,583) scale(0.7500)"><path fill="none" stroke="#9499B0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14 4H20V10M20 4L11 13M18 14V18.5C18 19.6 17.1 20.5 16 20.5H5.5C4.4 20.5 3.5 19.6 3.5 18.5V8C3.5 6.9 4.4 6 5.5 6H10"/></g>
+<circle cx="24" cy="24" r="6" fill="#FF5F57"/>
+<circle cx="44" cy="24" r="6" fill="#FEBC2E"/>
+<circle cx="64" cy="24" r="6" fill="#28C840"/>
+</g>
+</svg>

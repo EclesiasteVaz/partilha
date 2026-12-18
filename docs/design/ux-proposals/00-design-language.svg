@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1120" viewBox="0 0 1440 1120">
+  <defs>
+
+  </defs>
+  <rect width="1440" height="1120" fill="#06070B"/>
+<text x="64" y="72" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" fill="#F4F5F8" text-anchor="start">Partilha · Linguagem Visual Proposta</text>
+<text x="64" y="100" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#9499B0" text-anchor="start">Evolução para uma estética calma e de precisão — alto contraste, espaço generoso, estados com ícone + forma + texto</text>
+<text x="64" y="152" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#38BDF8" text-anchor="start">1. PALETA DE CORES · OBSIDIANA SILENCIOSA (ESCURO) &amp; PAPEL TÉCNICO (CLARO)</text>
+<rect x="64" y="170" width="132" height="64" rx="14" ry="14" fill="#0A0B10" stroke="#252938" stroke-width="1"/>
+<text x="64" y="252" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#F4F5F8" text-anchor="start">surface</text>
+<text x="64" y="269" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">#0A0B10</text>
+<rect x="210" y="170" width="132" height="64" rx="14" ry="14" fill="#12141D" stroke="#252938" stroke-width="1"/>
+<text x="210" y="252" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#F4F5F8" text-anchor="start">elevated</text>
+<text x="210" y="269" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">#12141D</text>
+<rect x="356" y="170" width="132" height="64" rx="14" ry="14" fill="#1E2230" stroke="#252938" stroke-width="1"/>
+<text x="356" y="252" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#F4F5F8" text-anchor="start">muted</text>
+<text x="356" y="269" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">#1E2230</text>
+<rect x="502" y="170" width="132" height="64" rx="14" ry="14" fill="#252938" stroke="#252938" stroke-width="1"/>
+<text x="502" y="252" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#F4F5F8" text-anchor="start">outline</text>
+<text x="502" y="269" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">#252938</text>
+<rect x="648" y="170" width="132" height="64" rx="14" ry="14" fill="#38BDF8" stroke="#252938" stroke-width="1"/>
+<text x="648" y="252" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#F4F5F8" text-anchor="start">primary</text>
+<text x="648" y="269" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">#38BDF8</text>
+<rect x="794" y="170" width="132" height="64" rx="14" ry="14" fill="#F43F8E" stroke="#252938" stroke-width="1"/>
+<text x="794" y="252" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#F4F5F8" text-anchor="start">secondary</text>
+<text x="794" y="269" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">#F43F8E</text>
+<rect x="940" y="170" width="132" height="64" rx="14" ry="14" fill="#34D399" stroke="#252938" stroke-width="1"/>
+<text x="940" y="252" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#F4F5F8" text-anchor="start">success</text>
+<text x="940" y="269" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">#34D399</text>
+<rect x="1086" y="170" width="132" height="64" rx="14" ry="14" fill="#FBBF24" stroke="#252938" stroke-width="1"/>
+<text x="1086" y="252" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#F4F5F8" text-anchor="start">warning</text>
+<text x="1086" y="269" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">#FBBF24</text>
+<rect x="1232" y="170" width="132" height="64" rx="14" ry="14" fill="#FB7185" stroke="#252938" stroke-width="1"/>
+<text x="1232" y="252" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#F4F5F8" text-anchor="start">danger</text>
+<text x="1232" y="269" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">#FB7185</text>
+<rect x="64" y="290" width="132" height="44" rx="12" ry="12" fill="#F7F8FA" stroke="#252938" stroke-width="1"/>
+<text x="64" y="352" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9499B0" text-anchor="start">surface · #F7F8FA</text>
+<rect x="210" y="290" width="132" height="44" rx="12" ry="12" fill="#FFFFFF" stroke="#252938" stroke-width="1"/>
+<text x="210" y="352" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9499B0" text-anchor="start">elevated · #FFFFFF</text>
+<rect x="356" y="290" width="132" height="44" rx="12" ry="12" fill="#E8EBF1" stroke="#252938" stroke-width="1"/>
+<text x="356" y="352" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9499B0" text-anchor="start">muted · #E8EBF1</text>
+<rect x="502" y="290" width="132" height="44" rx="12" ry="12" fill="#DCE0EA" stroke="#252938" stroke-width="1"/>
+<text x="502" y="352" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9499B0" text-anchor="start">outline · #DCE0EA</text>
+<rect x="648" y="290" width="132" height="44" rx="12" ry="12" fill="#0284C7" stroke="#252938" stroke-width="1"/>
+<text x="648" y="352" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9499B0" text-anchor="start">primary · #0284C7</text>
+<rect x="794" y="290" width="132" height="44" rx="12" ry="12" fill="#DB2777" stroke="#252938" stroke-width="1"/>
+<text x="794" y="352" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9499B0" text-anchor="start">secondary · #DB2777</text>
+<rect x="940" y="290" width="132" height="44" rx="12" ry="12" fill="#059669" stroke="#252938" stroke-width="1"/>
+<text x="940" y="352" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9499B0" text-anchor="start">success · #059669</text>
+<rect x="1086" y="290" width="132" height="44" rx="12" ry="12" fill="#D97706" stroke="#252938" stroke-width="1"/>
+<text x="1086" y="352" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9499B0" text-anchor="start">warning · #D97706</text>
+<rect x="1232" y="290" width="132" height="44" rx="12" ry="12" fill="#E11D48" stroke="#252938" stroke-width="1"/>
+<text x="1232" y="352" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9499B0" text-anchor="start">danger · #E11D48</text>
+<text x="64" y="410" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#38BDF8" text-anchor="start">2. ESCALA TIPOGRÁFICA (INTER / SF PRO + TABULAR MONO)</text>
+<rect x="64" y="428" width="630" height="310" rx="20" ry="20" fill="#12141D" stroke="#252938" stroke-width="1"/>
+<text x="90" y="472" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">Display Hero · 36/42 Bold</text>
+<text x="300" y="472" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="32" font-weight="700" fill="#F4F5F8" text-anchor="start">Partilha</text>
+<text x="90" y="514" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">Título Ecrã · 24/30 SemiBold</text>
+<text x="300" y="514" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#F4F5F8" text-anchor="start">Escolher dispositivo</text>
+<text x="90" y="552" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">Secção · 18/24 SemiBold</text>
+<text x="300" y="552" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#F4F5F8" text-anchor="start">Ficheiros selecionados (3)</text>
+<text x="90" y="588" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">Cartão · 15.5/22 SemiBold</text>
+<text x="300" y="588" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#F4F5F8" text-anchor="start">MacBook Pro de Ana</text>
+<text x="90" y="622" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">Corpo · 14/20 Regular</text>
+<text x="300" y="622" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="400" fill="#F4F5F8" text-anchor="start">Os ficheiros são guardados diretamente em Transferências.</text>
+<text x="90" y="656" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">Meta · 12/16 Medium</text>
+<text x="300" y="656" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#F4F5F8" text-anchor="start">148,6 MB · Ligação direta por Wi-Fi</text>
+<text x="90" y="692" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#9499B0" text-anchor="start">Mono Tabular · 12/16</text>
+<text x="300" y="692" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="500" fill="#F4F5F8" text-anchor="start">42,8 MB/s · 84,2 / 124,0 MB · ~1 s</text>
+<text x="726" y="410" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#38BDF8" text-anchor="start">3. BOTÕES (ALTURA ≥ 48PX) &amp; CHIPS DE ESTADO (ÍCONE + TEXTO)</text>
+<rect x="726" y="428" width="650" height="310" rx="20" ry="20" fill="#12141D" stroke="#252938" stroke-width="1"/>
+<rect x="754" y="454" width="286" height="52" rx="16" ry="16" fill="#38BDF8"/>
+<g transform="translate(812.8,470.0) scale(0.8333)"><path fill="none" stroke="#04131C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 16V4M12 4L7.5 8.5M12 4L16.5 8.5M4 17V18.5C4 19.6 4.9 20.5 6 20.5H18C19.1 20.5 20 19.6 20 18.5V17"/></g>
+<text x="840.8" y="485.25" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#04131C" text-anchor="start">Enviar 3 ficheiros</text>
+<rect x="1062" y="454" width="286" height="52" rx="16" ry="16" fill="#F43F8E"/>
+<g transform="translate(1140.3,470.0) scale(0.8333)"><path fill="none" stroke="#1D0512" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 4V16M12 16L7.5 11.5M12 16L16.5 11.5M4 17V18.5C4 19.6 4.9 20.5 6 20.5H18C19.1 20.5 20 19.6 20 18.5V17"/></g>
+<text x="1168.3" y="485.25" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#1D0512" text-anchor="start">Ficar visível</text>
+<rect x="754" y="522" width="286" height="48" rx="16" ry="16" fill="#1E2230" stroke="#4E546D" stroke-width="1.4"/>
+<g transform="translate(832.3,536.0) scale(0.8333)"><path fill="none" stroke="#F4F5F8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 8V5.5C4 4.67 4.67 4 5.5 4H8M16 4H18.5C19.33 4 20 4.67 20 5.5V8M20 16V18.5C20 19.33 19.33 20 18.5 20H16M8 20H5.5C4.67 20 4 19.33 4 18.5V16M7 12H17"/></g>
+<text x="860.3" y="551.25" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#F4F5F8" text-anchor="start">Ler código QR</text>
+<rect x="1062" y="522" width="286" height="48" rx="16" ry="16" fill="#34141D" stroke="#FB7185" stroke-width="1.4"/>
+<g transform="translate(1105.2,536.0) scale(0.8333)"><path fill="none" stroke="#FB7185" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6.5 6.5L17.5 17.5M17.5 6.5L6.5 17.5"/></g>
+<text x="1133.2" y="551.25" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#FB7185" text-anchor="start">Cancelar transferência</text>
+<rect x="754" y="602" width="97.19999999999999" height="30" rx="15.0" ry="15.0" fill="#0E2B22"/>
+<g transform="translate(762,610.0) scale(0.5833)"><circle fill="none" stroke="#34D399" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="9"/><path fill="none" stroke="#34D399" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="M8.5 12.2L10.8 14.5L15.8 9.5"/></g>
+<text x="780" y="621.0" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#34D399" text-anchor="start">Concluído</text>
+<rect x="861.2" y="602" width="158.39999999999998" height="30" rx="15.0" ry="15.0" fill="#0F293A"/>
+<g transform="translate(869.2,610.0) scale(0.5833)"><path fill="none" stroke="#38BDF8" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="M12 16V4M12 4L7.5 8.5M12 4L16.5 8.5M4 17V18.5C4 19.6 4.9 20.5 6 20.5H18C19.1 20.5 20 19.6 20 18.5V17"/></g>
+<text x="887.2" y="621.0" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#38BDF8" text-anchor="start">A transferir · 64%</text>
+<rect x="1029.6" y="602" width="117.6" height="30" rx="15.0" ry="15.0" fill="#2F240D"/>
+<g transform="translate(1037.6,610.0) scale(0.5833)"><path fill="none" stroke="#FBBF24" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="M20 11A8 8 0 0 0 6.3 5.3L4 7.5M4 4V7.5H7.5M4 13A8 8 0 0 0 17.7 18.7L20 16.5M20 20V16.5H16.5"/></g>
+<text x="1055.6" y="621.0" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#FBBF24" text-anchor="start">A tentar 2/3</text>
+<rect x="1157.1999999999998" y="602" width="83.6" height="30" rx="15.0" ry="15.0" fill="#1E2230" stroke="#252938" stroke-width="1"/>
+<g transform="translate(1165.1999999999998,610.0) scale(0.5833)"><circle fill="none" stroke="#9499B0" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" cx="12" cy="12" r="9"/><path fill="none" stroke="#9499B0" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="M12 7.5V12L15 14"/></g>
+<text x="1183.1999999999998" y="621.0" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#9499B0" text-anchor="start">Em fila</text>
+<rect x="1250.7999999999997" y="602" width="76.8" height="30" rx="15.0" ry="15.0" fill="#34141D"/>
+<g transform="translate(1258.7999999999997,610.0) scale(0.5833)"><path fill="none" stroke="#FB7185" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="M12 3.8L2.8 19.5H21.2L12 3.8Z"/><path fill="none" stroke="#FB7185" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="M12 10V13.8M12 16.8V17"/></g>
+<text x="1276.7999999999997" y="621.0" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#FB7185" text-anchor="start">Falhou</text>
+<rect x="754" y="644" width="110.8" height="30" rx="15.0" ry="15.0" fill="#0E2B22"/>
+<g transform="translate(762,652.0) scale(0.5833)"><path fill="none" stroke="#34D399" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="M12 3L4.5 6.5V12C4.5 16.8 7.7 20.2 12 21.5C16.3 20.2 19.5 16.8 19.5 12V6.5L12 3Z"/><path fill="none" stroke="#34D399" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="M9.5 12L11.2 13.8L15 10"/></g>
+<text x="780" y="663.0" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#34D399" text-anchor="start">Emparelhado</text>
+<text x="754" y="706" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9499B0" text-anchor="start">Raios: 8px chips · 14–16px botões · 20px cartões · 28px hero &amp; QR</text>
+<text x="64" y="780" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#38BDF8" text-anchor="start">4. COMPONENTES · CARTÃO DE DISPOSITIVO &amp; ITEM DE FILA (PROGRESSO POR BYTES REAIS)</text>
+<rect x="64" y="800" width="630" height="78" rx="20" ry="20" fill="#12141D" stroke="#252938" stroke-width="1"/>
+<rect x="78" y="817" width="44" height="44" rx="14" ry="14" fill="#1E2230"/>
+<g transform="translate(89,828) scale(0.9167)"><path fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 16V6.5C4 5.4 4.9 4.5 6 4.5H18C19.1 4.5 20 5.4 20 6.5V16M2.5 16H21.5L20 19.5H4L2.5 16Z"/></g>
+<text x="134" y="836" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="600" fill="#F4F5F8" text-anchor="start">MacBook Pro de Ana</text>
+<text x="134" y="856" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9499B0" text-anchor="start">Pronto a receber · macOS</text>
+<rect x="545.2" y="825" width="110.8" height="28" rx="14.0" ry="14.0" fill="#0E2B22"/>
+<g transform="translate(553.2,832.0) scale(0.5833)"><path fill="none" stroke="#34D399" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="M12 3L4.5 6.5V12C4.5 16.8 7.7 20.2 12 21.5C16.3 20.2 19.5 16.8 19.5 12V6.5L12 3Z"/><path fill="none" stroke="#34D399" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="M9.5 12L11.2 13.8L15 10"/></g>
+<text x="571.2" y="843.0" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#34D399" text-anchor="start">Emparelhado</text>
+<g transform="translate(662,829) scale(0.8333)"><path fill="none" stroke="#9499B0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 6L15 12L9 18"/></g>
+<rect x="64" y="894" width="630" height="78" rx="20" ry="20" fill="#12141D" stroke="#252938" stroke-width="1"/>
+<rect x="78" y="911" width="44" height="44" rx="14" ry="14" fill="#1E2230"/>
+<g transform="translate(89,922) scale(0.9167)"><rect fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" x="7" y="2.5" width="10" height="19" rx="2.5"/><path fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M11 18.5H13"/></g>
+<text x="134" y="930" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15.5" font-weight="600" fill="#F4F5F8" text-anchor="start">Pixel 8 · Bruno</text>
+<text x="134" y="950" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9499B0" text-anchor="start">Descoberto na rede local · Toque para ligar</text>
+<g transform="translate(662,923) scale(0.8333)"><path fill="none" stroke="#9499B0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M9 6L15 12L9 18"/></g>
+<rect x="726" y="800" width="650" height="96" rx="20" ry="20" fill="#12141D" stroke="#252938" stroke-width="1"/>
+<rect x="744" y="818" width="42" height="42" rx="12" ry="12" fill="#0F293A"/>
+<g transform="translate(755,829) scale(0.8333)"><rect fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" x="3" y="5.5" width="13" height="13" rx="2.5"/><path fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M16 10L21 7.5V16.5L16 14"/></g>
+<text x="798" y="836" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#F4F5F8" text-anchor="start">video-demonstracao.mov</text>
+<rect x="1152" y="818" width="117.6" height="28" rx="14.0" ry="14.0" fill="#0F293A"/>
+<g transform="translate(1160,825.0) scale(0.5833)"><path fill="none" stroke="#38BDF8" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="M12 16V4M12 4L7.5 8.5M12 4L16.5 8.5M4 17V18.5C4 19.6 4.9 20.5 6 20.5H18C19.1 20.5 20 19.6 20 18.5V17"/></g>
+<text x="1178" y="836.0" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#38BDF8" text-anchor="start">A transferir</text>
+<g transform="translate(1334,823) scale(0.7500)"><path fill="none" stroke="#9499B0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6.5 6.5L17.5 17.5M17.5 6.5L6.5 17.5"/></g>
+<rect x="798" y="856" width="554" height="6" rx="3.0" ry="3.0" fill="#1E2230"/>
+<rect x="798" y="856" width="354.56" height="6" rx="3.0" ry="3.0" fill="#38BDF8"/>
+<text x="798" y="880" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="400" fill="#9499B0" text-anchor="start">96,0 MB / 150,0 MB · 64%</text>
+<text x="1352" y="880" font-family="SF Mono, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="400" fill="#38BDF8" text-anchor="end">18,4 MB/s · ~3 s</text>
+<rect x="726" y="912" width="650" height="78" rx="20" ry="20" fill="#12141D" stroke="#FBBF24" stroke-width="1"/>
+<rect x="744" y="930" width="42" height="42" rx="12" ry="12" fill="#2F240D"/>
+<g transform="translate(755,941) scale(0.8333)"><path fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14 3.5H7C5.9 3.5 5 4.4 5 5.5V18.5C5 19.6 5.9 20.5 7 20.5H17C18.1 20.5 19 19.6 19 18.5V8.5L14 3.5Z"/><path fill="none" stroke="#FBBF24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M14 3.5V8.5H19"/></g>
+<text x="798" y="947" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#F4F5F8" text-anchor="start">apresentacao-cliente.key</text>
+<text x="798" y="967" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#FBBF24" text-anchor="start">Ligação instável · nova tentativa automática em 2 s</text>
+<rect x="1218" y="936" width="117.6" height="28" rx="14.0" ry="14.0" fill="#2F240D"/>
+<g transform="translate(1226,943.0) scale(0.5833)"><path fill="none" stroke="#FBBF24" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" d="M20 11A8 8 0 0 0 6.3 5.3L4 7.5M4 4V7.5H7.5M4 13A8 8 0 0 0 17.7 18.7L20 16.5M20 20V16.5H16.5"/></g>
+<text x="1244" y="954.0" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#FBBF24" text-anchor="start">A tentar 2/3</text>
+<text x="64" y="1054" font-family="Inter, SF Pro Display, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#9499B0" text-anchor="start">Regra de acessibilidade (AGENTS.md §84): nenhuma informação é comunicada apenas por cor — todo o estado combina ícone, rótulo e forma.</text>
+</svg>
