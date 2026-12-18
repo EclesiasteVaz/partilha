@@ -541,24 +541,14 @@ class _ResultView extends StatelessWidget {
                         (BuildContext context, double scale, Widget? child) {
                           return Transform.scale(scale: scale, child: child);
                         },
-                    child: Container(
-                      width: 80,
-                      height: 80,
-                      decoration: BoxDecoration(
-                        color: (allSucceeded ? colors.success : colors.warning)
-                            .withValues(alpha: 0.14),
-                        borderRadius: BorderRadius.circular(AppRadii.lg),
-                        border: Border.all(
-                          color: allSucceeded ? colors.success : colors.warning,
-                        ),
-                      ),
-                      child: Center(
-                        child: AppIcon(
-                          allSucceeded ? AppIcons.completed : AppIcons.warning,
-                          size: AppIconSizes.xl,
-                          color: allSucceeded ? colors.success : colors.warning,
-                        ),
-                      ),
+                    child: TintedIconBadge(
+                      icon: allSucceeded
+                          ? AppIcons.completed
+                          : AppIcons.warning,
+                      color: allSucceeded ? colors.success : colors.warning,
+                      size: 80,
+                      iconSize: AppIconSizes.xl,
+                      radius: AppRadii.lg,
                     ),
                   ),
                 ),
@@ -645,7 +635,7 @@ class _ResultView extends StatelessWidget {
                             style: context.textStyles.titleSmall,
                           ),
                           trailing: Text(
-                            _formatBytes(item.totalBytes),
+                            formatByteSize(item.totalBytes),
                             style: context.textStyles.mono.copyWith(
                               color: colors.onSurfaceMuted,
                             ),
@@ -669,7 +659,10 @@ class _ResultView extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.sm),
           OutlinedButton(
-            onPressed: controller.clearCompleted,
+            onPressed: () {
+              controller.clearCompleted();
+              Navigator.of(context).popUntil((Route<dynamic> r) => r.isFirst);
+            },
             child: const Text('Concluir'),
           ),
         ],
@@ -757,6 +750,8 @@ class _FileItemCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppColors colors = context.colors;
+    final IconData fileIcon = AppIcons.forFileName(file.name);
+    final Color tint = _fileTint(fileIcon, colors);
 
     return Card(
       child: ListTile(
@@ -764,20 +759,16 @@ class _FileItemCard extends StatelessWidget {
           width: 40,
           height: 40,
           decoration: BoxDecoration(
-            color: colors.surface,
+            color: tint.withValues(alpha: 0.14),
             borderRadius: BorderRadius.circular(AppRadii.sm),
           ),
           child: Center(
-            child: AppIcon(
-              AppIcons.forFileName(file.name),
-              size: AppIconSizes.md,
-              color: colors.primary,
-            ),
+            child: AppIcon(fileIcon, size: AppIconSizes.md, color: tint),
           ),
         ),
         title: Text(file.name, style: context.textStyles.titleSmall),
         subtitle: Text(
-          _formatBytes(file.sizeInBytes),
+          formatByteSize(file.sizeInBytes),
           style: context.textStyles.bodySmall,
         ),
         trailing: IconButton(
@@ -872,7 +863,7 @@ class _QueueItemCard extends StatelessWidget {
     final AppColors colors = context.colors;
     final double? progress = item.fraction;
     final String speedText = item.speedBytesPerSecond != null
-        ? '${_formatBytes(item.speedBytesPerSecond)}/s'
+        ? '${formatByteSize(item.speedBytesPerSecond)}/s'
         : '';
 
     return Card(
@@ -919,7 +910,7 @@ class _QueueItemCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: <Widget>[
                   Text(
-                    '${_formatBytes(item.bytesTransferred)} / ${_formatBytes(item.totalBytes)}',
+                    '${formatByteSize(item.bytesTransferred)} / ${formatByteSize(item.totalBytes)}',
                     style: context.textStyles.mono.copyWith(
                       color: colors.onSurfaceMuted,
                     ),
@@ -1011,15 +1002,12 @@ class _QueueStatusBadge extends StatelessWidget {
   }
 }
 
-String _formatBytes(int? bytes) {
-  if (bytes == null) return 'Tamanho desconhecido';
-  if (bytes < 1024) return '$bytes B';
-  final double kilobytes = bytes / 1024;
-  if (kilobytes < 1024) return '${kilobytes.toStringAsFixed(1)} KB';
-  final double megabytes = kilobytes / 1024;
-  if (megabytes < 1024) return '${megabytes.toStringAsFixed(1)} MB';
-  return '${(megabytes / 1024).toStringAsFixed(2)} GB';
+Color _fileTint(IconData icon, AppColors colors) {
+  if (icon == AppIcons.video) return colors.secondary;
+  if (icon == AppIcons.image) return colors.success;
+  if (icon == AppIcons.archive) return colors.warning;
+  return colors.primary;
 }
 
 String _formatTotal(int? bytes) =>
-    bytes == null ? 'Total desconhecido' : _formatBytes(bytes);
+    formatByteSize(bytes, unknownLabel: 'Total desconhecido');

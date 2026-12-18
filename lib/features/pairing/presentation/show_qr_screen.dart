@@ -314,7 +314,7 @@ class _ExpandedQrSection extends StatelessWidget {
           alignment: Alignment.center,
           children: <Widget>[
             RadarPulse(
-              size: 320,
+              size: 280,
               color: colors.secondary,
               child: const SizedBox.shrink(),
             ),
@@ -339,7 +339,7 @@ class _ExpandedQrSection extends StatelessWidget {
                         child: QrImageView(
                           data: rawQrString,
                           version: QrVersions.auto,
-                          size: 208,
+                          size: 192,
                           backgroundColor: Colors.white,
                         ),
                       ),
@@ -421,10 +421,9 @@ class _CollapsibleQrCardState extends State<_CollapsibleQrCard> {
                       ],
                     ),
                   ),
-                  Icon(
-                    _expanded
-                        ? Icons.keyboard_arrow_up
-                        : Icons.keyboard_arrow_down,
+                  AppIcon(
+                    _expanded ? AppIcons.chevronUp : AppIcons.chevronDown,
+                    size: AppIconSizes.md,
                     color: colors.onSurfaceMuted,
                   ),
                 ],
@@ -627,7 +626,7 @@ class _ReceiverStatusSection extends StatelessWidget {
                     style: context.textStyles.titleSmall,
                   ),
                   subtitle: Text(
-                    _formatBytes(file.sizeInBytes),
+                    formatByteSize(file.sizeInBytes),
                     style: context.textStyles.bodySmall,
                   ),
                   trailing: AppIcon(
@@ -688,8 +687,8 @@ class _ActiveIncomingCard extends StatelessWidget {
         ? (receivedBytes / total).clamp(0.0, 1.0)
         : null;
     final String progressLabel = total != null && total > 0
-        ? '${_formatBytes(receivedBytes)} / ${_formatBytes(total)} (${(fraction! * 100).round()}%)'
-        : _formatBytes(receivedBytes);
+        ? '${formatByteSize(receivedBytes)} / ${formatByteSize(total)} (${(fraction! * 100).round()}%)'
+        : formatByteSize(receivedBytes);
 
     return Card(
       shape: RoundedRectangleBorder(
@@ -755,22 +754,7 @@ class _ErrorState extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
-            Container(
-              width: 72,
-              height: 72,
-              decoration: BoxDecoration(
-                color: colors.danger.withValues(alpha: 0.14),
-                borderRadius: BorderRadius.circular(AppRadii.md),
-                border: Border.all(color: colors.danger),
-              ),
-              child: Center(
-                child: AppIcon(
-                  AppIcons.error,
-                  size: AppIconSizes.lg,
-                  color: colors.danger,
-                ),
-              ),
-            ),
+            TintedIconBadge(icon: AppIcons.error, color: colors.danger),
             const SizedBox(height: AppSpacing.md),
             Text(
               title,
@@ -796,14 +780,4 @@ class _ErrorState extends StatelessWidget {
       ),
     );
   }
-}
-
-String _formatBytes(int? bytes) {
-  if (bytes == null) return 'Tamanho desconhecido';
-  if (bytes < 1024) return '$bytes B';
-  final double kilobytes = bytes / 1024;
-  if (kilobytes < 1024) return '${kilobytes.toStringAsFixed(1)} KB';
-  final double megabytes = kilobytes / 1024;
-  if (megabytes < 1024) return '${megabytes.toStringAsFixed(1)} MB';
-  return '${(megabytes / 1024).toStringAsFixed(2)} GB';
 }

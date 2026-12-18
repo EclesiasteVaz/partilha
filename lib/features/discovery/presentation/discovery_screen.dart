@@ -210,21 +210,10 @@ class _Empty extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: <Widget>[
-                    Container(
-                      width: 72,
-                      height: 72,
-                      decoration: BoxDecoration(
-                        color: colors.surfaceMuted,
-                        borderRadius: BorderRadius.circular(AppRadii.md),
-                        border: Border.all(color: colors.outline),
-                      ),
-                      child: Center(
-                        child: AppIcon(
-                          AppIcons.wifi,
-                          size: AppIconSizes.lg,
-                          color: colors.onSurfaceMuted,
-                        ),
-                      ),
+                    TintedIconBadge(
+                      icon: AppIcons.wifi,
+                      color: colors.onSurfaceMuted,
+                      borderColor: colors.outline,
                     ),
                     const SizedBox(height: AppSpacing.md),
                     Text(
@@ -332,22 +321,7 @@ class _Error extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: <Widget>[
-                Container(
-                  width: 72,
-                  height: 72,
-                  decoration: BoxDecoration(
-                    color: colors.danger.withValues(alpha: 0.14),
-                    borderRadius: BorderRadius.circular(AppRadii.md),
-                    border: Border.all(color: colors.danger),
-                  ),
-                  child: Center(
-                    child: AppIcon(
-                      AppIcons.error,
-                      size: AppIconSizes.lg,
-                      color: colors.danger,
-                    ),
-                  ),
-                ),
+                TintedIconBadge(icon: AppIcons.error, color: colors.danger),
                 const SizedBox(height: AppSpacing.md),
                 Text(
                   'Não foi possível procurar',
@@ -406,21 +380,10 @@ class _Stopped extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: <Widget>[
-                Container(
-                  width: 72,
-                  height: 72,
-                  decoration: BoxDecoration(
-                    color: colors.surfaceMuted,
-                    borderRadius: BorderRadius.circular(AppRadii.md),
-                    border: Border.all(color: colors.outline),
-                  ),
-                  child: Center(
-                    child: AppIcon(
-                      AppIcons.wifi,
-                      size: AppIconSizes.lg,
-                      color: colors.onSurfaceMuted,
-                    ),
-                  ),
+                TintedIconBadge(
+                  icon: AppIcons.wifi,
+                  color: colors.onSurfaceMuted,
+                  borderColor: colors.outline,
                 ),
                 const SizedBox(height: AppSpacing.md),
                 Text('Procura parada', style: context.textStyles.titleMedium),
@@ -527,8 +490,9 @@ class _DeviceList extends StatelessWidget {
                             'Pronto a receber',
                             style: context.textStyles.bodySmall,
                           ),
-                          trailing: Icon(
-                            Icons.chevron_right,
+                          trailing: AppIcon(
+                            AppIcons.chevronRight,
+                            size: AppIconSizes.md,
                             color: colors.onSurfaceMuted,
                           ),
                           onTap: () {

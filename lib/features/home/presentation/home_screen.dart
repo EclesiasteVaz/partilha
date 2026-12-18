@@ -63,36 +63,50 @@ class _HomeScreenState extends State<HomeScreen> {
                       Row(
                         children: <Widget>[
                           Flexible(
-                            child: Container(
-                              constraints: const BoxConstraints(minHeight: 36),
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: AppSpacing.sm,
-                                vertical: AppSpacing.xs,
-                              ),
-                              decoration: BoxDecoration(
-                                color: colors.surfaceMuted,
+                            child: Semantics(
+                              button: true,
+                              label:
+                                  'Dispositivo $deviceName. Alterar nome nas definições.',
+                              child: InkWell(
                                 borderRadius: BorderRadius.circular(
                                   AppRadii.full,
                                 ),
-                                border: Border.all(color: colors.outline),
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: <Widget>[
-                                  AppIcon(
-                                    AppIcons.device,
-                                    size: AppIconSizes.sm,
-                                    color: colors.primary,
+                                onTap: () =>
+                                    pushRoute(context, AppRoute.settings),
+                                child: Container(
+                                  constraints: const BoxConstraints(
+                                    minHeight: 40,
                                   ),
-                                  const SizedBox(width: AppSpacing.xs),
-                                  Flexible(
-                                    child: Text(
-                                      deviceName,
-                                      style: context.textStyles.labelLarge,
-                                      overflow: TextOverflow.ellipsis,
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: AppSpacing.sm,
+                                    vertical: AppSpacing.xs,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: colors.surfaceMuted,
+                                    borderRadius: BorderRadius.circular(
+                                      AppRadii.full,
                                     ),
+                                    border: Border.all(color: colors.outline),
                                   ),
-                                ],
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: <Widget>[
+                                      AppIcon(
+                                        AppIcons.device,
+                                        size: AppIconSizes.sm,
+                                        color: colors.primary,
+                                      ),
+                                      const SizedBox(width: AppSpacing.xs),
+                                      Flexible(
+                                        child: Text(
+                                          deviceName,
+                                          style: context.textStyles.labelLarge,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
                               ),
                             ),
                           ),
@@ -289,7 +303,11 @@ class _ActionHeroCard extends StatelessWidget {
                                 child: AppIcon(icon, size: 26, color: onAccent),
                               ),
                             ),
-                            Icon(Icons.chevron_right, color: accent),
+                            AppIcon(
+                              AppIcons.chevronRight,
+                              size: AppIconSizes.md,
+                              color: accent,
+                            ),
                           ],
                         ),
                         const SizedBox(height: AppSpacing.md),

@@ -125,6 +125,15 @@ abstract final class AppIcons {
   /// Navigate back.
   static const IconData back = HugeIcons.strokeRoundedArrowLeft01;
 
+  /// Navigate forward in a list or card.
+  static const IconData chevronRight = HugeIcons.strokeRoundedArrowRight01;
+
+  /// Collapse an expandable section.
+  static const IconData chevronUp = HugeIcons.strokeRoundedArrowUp01;
+
+  /// Expand a collapsible section.
+  static const IconData chevronDown = HugeIcons.strokeRoundedArrowDown01;
+
   // Metadata
   /// A queued transfer has not started yet.
   static const IconData queued = HugeIcons.strokeRoundedClock01;

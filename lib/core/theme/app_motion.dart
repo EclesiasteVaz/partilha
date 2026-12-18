@@ -75,17 +75,17 @@ class _PressScaleState extends State<PressScale> {
   @override
   Widget build(BuildContext context) {
     final bool reduce = MediaQuery.disableAnimationsOf(context);
-    return GestureDetector(
+    return Listener(
       behavior: HitTestBehavior.translucent,
-      onTapDown: widget.onTap == null
+      onPointerDown: widget.onTap == null
           ? null
           : (_) => setState(() => _pressed = true),
-      onTapUp: widget.onTap == null
+      onPointerUp: widget.onTap == null
           ? null
           : (_) => setState(() => _pressed = false),
-      onTapCancel: widget.onTap == null
+      onPointerCancel: widget.onTap == null
           ? null
-          : () => setState(() => _pressed = false),
+          : (_) => setState(() => _pressed = false),
       child: AnimatedScale(
         scale: (!reduce && _pressed) ? 0.985 : 1,
         duration: AppMotion.fast,

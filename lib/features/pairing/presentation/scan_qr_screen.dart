@@ -73,21 +73,9 @@ class _ScanQrScreenState extends State<ScanQrScreen> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: <Widget>[
-                    Container(
-                      width: 72,
-                      height: 72,
-                      decoration: BoxDecoration(
-                        color: colors.primary.withValues(alpha: 0.14),
-                        borderRadius: BorderRadius.circular(AppRadii.md),
-                        border: Border.all(color: colors.primary),
-                      ),
-                      child: Center(
-                        child: AppIcon(
-                          AppIcons.shield,
-                          size: AppIconSizes.lg,
-                          color: colors.primary,
-                        ),
-                      ),
+                    TintedIconBadge(
+                      icon: AppIcons.shield,
+                      color: colors.primary,
                     ),
                     const SizedBox(height: AppSpacing.md),
                     Text(
@@ -116,21 +104,9 @@ class _ScanQrScreenState extends State<ScanQrScreen> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: <Widget>[
-                      Container(
-                        width: 72,
-                        height: 72,
-                        decoration: BoxDecoration(
-                          color: colors.danger.withValues(alpha: 0.14),
-                          borderRadius: BorderRadius.circular(AppRadii.md),
-                          border: Border.all(color: colors.danger),
-                        ),
-                        child: Center(
-                          child: AppIcon(
-                            AppIcons.error,
-                            size: AppIconSizes.lg,
-                            color: colors.danger,
-                          ),
-                        ),
+                      TintedIconBadge(
+                        icon: AppIcons.error,
+                        color: colors.danger,
                       ),
                       const SizedBox(height: AppSpacing.md),
                       Text(
@@ -192,23 +168,9 @@ class _ScanQrScreenState extends State<ScanQrScreen> {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: <Widget>[
-                            Container(
-                              width: 72,
-                              height: 72,
-                              decoration: BoxDecoration(
-                                color: colors.warning.withValues(alpha: 0.14),
-                                borderRadius: BorderRadius.circular(
-                                  AppRadii.md,
-                                ),
-                                border: Border.all(color: colors.warning),
-                              ),
-                              child: Center(
-                                child: AppIcon(
-                                  AppIcons.camera,
-                                  size: AppIconSizes.lg,
-                                  color: colors.warning,
-                                ),
-                              ),
+                            TintedIconBadge(
+                              icon: AppIcons.camera,
+                              color: colors.warning,
                             ),
                             const SizedBox(height: AppSpacing.md),
                             Text(
